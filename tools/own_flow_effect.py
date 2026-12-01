@@ -36,13 +36,14 @@ ap.add_argument('--config', required=True)
 ap.add_argument('--episodes', type=int, default=20)
 ap.add_argument('--out', default=None)
 ap.add_argument('--load', type=float, default=None, help='E040: override attack_eval.offered_load_factor')
+ap.add_argument('--seed', type=int, default=20240601, help='E040 stage 2: extra screen seeds (default = original)')
 args = ap.parse_args()
 sys.path.insert(0, args.src)
 sys.path.insert(0, os.path.join(args.src, 'maddpg_clean'))
 
 from standalone_experiment_runner import StandaloneExperimentRunner  # noqa: E402
 
-SEED, TAIL = 20240601, 20
+SEED, TAIL = args.seed, 20
 runner = StandaloneExperimentRunner(args.config, 0, '/tmp/own_flow')
 ae = runner.config.get('attack_eval', {})
 load = args.load if args.load is not None else float(ae.get('offered_load_factor', 2.0))
