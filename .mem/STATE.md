@@ -1,6 +1,7 @@
 # STATE — 2026-12-02
 
 12-02 session: research-do status only (tools/runs_status.sh). E040s2 3/8 done at 02:00 UTC (flow s0,s1,s2); step s0-2, shufall, screen sd1/sd2, eval still running (load 9.6, GPU 90%). runs_status.sh prints "no container" for E040s2 jobs (name pattern mismatch; ignore). No fetch, no code or result changes. Hook flagged .mem/strategy.md as changed; not by me this session (pre-existing uncommitted edit).
+12-02 later (Opus): code read on failure observation -> K21 note appended (no failure flag; reaction runs via path_util; failed edge reads util 0.0) and A051 proposed (per-group shuffle ~1 day; load-vs-failure split ~2 days). Default: limitation in paper, run A051(a) only if Pedro asks. Open problem "failure flag or load reading" now = A051. Effort estimate for demand-robust Deltacom table: ~2-3 days (code + search), default: limitation (K25).
 
 branch main @ 9c7e74d (E040 stage 2 launcher pushed); .mem/ edits of 12-01 sessions NOT committed (plus pre-existing uncommitted harness files: .claude/*, CLAUDE.md, .gitignore, .mem/experiments/_TEMPLATE.md).
 phase this session: research-do implement + deploy E040 stage 2 (done). Earlier 12-01: fetch + analyze E040 1b, E039 (D31).
