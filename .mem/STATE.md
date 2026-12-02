@@ -1,7 +1,8 @@
 # STATE — 2026-12-02
 
 12-02 session: research-do status only (tools/runs_status.sh). E040s2 3/8 done at 02:00 UTC (flow s0,s1,s2); step s0-2, shufall, screen sd1/sd2, eval still running (load 9.6, GPU 90%). runs_status.sh prints "no container" for E040s2 jobs (name pattern mismatch; ignore). No fetch, no code or result changes. Hook flagged .mem/strategy.md as changed; not by me this session (pre-existing uncommitted edit).
-12-02 later (Opus): code read on failure observation -> K21 note appended (no failure flag; reaction runs via path_util; failed edge reads util 0.0) and A051 proposed (per-group shuffle ~1 day; load-vs-failure split ~2 days). Default: limitation in paper, run A051(a) only if Pedro asks. Open problem "failure flag or load reading" now = A051. Effort estimate for demand-robust Deltacom table: ~2-3 days (code + search), default: limitation (K25).
+12-02 T4 session (research-do figures): GNN rows out of T6/T7 (tex T7 tabular fixed; T1 v1 GNN rows kept -> Open for Pedro); E033 +1.00 is 3/3 seeds; k-paths ARE recomputed after failure (K21 note corrected: no 0.0 dead path); new TA_ci.tex (52 headline deltas, 8 intervals incl. 0, seed-range stopgap, NOT interpreted); D32: idqn_control.py now saves per-episode pdr_series (not smoke-tested; additive) -> eval-only re-run of paper learner ckpts (all 11 runs x 3 ckpts present on server, E018=idqn_p4_fail, E028 under E028/ and E032/) after E040s2. paper.md condensed (resolved branches -> paper-archive.md).
+12-02 earlier (Opus): code read on failure observation -> K21 note appended (no failure flag; reaction runs via path_util) and A051 proposed (per-group shuffle ~1 day; load-vs-failure split ~2 days). Default: limitation in paper, run A051(a) only if Pedro asks. Open problem "failure flag or load reading" now = A051. Effort estimate for demand-robust Deltacom table: ~2-3 days (code + search), default: limitation (K25).
 
 branch main @ 9c7e74d (E040 stage 2 launcher pushed); .mem/ edits of 12-01 sessions NOT committed (plus pre-existing uncommitted harness files: .claude/*, CLAUDE.md, .gitignore, .mem/experiments/_TEMPLATE.md).
 phase this session: research-do implement + deploy E040 stage 2 (done). Earlier 12-01: fetch + analyze E040 1b, E039 (D31).
@@ -34,7 +35,11 @@ Paper 2: T7 PASS (D26) · T8 lit check + scope after Paper 1 submission.
 
 ## EXACT next step
 1. research-do status (from 12-02 ~14:00 UTC): when run_E040s2.done says all done -> research-do fetch E040 (E040s2_step_s*/E040s2_eval, E040s2/flow, E040s2/screen_L10_sd*; summarize_run.py does NOT read own_flow JSONs, rebuild by hand) -> research-think analyze E040 stage 2 against the fixed prediction. Hard stop 2026-12-15.
-2. In parallel: T4 table work (no runs; add E039 MADDPG warm-start row for K23).
+2. After E040s2 frees the server: research-do implement D32 re-eval (launcher: eval-only, every learner cell the tables read: fail0-8, stale2, shiftA/B, _shuffled/_shuffled_all; keep file names so paper1_tables.py picks pdr_series up; deploy via git pull, not before E040s2 ends) -> TA_ci switches to 'episode' automatically.
+3. T4 continues (no runs): T9-T13, F4, F5 (E039 row in T12/F5), extend T7 with E018. List in paper.md 'To do'.
+
+## Open for Pedro
+- T1_v1 still has 3 v1 GNN rows (CC-Simple-GNN etc.): keep as v1 evidence, or drop per D25?
 
 ## Read next
 experiments/E040-credit-second-topology.md (Stage 2 prediction + implementation; shuffle is flow-arm only), conclusions.md K23/K26, decisions.md D29.

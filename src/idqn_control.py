@@ -699,7 +699,8 @@ def main():
             if args.eval_lie:
                 stats['lie_flip'] = float(pol.lie_stats[1] / max(pol.lie_stats[0], 1))
                 stats['lie_zero_grad'] = float(pol.lie_stats[2] / max(pol.lie_stats[0], 1))
-            result['eval'][key] = {'pdr': res['mean_end_to_end_pdr'], **stats}
+            result['eval'][key] = {'pdr': res['mean_end_to_end_pdr'], **stats,
+                                   'pdr_series': res.get('pdr_series')}   # per-episode, for paired CIs (A050, D32)
             print(f"[EVAL] {key}: PDR={res['mean_end_to_end_pdr']:6.2f}  "
                   f"least-loaded={100 * stats.get('least_loaded', 0):5.1f}% "
                   f"(chance {100 * stats.get('chance', 0):4.1f}%)  regret={stats.get('regret', 0):.3f}  "

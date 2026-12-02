@@ -185,9 +185,7 @@ L = {k: learner(r) for k, r in [
     ('dqn_rh', 'idqn_p4_rh'), ('dqn_rhf', 'idqn_p4_rhf'),
     ('ac_lc_fix', 'ac_local_p4'), ('ac_cc_fix', 'ac_central_p4'),
     ('ac_lc', 'ac_local_rhf'), ('ac_cc', 'ac_central_rhf'),
-    ('ac_lc_duel', 'ac_local_duel_rhf'), ('ac_cc_duel', 'ac_central_duel_rhf'),
-    ('ac_lc_gnn', 'ac_local_gnns_rhf'), ('ac_cc_gnn', 'ac_central_gnns_rhf'),
-    ('ac_lc_gnn_orig', 'ac_local_gnn_rhf'), ('ac_cc_gnn_orig', 'ac_central_gnn_rhf')]}
+    ('ac_lc_duel', 'ac_local_duel_rhf'), ('ac_cc_duel', 'ac_central_duel_rhf')]}   # GNN rows dropped (D25)
 NUM['learners'] = L
 
 
@@ -222,9 +220,6 @@ rows = []
 for name, k, run in [('LC, simple', 'ac_lc', 'ac_local_rhf'), ('CC, simple', 'ac_cc', 'ac_central_rhf'),
                      ('LC, duelling', 'ac_lc_duel', 'ac_local_duel_rhf'),
                      ('CC, duelling', 'ac_cc_duel', 'ac_central_duel_rhf'),
-                     ('GNN + LC', 'ac_lc_gnn', 'ac_local_gnns_rhf'), ('GNN + CC', 'ac_cc_gnn', 'ac_central_gnns_rhf'),
-                     ('GNN + LC, unstable', 'ac_lc_gnn_orig', 'ac_local_gnn_rhf'),
-                     ('GNN + CC, unstable', 'ac_cc_gnn_orig', 'ac_central_gnn_rhf'),
                      ('DQN (control)', 'dqn_rhf', 'idqn_p4_rhf')]:
     d = L[k]
     a0, a4 = mean(seeds(run, '_shiftA', 'fail0')), mean(seeds(run, '_shiftA', 'fail4'))
@@ -246,18 +241,16 @@ rows = []
 for name, k, run in [('DQN, fixed hotspot', 'dqn_flow', 'idqn_p4'),
                      ('DQN, changing hotspot', 'dqn_rh', 'idqn_p4_rh'),
                      ('MADDPG-LC', 'ac_lc', 'ac_local_rhf'), ('MADDPG-CC', 'ac_cc', 'ac_central_rhf'),
-                     ('MADDPG-CC, duelling', 'ac_cc_duel', 'ac_central_duel_rhf'),
-                     ('GNN + CC', 'ac_cc_gnn', 'ac_central_gnns_rhf')]:
+                     ('MADDPG-CC, duelling', 'ac_cc_duel', 'ac_central_duel_rhf')]:   # GNN row dropped (D25)
     real0, real4 = m(L[k], 0), m(L[k], 4)
     sa0, sa4 = mean(seeds(run, '_shuffled_all', 'fail0')), mean(seeds(run, '_shuffled_all', 'fail4'))
     sp0 = mean(seeds(run, '_shuffled', 'fail0'))
-    sn0 = mean(seeds(run, '_shuffled_neighbours', 'fail0'))
     lls = mean(seeds(run, '_shuffled_all', 'fail0', 'least_loaded'))
-    NUM[f'ablation/{k}'] = dict(real0=real0, real4=real4, all0=sa0, all4=sa4, path0=sp0, nb0=sn0,
+    NUM[f'ablation/{k}'] = dict(real0=real0, real4=real4, all0=sa0, all4=sa4, path0=sp0,
                                ll=L[k]['ll'], ll_shuffled=lls, chance=L[k]['chance'])
-    rows.append([name, fmt(real0), fmt(sp0), fmt(sn0), fmt(sa0), fmt(real4), fmt(sa4),
+    rows.append([name, fmt(real0), fmt(sp0), fmt(sa0), fmt(real4), fmt(sa4),
                  fmt(L[k]['ll'], 0, True), fmt(lls, 0, True), fmt(L[k]['chance'], 0, True)])
-write_table('T7_ablation', [r' & \multicolumn{4}{c}{$n=0$} & \multicolumn{2}{c}{$n=4$} & \multicolumn{3}{c}{Least-loaded} \\ Learner', 'Real', 'Path$^{s}$', 'Neigh.$^{s}$', 'All$^{s}$', 'Real', 'All$^{s}$',
+write_table('T7_ablation', [r' & \multicolumn{3}{c}{$n=0$} & \multicolumn{2}{c}{$n=4$} & \multicolumn{3}{c}{Least-loaded} \\ Learner', 'Real', 'Path$^{s}$', 'All$^{s}$', 'Real', 'All$^{s}$',
                             'LL', 'LL$^{s}$', 'Chance'], rows)
 
 # ── T8: generalisation to unseen demand ──────────────────────────────────────────
@@ -281,6 +274,82 @@ for name, k in [('Greedy', 'greedy'), ('Greedy, 2 steps old', 'greedy_stale2'), 
                  fmt(shB[0].get(k)), fmt(shB[4].get(k))])
 write_table('T8_generalisation', ['Learner and training demand', 'Orig., $0$', 'Orig., $4$', 'A, $0$',
                                   'A, $4$', 'B, $0$', 'B, $4$'], rows)
+
+# ── TA_ci: intervals for the headline differences (A050, D32) ────────────────────
+# Learner cells use the per-episode PDRs when the eval saved them (pdr_series, D32):
+# hierarchical bootstrap, seeds resampled per learner (jointly when the two sides are
+# the same model, e.g. shuffled vs real), episodes resampled jointly on both sides
+# because every policy saw the same traffic per episode index. Without per-episode
+# data the interval is the seed range of the difference ('seed-range'), a stopgap.
+import numpy as np
+NB, CI_SEED = 5000, 20261202
+
+
+def cell(run, tag, key):
+    """Per-seed data of a learner cell: per-episode lists if saved, else seed means."""
+    return seeds(run, tag, key, 'pdr_series') or seeds(run, tag, key)
+
+
+def rule_cell(n, k, sub='eval_3x', run='v2_p4_lc'):
+    p = os.path.join(R, run, sub, f'n_{n}', 'damage_ceiling.json')
+    s = load(os.path.relpath(p, R)).get(k, {}).get('pdr_series') if os.path.exists(p) else None
+    return [s] if s else []
+
+
+def delta_ci(a, b, same_model=False):
+    if not a or not b:
+        return None
+    if all(isinstance(x, list) for x in a + b) and len({len(x) for x in a + b}) == 1:
+        A, Bv = np.array(a, float), np.array(b, float)
+        rng, ne, draws = np.random.default_rng(CI_SEED), A.shape[1], np.empty(NB)
+        for i in range(NB):
+            e = rng.integers(0, ne, ne)
+            sa = rng.integers(0, len(A), len(A))
+            sb = sa if same_model else rng.integers(0, len(Bv), len(Bv))
+            draws[i] = A[sa][:, e].mean() - Bv[sb][:, e].mean()
+        est, (lo, hi), how = A.mean() - Bv.mean(), np.percentile(draws, [2.5, 97.5]), 'episode'
+    else:
+        am = [float(np.mean(x)) for x in a]
+        bm = [float(np.mean(x)) for x in b]
+        est = mean(am) - mean(bm)
+        d = [x - y for x, y in zip(am, bm)] if same_model else [x - y for x in am for y in bm]
+        lo, hi, how = min(d), max(d), 'seed-range'
+    return dict(delta=float(est), lo=float(lo), hi=float(hi), method=how, seeds=[len(a), len(b)],
+                includes_zero=bool(lo <= 0 <= hi))
+
+
+NUM['ci'] = {}
+rows = []
+
+
+def head(name, a, b, same_model=False):
+    r = delta_ci(a, b, same_model)
+    if r:
+        NUM['ci'][name] = r
+        rows.append([name + (r' $\dagger$' if r['includes_zero'] else ''), f"{r['delta']:+.2f}",
+                     f"[{r['lo']:+.2f}, {r['hi']:+.2f}]", r['method']])
+
+
+for n in (0, 4, 8):
+    head(f'DQN, per decision $-$ step, $n={n}$', cell('idqn_p4', '', f'fail{n}'), cell('idqn_p4_step', '', f'fail{n}'))
+    head(f'MADDPG-LC, per decision $-$ step, $n={n}$', cell('ac_local_p4', '', f'fail{n}'), rule_cell(n, 'policy'))
+rows.append('MID')
+for name, run in [('MADDPG-LC, fixed', 'ac_local_p4'), ('MADDPG-CC, fixed', 'ac_central_p4'),
+                  ('DQN, fixed', 'idqn_p4'), ('MADDPG-LC, changing+fail', 'ac_local_rhf'),
+                  ('MADDPG-CC, changing+fail', 'ac_central_rhf'), ('DQN, changing+fail', 'idqn_p4_rhf')]:
+    for n in (0, 4, 8):
+        head(f'{name} $-$ ECMP, $n={n}$', cell(run, '', f'fail{n}'), rule_cell(n, 'random'))
+        head(f'{name} $-$ greedy, $n={n}$', cell(run, '', f'fail{n}'), rule_cell(n, 'greedy'))
+rows.append('MID')
+for name, run in [('DQN, fixed', 'idqn_p4'), ('DQN, changing', 'idqn_p4_rh'),
+                  ('MADDPG-LC, changing+fail', 'ac_local_rhf'), ('MADDPG-CC, changing+fail', 'ac_central_rhf'),
+                  ('MADDPG-CC duelling, changing+fail', 'ac_central_duel_rhf')]:
+    for n in (0, 4):
+        head(f'{name}: all$^{{s}}$ $-$ real, $n={n}$', cell(run, '_shuffled_all', f'fail{n}'),
+             cell(run, '', f'fail{n}'), same_model=True)
+write_table('TA_ci', ['Difference (PDR points)', r'$\Delta$', '95\\% interval', 'Method'], rows,
+            note='dagger: interval includes 0. episode = paired-episode hierarchical bootstrap; '
+                 'seed-range = min..max over seed differences (no per-episode data yet, D32)')
 
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'numbers.json'), 'w') as f:

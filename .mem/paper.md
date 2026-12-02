@@ -1,16 +1,12 @@
 # Paper plan (research-think paper-plan 2026-11-05; T3 of D23)
 
-Paper 1 v2: paper/paper1_v2/paper1_v2.tex (IEEEtran journal, TNSM, target ~2027-01-14). Bib: Routing_v2.bib.
-All numbers: tools/paper1_tables.py -> tables/ figures/ numbers.json (never hand-type numbers).
-Status: plan agreed (D24); tex not yet changed (title and text change at T5).
+Paper 1 v2: paper/paper1_v2/paper1_v2.tex (IEEEtran, TNSM, ~2027-01-14; bib Routing_v2.bib). Numbers only via tools/paper1_tables.py -> tables/ figures/ numbers.json; plan agreed (D24), text changes at T5.
 
 ## Framing (D24)
 Title: "Credit Assignment, not Architecture: What MARL Routing Agents Learn in Service-Provider Networks" (plural).
-One sentence: credit decides whether agents learn at all; what they then learn is a static table plus, if trained on
-failures, a failure reaction; and they reach static headroom only where own-flow credit points at it.
+One sentence: credit decides whether agents learn at all; what they then learn is a static table plus, if trained on failures, a failure reaction; and they reach static headroom only where own-flow credit points at it.
 Consequence: per-decision credit is necessary, NOT sufficient. On Deltacom flow credit does not beat step credit or ECMP (K10).
-The tex says "per-decision credit makes both learners work" unqualified: that sentence must be scoped to SP-86.
-Risk (strategy.md): must read as "what is learned + why", not as a negative result.
+The tex says "per-decision credit makes both learners work" unqualified: that sentence must be scoped to SP-86. Risk (strategy.md): must read as "what is learned + why", not as a negative result.
 
 ## Claims -> evidence -> artefact -> status
 | claim | artefact | experiments | K | status |
@@ -37,8 +33,7 @@ III MMDP: keep; *state the own-flow vs system objective explicitly (needed for C
 IV Learning models: keep; *one paragraph on the DRL-OR-style learner ("style", not a port).
 V Environment and methodology: *Deltacom conversion, ttl 50, 8x (E019, D09); *static table search; *own-table extraction.
 VI Results
- A step reward does not route -> T1 | B why: credit over sparse decisions | C realism -> T2,T3,F1
- D credit decides -> T4,T5,F2 | E architecture secondary -> T6
+ A step reward does not route -> T1 | B why: credit over sparse decisions | C realism -> T2,T3,F1 |D credit decides -> T4,T5,F2 | E architecture secondary -> T6
  F what is learned: a static table in normal operation -> T7,T8,F3 (fix F1)
  G* how good is that table: searched table vs learners, SP-86 -> T9 (K11; decays under failures, K20)
  H* failures: state use where tables stop -> T10 (K14,K21; K22 only as observation)
@@ -57,28 +52,9 @@ F3 discussion: "adaptivity has a small and fragile value", "needs no telemetry a
 F4 "demand-robust" for the searched table: REFUTED by E036 (K25), say "on the training demand" in C4 text and F4_headroom caption. Keep the word for learned changing-hotspot tables only (K09), with the failure caveat (D20,D22).
 F5 any sentence that the learned policy "ignores" or "does not read" state: say it behaves as a static table on realised telemetry (shuffle, K08) but remains a function of path telemetry: adversarial values, each inside its normal range, still move it (E035, E038, K24, D30). Do not write 'only out-of-range' or 'in-distribution'. One sentence in discussion pointing to future attack work.
 
-## Branches for pending results
-| result | outcome | what changes |
-|---|---|---|
-| E030 | gate fails (warm end not near table) | void; fix warm start or drop J's causal claim |
-| E030 | dcW <=82, spW ~97 | mechanism firm: credit undoes the optimum; title stands |
-| E030 | dcW and spW both drift | forgetting; no conclusion on credit; K17/K18 stated as tentative |
-| E030 | dcW >=86 | credit holds it, cannot find it: C4 becomes search + credit; dcD splits exploration vs cold start; abstract softens, title still stands on SP-86 |
-| E030 | dcW 82-86 | inconclusive; report as such, A041 stays parked (D23) |
-| E034 | >1 pp, 3/3 seeds, own table >1 pp lower, n=8 | reaction shared: C3 general for failure-trained learners |
-| E034 | <=1 pp, own table ~ learner | C3 scoped to E018. Read DQN rhf first: E018 is fixed-hotspot, so E018 vs MADDPG rhf confounds algorithm and demand regime |
-| E036 | table >= ECMP + 2.3 on both shifts | headroom holds across demand: C4 stated without demand qualifier |
-| E036 | table within noise of or below ECMP on a shift | headroom is one-matrix traffic engineering: C4 and F4_headroom say "on the training demand" |
-| E037 | step within noise of flow LC | no credit effect detected on Deltacom at this power; C1 stays scoped to SP-86 |
-| E037 | step clearly below flow LC | credit helps on Deltacom too: C1 widens, D24 wording revisited |
-Bonus: E030 dcC is the first plain flow-credit DQN on Deltacom; add it to T11 (K10 is MADDPG only).
+## To do in tools/paper1_tables.py (T4)
+Left: D32 re-eval -> episode CIs; T9_static, T10_failure, T11_deltacom (+E040 row), T12_mechanism, T13_drlor, F4_headroom (ECMP/learner/table/greedy per topology, n=0/4/8), F5_warmstart (PDR + table_agree vs episode; E039 MADDPG row in T12/F5); extend T7 with E018. Merge candidates T2+T3, T1+T4; check TNSM page limit before T5.
+Done 12-02: GNN rows out of T6/T7 (+ Neigh. column, tex tabular fixed; T1 v1 GNN rows kept, Pedro to decide); E033 +1.00 is 3/3 seeds (+1.61/+0.64/+0.74), quotable; TA_ci.tex 52 headline deltas (seed-range stopgap, D32).
 
-## To do in tools/paper1_tables.py (T4; after E030, E034, E036, E037)
-T9_static, T10_failure, T11_deltacom, T12_mechanism, T13_drlor, F4_headroom (ECMP/learner/table/greedy per topology, n=0/4/8),
-F5_warmstart (track PDR + table_agree vs episode). Extend T7 with E018. E033 per-seed signs: if not 3/3, do not quote the +1.00.
-Length: 13 tables + 5 figures is heavy. Candidates to merge: T2+T3, T1+T4. Check TNSM page limit before T5.
-
-## Also pending for T6
-Pedro rewrites in own voice; Routing.bib, author photos, acknowledgement placeholders. SP-86 release wording per strategy.md.
-
-Paper 2 (paper/paper2_robustness.tex, roadmap paper/PAPER2_ROADMAP.md): ON HOLD (D03); gate = A042 (E035 not in Paper 1).
+## Also pending
+T6: Pedro rewrites in own voice; Routing.bib, author photos, acknowledgement placeholders. SP-86 release wording per strategy.md. Paper 2: gate A042 PASSED (D26), restart after Paper 1 submission (paper/PAPER2_ROADMAP.md).
