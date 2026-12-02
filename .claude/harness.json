@@ -1,0 +1,29 @@
+{
+  "append_only": [],
+  "generated": [
+    ".mem/results/*.json",
+    "host_data/results/*"
+  ],
+  "extra_deny": [
+    {
+      "pattern": "\\bscp\\b[^;&|\\n]*\\.(py|sh|yaml|json)\\b",
+      "why": "code is deployed via git push + git pull on the server, never scp"
+    },
+    {
+      "pattern": "\\bclean_outputs\\.sh\\b",
+      "why": "clean_outputs.sh deletes result outputs"
+    }
+  ],
+  "skip_dirs": [
+    "results",
+    "runs",
+    "data",
+    "wandb",
+    "checkpoints",
+    "outputs",
+    "host_data",
+    "host_logs",
+    ".venv-plots"
+  ],
+  "budgets": {}
+}

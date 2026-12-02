@@ -1,4 +1,5 @@
 # Strategy (2026-10-14, from strategy-plan rev 0)
+lit-graph: /Users/pedroamaral/Library/CloudStorage/OneDrive-FCTNOVA/Docencia/Research/lit-graph/drl-routing-adversarial
 
 Source: OneDrive-FCTNOVA/Docencia/Research/lit-graph/drl-routing-adversarial/strategy-plan.md (2026-10-14 22:57).
 Digest copied verbatim below; full plan has feasibility matrix, open-source unlocks, ranking, avoid-list.

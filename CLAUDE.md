@@ -27,3 +27,8 @@ Skills: research-memory (init/state/tidy), research-think (analyse/ideate/paper)
 - Never delete exited containers or other projects' images on the shared server.
 - Paper numbers only from tools/paper1_tables.py (host_data/results).
 - No secrets in .mem/.
+
+## Harness (research-harness; hooks in .claude/settings.json, rules in .claude/harness.json)
+- SessionStart injects STATE.md; Stop blocks ending a session that changed files without updating STATE.md.
+- Destructive/shared-server commands and edits to append-only or generated files are denied: put them under 'Open for Pedro'.
+- Autonomy only within the card's `contract:` block (template: .mem/experiments/_TEMPLATE.md).

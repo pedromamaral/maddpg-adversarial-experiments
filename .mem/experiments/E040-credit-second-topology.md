@@ -1,5 +1,5 @@
 # E040 — Credit effect on a second public topology (A043 retargeted, D29)
-Status: stage 1 DONE 2026-11-12 18:53 (@dd10c82), analysed 2026-11-15: no go at the gridded loads; stage 1b (finer loads) proposed, stage 2 not started. Avenue A043. Staged: stage 2 only on a go from stage 1.
+Status: stage 2 DEPLOYED 2026-12-01 23:35 UTC (@9c7e74d, tools/run_E040s2.sh, configs/v2_zoo_geant2012_10x_s{0,1,2}.json); hard stop 2026-12-15. Earlier: stage 1 DONE 2026-11-12 18:53 (@dd10c82), analysed 2026-11-15: no go at the gridded loads; stage 1b (finer loads) proposed, stage 2 not started. Avenue A043. Staged: stage 2 only on a go from stage 1.
 
 Hypothesis H1: per-decision flow credit beats step credit and ECMP wherever own-flow gain is aligned with system gain (as SP-86, K12, K18), so the SP-86 credit effect (K05) reappears on a public topology selected for alignment.
  H0: on an aligned topology with headroom flow credit still ~ step ~ ECMP -> C1's credit effect is an SP-86 fact; title and abstract scoped to it.
@@ -36,3 +36,39 @@ Neighbouring loads (ECMP / gain / share): Geant2012 12x 76.5 / 3.90 / 2.97; Tata
 ## Verdict (stage 1)
 Inconclusive for the go/no-go: no go at the gridded loads; the rule's target load (ECMP ~86) is unmeasured for Geant2012 and TataNld. H1/H0 untested (no training).
 Proposed stage 1b (same rule, no change of criteria): Geant2012 at 9, 10, 11x and TataNld at 6, 7x (5 runs, ~1 h each); pick ECMP closest to 86; GO if greedy-ECMP >= 3 and share >= 1. Then stop or stage 2 as in the card. Decision by ~11-20 unchanged.
+## Stage 1b results (fetched 2026-12-01; tools/e040_screen.py, raw in host_data/results/E040, .mem/results/E040{,_screen}.json)
+| graph | load | ECMP | greedy | greedy-ECMP | own | share | screen rule |
+|---|---|---|---|---|---|---|---|
+| Geant2012 | 9 | 88.33 | 90.99 | 2.65 | 6.91 | 2.60 | |
+| Geant2012 | **10** (ECMP closest to 86) | 84.53 | 87.67 | 3.14 | 9.23 | 2.94 | **GO** |
+| Geant2012 | 11 | 80.66 | 84.07 | 3.42 | 9.79 | 2.87 | |
+| TataNld | **6** (ECMP closest to 86) | 86.31 | 88.81 | 2.49 | 7.18 | 2.88 | no-go (headroom < 3) |
+| TataNld | 7 | 80.34 | 83.63 | 3.29 | 10.53 | 3.20 | |
+Not interpreted yet (research-think analyze E040). Per card: GO -> write the stage 2 prediction here before any training.
+## Interpretation (stage 1b, 2026-12-01)
+- Rule applicable: yes. The rule's load (ECMP closest to 86) is now measured: Geant2012 10x (84.53), TataNld 6x (86.31). Criteria unchanged from the card.
+- Geant2012 10x: alignment met by a wide margin (share 2.94, own 9.23 vs system 3.14). Headroom met only nominally: 3.14 vs 3.00, a 0.14 pp margin; own_flow_effect.py gives no SE for the paired system gain (own-flow SE is 0.5-0.7, K12), so the margin is very likely inside noise. Supporting: the next in-band load (11x, ECMP 80.66) gives 3.42; 9x gives 2.65. Headroom at the operating point is ~3 pp, not clearly above it.
+- Second look: 1b re-screened the 2 graphs whose stage 1 headroom was rising, which raises the chance of a nominal pass. Load still chosen by ECMP only, so no selection on greedy.
+- TataNld 6x: no-go (2.49, 0.5 below the bar; 7x passes at 3.29 but has ECMP 80.34, not the rule's load).
+- Calibration context: Geant2012 10x headroom (3.14) is below SP-86 (4.28) and Deltacom (4.49); the alignment (2.94) is above SP-86 (1.38).
+## Verdict (stage 1b)
+GO by the pre-registered rule, marginal: alignment clearly met, headroom at the threshold (3.14 vs 3, inside likely noise). Not a pass by a margin. Stage 2 power risk: with ~3 pp of rules headroom, flow - ECMP > 1.3 needs the learner to capture >40% of the greedy gain (on SP-86 flow exceeded greedy: 97.3 vs 95.7; step was ECMP+1.3: 92.7 vs 91.4). TataNld out.
+Deadline note: the card's decision date (~11-20) has passed (1b finished 11-16, fetched 12-01). Running stage 2 is Pedro's call (D#).
+## Stage 2 prediction (written 2026-12-01, BEFORE any stage 2 code or run)
+Setting: Geant2012 10x, fixed hotspot, n=0 training, 750 eps, 3 seeds, eval 20 paired eps; ECMP 84.53, greedy 87.67 (rules, this screen).
+H1 predicts: flow MADDPG-LC n=0 >= 86.5 (ECMP + 2) in all 3 seeds, flow - step > max(1.3, 2x seed spread), step within ECMP +- 1.5.
+H0 (C1's credit effect is SP-86-specific): flow - ECMP <= 1.3 or flow - step <= max(1.3, 2x spread).
+Mixed per card: only one of the two differences clears the bar -> report as is, no widening of C1.
+## Stage 2 plan (D31, 2026-12-01)
+Arms: step MADDPG-LC (E037 pipeline) and flow MADDPG-LC (E021 pipeline) on configs/v2_zoo_geant2012.json at 10x, fixed hotspot, n=0 train, 750 eps, seeds 0-2; eval n=0/4/8 20 paired eps (policy/ECMP/greedy) + whole-obs shuffle at n=0. Plus own_flow_effect.py --load 10 on Geant2012 with 2 extra seeds (headroom SE). Reading and prediction: as written above, unchanged.
+contract:
+  budget: {cpu_runs: 6 training (2 cpus each) + 2 screen seeds, max_relaunches: 2, max_sessions: 4}
+  may_do_alone: [implement launcher/config behind flags (no change to step/flow pipelines), smoke test, git push + git pull deploy on server, status, fetch, summarize, analyze against the fixed prediction]
+  must_ask: [reward/credit/metric definition change, baseline change, any edit of the prediction or reading rule, extra arms (e.g. DQN), docker rm/stop, any host other than server, paper/ edits]
+  stop_when: [verdict written, 2026-12-15 reached without analysis (-> drop, scope C1 to SP-86), 2 relaunches failed, NaN/OOM twice]
+  on_stop: write verdict + "Open for Pedro" in STATE.md; never start the next E### without a D#
+## Stage 2 implementation (2026-12-01, @9c7e74d)
+Launcher tools/run_E040s2.sh; configs v2_zoo_geant2012_10x_s{0,1,2}.json = v2_zoo_geant2012.json with training + attack_eval load 10x and training.seed s (nothing else). own_flow_effect.py gained --seed (default 20240601 = original); screen seeds 1, 2.
+Step arm: E037 pipeline -> host_data/results/E040s2_step_s<s>/E040s2_eval/n_{0,4,8}. Flow arm: E021 flags (--batch 256 --updates 20) -> host_data/results/E040s2/flow/ac_local_seed<s>.json (+ _shuffled_all.json, n=0).
+Deviation to note: whole-obs shuffle exists only in idqn_control, so it is run on the flow arm only (the step pipeline has no shuffle; E037 had none either).
+Smoke (server container, 2 eps / 1 epoch): all four commands ran and wrote outputs; run_eval.sh not smoke-tested (unchanged E037 path, LOAD=10).

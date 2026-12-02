@@ -22,3 +22,16 @@ Cause (inferred from code, not instrumented): MADDPG agents have per-agent repla
 Provisional, NOT to be quoted (gate failed): final n=0 dcW 80.55/79.93/80.43, spW 97.25/97.36/97.24; track ep699 agree 0.34-0.45. Run took ~14 h (not 6).
 ## Fix (@5d93837)
 ActorCritic.warm_update: hinge-only actor step from observations alone, for every agent each update round during warm start, from a per-agent observation deque filled every step (no reward needed); hinge in update() kept. Smoke (local, SP-86, 6 warm eps, 1 seed): warm-end agree 1.00 for all 14 agents, PDR 95.3 (1-ep track). Rerun: tools/run_E039.sh unchanged, run 1 JSONs moved to host_data/results/E039_run1_void (server and local, 11-15), so E039 is clean for the rerun.
+## Run 2 results (@c6e2ef7, 11-15 -> 11-16 07:56; fetched 12-01, .mem/results/E039.json; TRACK from ~/idqn/maddpg-E039-*.log)
+Validity gate (ep49): PASS all 6. agree 1.0, PDR 86.28 (dcW x3), 97.24 (spW x3).
+| arm | final n=0 (seeds) | n=4 | n=8 | ref |
+|---|---|---|---|---|
+| dcW_lc | 80.35 (79.68-80.70) | 72.65 (72.06-72.96) | ~65.5 (65.32-65.66) | cold flow LC E021 80.2 / 72.84 / 65.53; ECMP 80.4 |
+| spW_lc | ~97.2 (96.98-97.42) | ~91.6 (91.28-91.95) | ~83.8 (83.44-84.07) | table 97.24 |
+Track (PDR / agree): dcW ep99 78.1/0.75, 76.8/0.81, 81.9/0.79; ep299 78.5-79.4 / 0.48-0.57; ep699 78.9-79.0 / 0.34-0.41. spW ep99-199 dips to 94.5-97.0, back to 97.1-97.9 from ep299; agree ep699 0.40-0.42.
+## Interpretation
+- Rule applicable: yes (gate met; warm start is exactly on the table). Met substantively: dcW <= 82 in all 3 seeds by >= 1.3 pp (> spread 1.0); spW = table.
+- Deltacom: MADDPG LC leaves the table within 50 own-flow episodes (86.3 -> 77-82 at ep99; s2 lags, 83.3 at ep199, 78.5 by ep299) and ends at the cold start / ECMP at all n. Same as the DQN (K23).
+- SP-86 control: also leaves the table (agree 0.40-0.42, lower than the DQN's ~0.57) but keeps PDR: it rewrites to an equally good table. Agreement does not separate the two topologies; PDR does.
+## Verdict
+H1 supported: own-flow credit undoes the system-optimal Deltacom table for MADDPG LC as for DQN; K23 generalises across both learners (K23 revised).

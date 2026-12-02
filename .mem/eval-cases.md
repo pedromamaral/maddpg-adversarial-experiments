@@ -1,0 +1,4 @@
+# Eval cases for research-think analyze (one line per hypothesis; append only; read by ~/Documents/research-harness/evals/analyze/)
+# E### Hx | agent: <VERDICT> | pedro: <VERDICT> | corrected: yes/no | must notice: <the one point that decided it> | YYYY-MM-DD
+E040-s1b go/no-go | agent: GO (marginal) | pedro: GO (marginal) | corrected: no | must notice: rule load now measured (applicable), alignment clear (share 2.94) but headroom 3.14 vs bar 3 has no SE -> met nominally, not by a margin; second look on 2 graphs; decision date passed | 2026-12-01
+E039 H1 | agent: SUPPORTED | pedro: SUPPORTED | corrected: no | must notice: validity gate passed on all 6 (agree 1.0) so the run is valid; dcW <=82 in all seeds by >=1.3 pp = cold/ECMP; SP-86 control also drops agreement (~0.41) but keeps PDR, so PDR not agreement separates topologies | 2026-12-01
