@@ -29,7 +29,7 @@ Paper 1: T1-T3 done · T4 part 1 done (12-02), rest in paper.md 'To do' · E040 
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
-- T1_v1 still has 3 v1 GNN rows (CC-Simple-GNN etc.): keep as v1 evidence, or drop per D25?
+- none (D33: T1 v1 GNN rows kept; T5 adds one sentence in sec v1)
 
 ## EXACT next step
 1. When run_E040s2.done says all done: research-do fetch E040 (E040s2_step_s*/E040s2_eval, E040s2/flow, E040s2/screen_L10_sd*; rebuild JSON by hand) -> research-think analyze E040 stage 2 against the fixed prediction.
