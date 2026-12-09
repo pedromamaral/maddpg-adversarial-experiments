@@ -390,6 +390,9 @@ def main():
     ap.add_argument('--train-failures', default='0', help='e.g. 0,2,4,6,8: drawn per episode')
     ap.add_argument('--train-random-hotspot', action='store_true')
     ap.add_argument('--eval-tag', default=None, help='--eval-only: output <prefix>_seed<s>_<tag>.json')
+    ap.add_argument('--eval-rules', default=None,
+                    help="also roll out these rules on the same paired episodes, e.g. 'random+flow,greedy' "
+                         "(run_eval labels); stored in eval[<cell>]['rules'] (D34/P3)")
     ap.add_argument('--sp-pretrain', type=int, default=0,
                     help='DRL-OR-style: first N episodes follow shortest path (k=0) while Q regresses outcomes; '
                          'epsilon decay starts after')
@@ -701,6 +704,17 @@ def main():
                 stats['lie_zero_grad'] = float(pol.lie_stats[2] / max(pol.lie_stats[0], 1))
             result['eval'][key] = {'pdr': res['mean_end_to_end_pdr'], **stats,
                                    'pdr_series': res.get('pdr_series')}   # per-episode, for paired CIs (A050, D32)
+            if args.eval_rules:   # D34/P3: rules on the same paired episodes, in this pipeline
+                result['eval'][key]['rules'] = {}
+                for label in args.eval_rules.split(','):
+                    rule, pin, rst = runner._parse_rule_spec(label)
+                    random.seed(EVAL_SEED); np.random.seed(EVAL_SEED); torch.manual_seed(EVAL_SEED)
+                    rr = runner._attack_episodes(pol, env, args.eval_episodes, T, attack=False,
+                                                 offered_load_factor=eval_load, n_link_failures=nf,
+                                                 routing_rule=rule, pin_per_flow=pin, stale_steps=rst or stale)
+                    result['eval'][key]['rules'][label] = {'pdr': rr['mean_end_to_end_pdr'],
+                                                           'pdr_series': rr.get('pdr_series')}
+                    print(f"[EVAL] {key} rule {label}: PDR={rr['mean_end_to_end_pdr']:6.2f}", flush=True)
             print(f"[EVAL] {key}: PDR={res['mean_end_to_end_pdr']:6.2f}  "
                   f"least-loaded={100 * stats.get('least_loaded', 0):5.1f}% "
                   f"(chance {100 * stats.get('chance', 0):4.1f}%)  regret={stats.get('regret', 0):.3f}  "

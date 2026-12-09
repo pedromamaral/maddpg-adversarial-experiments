@@ -1,0 +1,156 @@
+idqn_p4_step 0 qnet_seed0.pt idqn_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0 --credit step --eval-tag base
+idqn_p4_step 1 qnet_seed1.pt idqn_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0 --credit step --eval-tag base
+idqn_p4_step 2 qnet_seed2.pt idqn_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0 --credit step --eval-tag base
+idqn_p4 0 qnet_seed0.pt idqn_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0 --eval-tag base
+idqn_p4 0 qnet_seed0.pt idqn_seed0_eval.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 2,4 --eval-tag eval
+idqn_p4 0 qnet_seed0.pt idqn_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4 0 qnet_seed0.pt idqn_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4 0 qnet_seed0.pt idqn_seed0_shuffled.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-shuffle path --eval-tag shuffled
+idqn_p4 0 qnet_seed0.pt idqn_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4 1 qnet_seed1.pt idqn_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0 --eval-tag base
+idqn_p4 1 qnet_seed1.pt idqn_seed1_eval.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 2,4 --eval-tag eval
+idqn_p4 1 qnet_seed1.pt idqn_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4 1 qnet_seed1.pt idqn_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4 1 qnet_seed1.pt idqn_seed1_shuffled.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-shuffle path --eval-tag shuffled
+idqn_p4 1 qnet_seed1.pt idqn_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4 2 qnet_seed2.pt idqn_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0 --eval-tag base
+idqn_p4 2 qnet_seed2.pt idqn_seed2_eval.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 2,4 --eval-tag eval
+idqn_p4 2 qnet_seed2.pt idqn_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4 2 qnet_seed2.pt idqn_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4 2 qnet_seed2.pt idqn_seed2_shuffled.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-shuffle path --eval-tag shuffled
+idqn_p4 2 qnet_seed2.pt idqn_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_fail 0 qnet_seed0.pt idqn_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2,4 --eval-tag base
+idqn_p4_fail 0 qnet_seed0.pt idqn_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_fail 0 qnet_seed0.pt idqn_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_fail 0 qnet_seed0.pt idqn_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4,8 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_fail 0 qnet_seed0.pt idqn_seed0_shuffled_path.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4,8 --eval-stale 0 --eval-shuffle path --eval-tag shuffled_path
+idqn_p4_fail 1 qnet_seed1.pt idqn_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2,4 --eval-tag base
+idqn_p4_fail 1 qnet_seed1.pt idqn_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_fail 1 qnet_seed1.pt idqn_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_fail 1 qnet_seed1.pt idqn_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4,8 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_fail 1 qnet_seed1.pt idqn_seed1_shuffled_path.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4,8 --eval-stale 0 --eval-shuffle path --eval-tag shuffled_path
+idqn_p4_fail 2 qnet_seed2.pt idqn_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2,4 --eval-tag base
+idqn_p4_fail 2 qnet_seed2.pt idqn_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_fail 2 qnet_seed2.pt idqn_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_fail 2 qnet_seed2.pt idqn_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4,8 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_fail 2 qnet_seed2.pt idqn_seed2_shuffled_path.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4,8 --eval-stale 0 --eval-shuffle path --eval-tag shuffled_path
+idqn_p4_rh 0 qnet_seed0.pt idqn_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --eval-tag base
+idqn_p4_rh 0 qnet_seed0.pt idqn_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_rh 0 qnet_seed0.pt idqn_seed0_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shiftA_shuffled_all
+idqn_p4_rh 0 qnet_seed0.pt idqn_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_rh 0 qnet_seed0.pt idqn_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_rh 1 qnet_seed1.pt idqn_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --eval-tag base
+idqn_p4_rh 1 qnet_seed1.pt idqn_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_rh 1 qnet_seed1.pt idqn_seed1_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shiftA_shuffled_all
+idqn_p4_rh 1 qnet_seed1.pt idqn_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_rh 1 qnet_seed1.pt idqn_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_rh 2 qnet_seed2.pt idqn_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --eval-tag base
+idqn_p4_rh 2 qnet_seed2.pt idqn_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_rh 2 qnet_seed2.pt idqn_seed2_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shiftA_shuffled_all
+idqn_p4_rh 2 qnet_seed2.pt idqn_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_rh 2 qnet_seed2.pt idqn_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_rhf 0 qnet_seed0.pt idqn_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --eval-tag base
+idqn_p4_rhf 0 qnet_seed0.pt idqn_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_rhf 0 qnet_seed0.pt idqn_seed0_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shiftA_shuffled_all
+idqn_p4_rhf 0 qnet_seed0.pt idqn_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_rhf 0 qnet_seed0.pt idqn_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_rhf 1 qnet_seed1.pt idqn_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --eval-tag base
+idqn_p4_rhf 1 qnet_seed1.pt idqn_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_rhf 1 qnet_seed1.pt idqn_seed1_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shiftA_shuffled_all
+idqn_p4_rhf 1 qnet_seed1.pt idqn_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_rhf 1 qnet_seed1.pt idqn_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+idqn_p4_rhf 2 qnet_seed2.pt idqn_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --eval-tag base
+idqn_p4_rhf 2 qnet_seed2.pt idqn_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftA
+idqn_p4_rhf 2 qnet_seed2.pt idqn_seed2_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shiftA_shuffled_all
+idqn_p4_rhf 2 qnet_seed2.pt idqn_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-tag shiftB
+idqn_p4_rhf 2 qnet_seed2.pt idqn_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --eval-shuffle all --eval-tag shuffled_all
+ac_local_p4 0 ac_local_seed0.pt ac_local_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --eval-tag base
+ac_local_p4 0 ac_local_seed0.pt ac_local_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftA
+ac_local_p4 0 ac_local_seed0.pt ac_local_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftB
+ac_local_p4 0 ac_local_seed0.pt ac_local_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+ac_local_p4 1 ac_local_seed1.pt ac_local_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --eval-tag base
+ac_local_p4 1 ac_local_seed1.pt ac_local_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftA
+ac_local_p4 1 ac_local_seed1.pt ac_local_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftB
+ac_local_p4 1 ac_local_seed1.pt ac_local_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+ac_local_p4 2 ac_local_seed2.pt ac_local_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --eval-tag base
+ac_local_p4 2 ac_local_seed2.pt ac_local_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftA
+ac_local_p4 2 ac_local_seed2.pt ac_local_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftB
+ac_local_p4 2 ac_local_seed2.pt ac_local_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+ac_central_p4 0 ac_central_seed0.pt ac_central_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --eval-tag base
+ac_central_p4 0 ac_central_seed0.pt ac_central_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftA
+ac_central_p4 0 ac_central_seed0.pt ac_central_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftB
+ac_central_p4 0 ac_central_seed0.pt ac_central_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shuffled_all
+ac_central_p4 1 ac_central_seed1.pt ac_central_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --eval-tag base
+ac_central_p4 1 ac_central_seed1.pt ac_central_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftA
+ac_central_p4 1 ac_central_seed1.pt ac_central_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftB
+ac_central_p4 1 ac_central_seed1.pt ac_central_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shuffled_all
+ac_central_p4 2 ac_central_seed2.pt ac_central_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --eval-tag base
+ac_central_p4 2 ac_central_seed2.pt ac_central_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftA
+ac_central_p4 2 ac_central_seed2.pt ac_central_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftB
+ac_central_p4 2 ac_central_seed2.pt ac_central_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shuffled_all
+ac_local_rhf 0 ac_local_seed0.pt ac_local_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --eval-tag base
+ac_local_rhf 0 ac_local_seed0.pt ac_local_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftA
+ac_local_rhf 0 ac_local_seed0.pt ac_local_seed0_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_local_rhf 0 ac_local_seed0.pt ac_local_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftB
+ac_local_rhf 0 ac_local_seed0.pt ac_local_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+ac_local_rhf 1 ac_local_seed1.pt ac_local_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --eval-tag base
+ac_local_rhf 1 ac_local_seed1.pt ac_local_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftA
+ac_local_rhf 1 ac_local_seed1.pt ac_local_seed1_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_local_rhf 1 ac_local_seed1.pt ac_local_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftB
+ac_local_rhf 1 ac_local_seed1.pt ac_local_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+ac_local_rhf 2 ac_local_seed2.pt ac_local_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --eval-tag base
+ac_local_rhf 2 ac_local_seed2.pt ac_local_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftA
+ac_local_rhf 2 ac_local_seed2.pt ac_local_seed2_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_local_rhf 2 ac_local_seed2.pt ac_local_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-tag shiftB
+ac_local_rhf 2 ac_local_seed2.pt ac_local_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+ac_central_rhf 0 ac_central_seed0.pt ac_central_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --eval-tag base
+ac_central_rhf 0 ac_central_seed0.pt ac_central_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftA
+ac_central_rhf 0 ac_central_seed0.pt ac_central_seed0_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_central_rhf 0 ac_central_seed0.pt ac_central_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftB
+ac_central_rhf 0 ac_central_seed0.pt ac_central_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shuffled_all
+ac_central_rhf 1 ac_central_seed1.pt ac_central_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --eval-tag base
+ac_central_rhf 1 ac_central_seed1.pt ac_central_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftA
+ac_central_rhf 1 ac_central_seed1.pt ac_central_seed1_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_central_rhf 1 ac_central_seed1.pt ac_central_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftB
+ac_central_rhf 1 ac_central_seed1.pt ac_central_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shuffled_all
+ac_central_rhf 2 ac_central_seed2.pt ac_central_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --eval-tag base
+ac_central_rhf 2 ac_central_seed2.pt ac_central_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftA
+ac_central_rhf 2 ac_central_seed2.pt ac_central_seed2_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_central_rhf 2 ac_central_seed2.pt ac_central_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-tag shiftB
+ac_central_rhf 2 ac_central_seed2.pt ac_central_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --eval-shuffle all --eval-tag shuffled_all
+ac_local_duel_rhf 0 ac_local_duel_seed0.pt ac_local_duel_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --duelling --eval-tag base
+ac_local_duel_rhf 0 ac_local_duel_seed0.pt ac_local_duel_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-tag shiftA
+ac_local_duel_rhf 0 ac_local_duel_seed0.pt ac_local_duel_seed0_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_local_duel_rhf 0 ac_local_duel_seed0.pt ac_local_duel_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-tag shiftB
+ac_local_duel_rhf 0 ac_local_duel_seed0.pt ac_local_duel_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-shuffle all --eval-tag shuffled_all
+ac_local_duel_rhf 1 ac_local_duel_seed1.pt ac_local_duel_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --duelling --eval-tag base
+ac_local_duel_rhf 1 ac_local_duel_seed1.pt ac_local_duel_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-tag shiftA
+ac_local_duel_rhf 1 ac_local_duel_seed1.pt ac_local_duel_seed1_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_local_duel_rhf 1 ac_local_duel_seed1.pt ac_local_duel_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-tag shiftB
+ac_local_duel_rhf 1 ac_local_duel_seed1.pt ac_local_duel_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-shuffle all --eval-tag shuffled_all
+ac_local_duel_rhf 2 ac_local_duel_seed2.pt ac_local_duel_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic local --duelling --eval-tag base
+ac_local_duel_rhf 2 ac_local_duel_seed2.pt ac_local_duel_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-tag shiftA
+ac_local_duel_rhf 2 ac_local_duel_seed2.pt ac_local_duel_seed2_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_local_duel_rhf 2 ac_local_duel_seed2.pt ac_local_duel_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-tag shiftB
+ac_local_duel_rhf 2 ac_local_duel_seed2.pt ac_local_duel_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic local --duelling --eval-shuffle all --eval-tag shuffled_all
+ac_central_duel_rhf 0 ac_central_duel_seed0.pt ac_central_duel_seed0.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --duelling --eval-tag base
+ac_central_duel_rhf 0 ac_central_duel_seed0.pt ac_central_duel_seed0_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-tag shiftA
+ac_central_duel_rhf 0 ac_central_duel_seed0.pt ac_central_duel_seed0_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_central_duel_rhf 0 ac_central_duel_seed0.pt ac_central_duel_seed0_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-tag shiftB
+ac_central_duel_rhf 0 ac_central_duel_seed0.pt ac_central_duel_seed0_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 0 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-shuffle all --eval-tag shuffled_all
+ac_central_duel_rhf 1 ac_central_duel_seed1.pt ac_central_duel_seed1.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --duelling --eval-tag base
+ac_central_duel_rhf 1 ac_central_duel_seed1.pt ac_central_duel_seed1_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-tag shiftA
+ac_central_duel_rhf 1 ac_central_duel_seed1.pt ac_central_duel_seed1_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_central_duel_rhf 1 ac_central_duel_seed1.pt ac_central_duel_seed1_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-tag shiftB
+ac_central_duel_rhf 1 ac_central_duel_seed1.pt ac_central_duel_seed1_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 1 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-shuffle all --eval-tag shuffled_all
+ac_central_duel_rhf 2 ac_central_duel_seed2.pt ac_central_duel_seed2.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,2,4,6,8 --eval-stale 0,2 --learner ac --critic central --duelling --eval-tag base
+ac_central_duel_rhf 2 ac_central_duel_seed2.pt ac_central_duel_seed2_shiftA.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-tag shiftA
+ac_central_duel_rhf 2 ac_central_duel_seed2.pt ac_central_duel_seed2_shiftA_shuffled_all.json --config configs/v2_pilot4_lc_shiftA.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-shuffle all --eval-tag shiftA_shuffled_all
+ac_central_duel_rhf 2 ac_central_duel_seed2.pt ac_central_duel_seed2_shiftB.json --config configs/v2_pilot4_lc_shiftB.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-tag shiftB
+ac_central_duel_rhf 2 ac_central_duel_seed2.pt ac_central_duel_seed2_shuffled_all.json --config configs/v2_pilot4_lc.json --seed 2 --eval-failures 0,4 --eval-stale 0 --learner ac --critic central --duelling --eval-shuffle all --eval-tag shuffled_all
+E040s2/flow 0 ac_local_seed0.pt ac_local_seed0.json --config configs/v2_zoo_geant2012_10x_s0.json --seed 0 --eval-failures 0,4,8 --eval-stale 0 --learner ac --critic local --eval-rules random+flow,greedy --eval-tag base
+E040s2/flow 0 ac_local_seed0.pt ac_local_seed0_shuffled_all.json --config configs/v2_zoo_geant2012_10x_s0.json --seed 0 --eval-failures 0 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+E040s2/flow 1 ac_local_seed1.pt ac_local_seed1.json --config configs/v2_zoo_geant2012_10x_s1.json --seed 1 --eval-failures 0,4,8 --eval-stale 0 --learner ac --critic local --eval-rules random+flow,greedy --eval-tag base
+E040s2/flow 1 ac_local_seed1.pt ac_local_seed1_shuffled_all.json --config configs/v2_zoo_geant2012_10x_s1.json --seed 1 --eval-failures 0 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
+E040s2/flow 2 ac_local_seed2.pt ac_local_seed2.json --config configs/v2_zoo_geant2012_10x_s2.json --seed 2 --eval-failures 0,4,8 --eval-stale 0 --learner ac --critic local --eval-rules random+flow,greedy --eval-tag base
+E040s2/flow 2 ac_local_seed2.pt ac_local_seed2_shuffled_all.json --config configs/v2_zoo_geant2012_10x_s2.json --seed 2 --eval-failures 0 --eval-stale 0 --learner ac --critic local --eval-shuffle all --eval-tag shuffled_all
