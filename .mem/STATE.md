@@ -27,8 +27,7 @@ Paper 1: T1-T3 done · T4 part 1 done (12-02), rest in paper.md 'To do' · E040 
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
-- E040 verdict 'H1 refuted / H0 on credit' (reviewer changed from MIXED): accept? then log eval case in .mem/eval-cases.md.
-- E041 contract defaults (0 GPU, 12 CPU-h, 2 code days, 3 sessions) set by agent: confirm.
+- none (12-09: E040 verdict accepted, eval case logged; E041 contract defaults confirmed)
 
 ## EXACT next step
 1. P4 (D34): research-paper-writer, rescope C1 in paper1_v2 per paper.md D34 item (title/abstract/intro/credit sec/conclusion + Geant2012 row). paper/ edits = Pedro present.

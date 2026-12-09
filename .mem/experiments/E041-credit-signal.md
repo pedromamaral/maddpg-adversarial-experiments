@@ -21,6 +21,6 @@ contract:
 ## Success / guardrails
 - Sanity: live share at SP-86 3x reproduces K04 (~3% at k=4 3x) within a factor 1.5, else flag the tool.
 ## Status
-proposed 2026-12-09, after P4 (paper rescope) and P3 (D32 re-eval). Contract defaults set by agent: Pedro to confirm.
+proposed 2026-12-09, after P4 (paper rescope) and P3 (D32 re-eval). Contract defaults confirmed by Pedro 2026-12-09.
 ## Results
 ## Verdict
