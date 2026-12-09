@@ -27,12 +27,13 @@ Paper 1: T1-T3 done · T4 part 1 done (12-02), rest in paper.md 'To do' · E040 
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
+- E041 smoke blocked by project hook (12-09; likely matched `docker run --rm` + host_data; it only removes the container): on server `cd ~/maddpg-adversarial-experiments && git pull && mkdir -p host_data/results/E041_smoke && docker run --rm --name maddpg-E041-smoke -e TQDM_DISABLE=1 --cpus 1 -v $(pwd)/host_data:/workspace/data -v $(pwd)/src:/workspace/src -v $(pwd)/configs:/workspace/configs -v $(pwd)/tools:/workspace/tools -w /workspace --entrypoint python3 maddpg-exp:latest tools/credit_signal.py --src src --config configs/v2_pilot4_lc.json --load 3 --episodes 1 --out data/results/E041_smoke/sp86.json` (tool @c0e9d6c). Run it, or allow it.
 - none (12-09: P4 title confirmed, committed)
 - after D32re check: promote mirror files over originals in host_data/results/<run>/ or point paper1_tables.py at D32/?
 
 ## EXACT next step
 1. D32re running. When 'D32 all done': rsync host_data/results/D32 (infra.md, JSON only), python3 tools/d32_check.py (max|d| vs originals ~0, series present). P3 numbers -> research-think analyze (K27 caveat).
-2. research-do implement E041 (card .mem/experiments/E041-credit-signal.md, A052), <=2 code days.
+2. E041: tool tools/credit_signal.py @c0e9d6c, SNR definition fixed in card; smoke pending (hook, see Open for Pedro). Then tools/run_E041.sh (3 graphs, 20 eps) + tools/e041_compare.py (bootstrap ratio), deploy, fetch, analyze.
 3. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
 
 ## Read next
