@@ -72,3 +72,5 @@ Launcher tools/run_E040s2.sh; configs v2_zoo_geant2012_10x_s{0,1,2}.json = v2_zo
 Step arm: E037 pipeline -> host_data/results/E040s2_step_s<s>/E040s2_eval/n_{0,4,8}. Flow arm: E021 flags (--batch 256 --updates 20) -> host_data/results/E040s2/flow/ac_local_seed<s>.json (+ _shuffled_all.json, n=0).
 Deviation to note: whole-obs shuffle exists only in idqn_control, so it is run on the flow arm only (the step pipeline has no shuffle; E037 had none either).
 Smoke (server container, 2 eps / 1 epoch): all four commands ran and wrote outputs; run_eval.sh not smoke-tested (unchanged E037 path, LOAD=10).
+## Stage 2 fetched (2026-12-09)
+All 20 files (3x step train+eval n0/4/8, 6 flow, 2 screen) in host_data/results/E040s2*; metrics keyed s2/* in .mem/results/E040.json (rebuilt by hand; backup of pre-fetch record not kept in repo). Step eval: 'policy'/'random+flow' (=ECMP)/'greedy' per n; flow eval has learner pdr only (baselines from step eval, same config/load). Eval finished inside each step job (no separate eval lag). Not interpreted: research-think analyze E040.
