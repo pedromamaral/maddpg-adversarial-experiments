@@ -19,7 +19,7 @@ def snr(rows, col):
 E = {g: eps(g) for g in G if os.path.exists(os.path.join(D, f'{g}.npz'))}
 for g in E:
     j = json.load(open(os.path.join(D, f'{g}.json')))
-    print(f"{g:10s} A={j['agents']} live={j['live_share']:.4f} contested={j['contested_decisions']} "
+    print(f"{g:10s} A={j['agents']} live_k04={j['live_share_k04']:.4f} place={j['placement_share']:.4f} contested={j['contested_decisions']} "
           f"SNR_step={j['snr_step']:.4f} SNR_flow={j['snr_flow']:.4f} dilution={j['dilution_flow_over_step']}")
 rng = np.random.default_rng(0)
 

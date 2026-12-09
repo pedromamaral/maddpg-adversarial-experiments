@@ -9,7 +9,8 @@ that did not is a causal effect (K12 method, as tools/own_flow_effect.py). For e
       decision step, truncated at episode end  -> what a step-credit learner is rewarded with
   r   delivered share of the decision's own flow  -> what a per-decision (flow) credit learner is rewarded with
 SNR_step = |E[G|ll] - E[G|not]| / sd(G);  SNR_flow = |E[r|ll] - E[r|not]| / sd(r);  dilution = SNR_flow / SNR_step.
-Also: agents, live share (agent-destination decisions per step that place traffic), contested decisions.
+Also: agents; live_share_k04 (agent-destination pairs with a flow in progress, per step: K04's 'active decisions',
+ tools/traffic_granularity.py); placement_share (pairs placing a new flow per step); contested decisions.
 Per-episode arrays are saved (.npz next to --out) for the bootstrap in tools/e041_compare.py.
 
     python tools/credit_signal.py --config configs/v2_pilot4_lc.json --load 3 --out data/results/E041/sp86.json
@@ -49,7 +50,7 @@ A, ND = len(tr), len(eng.topology.access_nodes)
 
 random.seed(args.seed); np.random.seed(args.seed)
 rng = random.Random(args.seed + 999)
-eps, live = [], []
+eps, live, active = [], [], []
 for _ in range(args.episodes):
     eng.topology.restore_intact()
     eng.reset_with_load(offered_load_factor=args.load)
@@ -61,6 +62,7 @@ for _ in range(args.episodes):
         rew = np.asarray(out[1], dtype=float)
         assert len(rew) == len(hosts), f"rewards {len(rew)} != hosts {len(hosts)}"
         R.append(rew)
+        active.append(len({(f['src'], f['dst']) for f in eng._active_flows}) / (A * ND))   # K04 definition
     R = np.stack(R)                                   # [T, hosts]
     G = np.zeros_like(R)                              # discounted return from each step, per host
     acc = np.zeros(R.shape[1])
@@ -93,7 +95,8 @@ ll, G, r = allr[:, 0], allr[:, 1], allr[:, 2]
 s_step, d_step = snr(G, ll)
 s_flow, d_flow = snr(r, ll)
 res = {'config': args.config, 'load': args.load, 'episodes': args.episodes, 'gamma': args.gamma, 'seed': args.seed,
-       'agents': A, 'destinations': ND, 'live_share': round(float(np.mean(live)), 5),
+       'agents': A, 'destinations': ND, 'live_share_k04': round(float(np.mean(active)), 5),
+       'placement_share': round(float(np.mean(live)), 5),
        'contested_decisions': int(len(allr)), 'least_loaded_share': round(float(ll.mean()), 3),
        'step_effect': round(float(d_step), 4), 'step_sd': round(float(G.std()), 4), 'snr_step': round(float(s_step), 5),
        'flow_effect_pp': round(100 * float(d_flow), 2), 'flow_sd_pp': round(100 * float(r.std()), 2),
