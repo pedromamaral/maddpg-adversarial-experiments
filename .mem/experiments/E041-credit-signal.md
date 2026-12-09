@@ -22,6 +22,7 @@ contract:
 ## Success / guardrails
 - Sanity: live share at SP-86 3x reproduces K04 (~3% at k=4 3x) within a factor 1.5, else flag the tool.
 ## Status
+DEPLOYED 2026-12-09 23:09 UTC (@5fa5b11, tools/run_E041.sh). Smoke (SP-86 3x, 1 ep): live_share_k04 0.0295 vs K04 ~3% -> sanity guardrail PASS (first smoke used placement share 0.0031, a different quantity; K04 definition added before any full run). snr_step/snr_flow not looked at beyond the smoke.
 proposed 2026-12-09, after P4 (paper rescope) and P3 (D32 re-eval). Contract defaults confirmed by Pedro 2026-12-09.
 ## Results
 ## Verdict

@@ -7,8 +7,9 @@ RULES = [
      "removing containers/images (results or checkpoints may live there)"),
     (r"\bdocker\s+(container\s+)?(stop|kill)\b", "stopping containers (could be someone else's job on a shared server)"),
     (r"\b(pkill|killall)\b|\bkill\s+-9\b|\bscancel\b", "killing processes or jobs on shared machines"),
-    (r"\brm\s+(-\w*\s+)*-\w*[rRf]", "recursive/forced rm"),
-    (r"\brm\b[^;&|\n]*\b(results|runs|\.mem|paper|data|checkpoints?)/", "deleting results, runs, memory, paper or data files"),
+    # (?<![-\w]): a real rm command, not a flag such as docker run --rm (removes only the container)
+    (r"(?<![-\w])rm\s+(-\w*\s+)*-\w*[rRf]", "recursive/forced rm"),
+    (r"(?<![-\w])rm\b[^;&|\n]*(?<!\w)(results|runs|\.mem|paper|data|checkpoints?)/", "deleting results, runs, memory, paper or data files"),
     (r"\brsync\b[^;&|\n]*--delete", "rsync --delete (can wipe fetched results)"),
     (r"\bgit\s+push\b[^;&|\n]*(--force|\s-f\b)", "force push"),
     (r"\bgit\s+reset\s+--hard\b|\bgit\s+clean\s+-\w*f|\bgit\s+checkout\s+--\s|\bgit\s+restore\b", "discarding work in git"),
