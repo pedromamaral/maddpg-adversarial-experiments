@@ -6,7 +6,8 @@
 - H1 (dilution explains K05 vs K27): SNR(Geant2012) >= 2 x SNR(SP-86). Deltacom is not predicted (both credits fail there for alignment, K23).
 - H0: SNR(Geant2012) <= 1.25 x SNR(SP-86) -> dilution does not explain it; C1 wording stays 'SP-86-specific'. Between 1.25x and 2x: report as is, no mechanism claim.
 - Noise: bootstrap over the 20 episodes; a ratio whose 95% interval spans the band is inconclusive.
-- Exact SNR definition may be fixed at implement BEFORE the first full run (smoke on 1 ep allowed); any change after seeing full numbers = pre-registration edit (ask).
+- SNR FIXED at implement (2026-12-09, before any full run; smoke only): the card's 'paired counterfactual re-run of one step' is replaced by the K12 natural experiment (ECMP randomises the path, so group differences are causal; no env snapshots, and a one-step reward window would miss delivery that happens later). Per contested decision (>=2 distinct paths, util spread > 0, step <= T-20, as own_flow_effect.py): ll = chose a least-utilised path; G = discounted return of the deciding agent's own step reward from the decision step (gamma 0.95, the step pipeline's), truncated at episode end; r = own flow's delivered share. SNR_step = |E[G|ll] - E[G|not]| / sd(G) (PRIMARY, used in H1/H0). SNR_flow = |E[r|ll] - E[r|not]| / sd(r) (context). Also dilution D = SNR_flow / SNR_step. 95% CI of SNR_step(Geant)/SNR_step(SP-86) by episode bootstrap (2000 draws, graphs resampled independently). Tool tools/credit_signal.py; compare tools/e041_compare.py.
+- Original note: exact SNR definition may be fixed at implement BEFORE the first full run (smoke on 1 ep allowed); any change after seeing full numbers = pre-registration edit (ask).
 ## Change / config
 - Extend tools/own_flow_effect.py behind a flag (--credit-signal) or new tools/credit_signal.py; existing outputs unchanged. Output host_data/results/E041/<graph>.json.
 ## Contract (the agent may act alone only inside this block)
