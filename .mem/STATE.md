@@ -1,7 +1,7 @@
-# STATE — 2026-12-09
+# STATE — 2026-12-09 (P4 done)
 
-branch main @ 545aaf5 (T4 part 1 pushed); working tree clean except LaTeX build files in paper/paper1_v2 (untracked).
-phase this session (12-09): fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
+branch main @ 545aaf5 (T4 part 1 pushed); P4 edits uncommitted (tex, paper1_tables.py, numbers.json, T11g table, .mem); LaTeX build files untracked.
+phase 12-09b: P4 done: C1 rescoped in paper1_v2 (title/abstract/intro contrib+positioning/sec:credit + tab:geant/discussion 2 clauses/conclusion+future work); tools/paper1_tables.py new T11g_geant2012 block (NUM geant2012_10x) from E040s2; uncommitted. Earlier 12-09: fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
 
@@ -27,13 +27,12 @@ Paper 1: T1-T3 done · T4 part 1 done (12-02), rest in paper.md 'To do' · E040 
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
-- none (12-09: E040 verdict accepted, eval case logged; E041 contract defaults confirmed)
+- confirm new title (P4) and commit/push of P4 edits
 
 ## EXACT next step
-1. P4 (D34): research-paper-writer, rescope C1 in paper1_v2 per paper.md D34 item (title/abstract/intro/credit sec/conclusion + Geant2012 row). paper/ edits = Pedro present.
-2. research-do implement D32 re-eval: eval-only launcher over every learner cell the tables read (fail0-8, stale2, shiftA/B, _shuffled, _shuffled_all) + P3: ECMP/greedy in idqn_control on E040 flow arm; deploy via git pull (server free).
-3. research-do implement E041 (card .mem/experiments/E041-credit-signal.md, A052), <=2 code days.
-4. T4 part 2 (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
+1. research-do implement D32 re-eval: eval-only launcher over every learner cell the tables read (fail0-8, stale2, shiftA/B, _shuffled, _shuffled_all) + P3: ECMP/greedy in idqn_control on E040 flow arm; deploy via git pull (server free).
+2. research-do implement E041 (card .mem/experiments/E041-credit-signal.md, A052), <=2 code days.
+3. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
 
 ## Read next
 paper.md ('To do'), experiments/E040-credit-second-topology.md (Stage 2 prediction), decisions.md D31-D32.
