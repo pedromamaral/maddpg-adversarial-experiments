@@ -1,5 +1,5 @@
 # E040 — Credit effect on a second public topology (A043 retargeted, D29)
-Status: stage 2 DEPLOYED 2026-12-01 23:35 UTC (@9c7e74d, tools/run_E040s2.sh, configs/v2_zoo_geant2012_10x_s{0,1,2}.json); hard stop 2026-12-15. Earlier: stage 1 DONE 2026-11-12 18:53 (@dd10c82), analysed 2026-11-15: no go at the gridded loads; stage 1b (finer loads) proposed, stage 2 not started. Avenue A043. Staged: stage 2 only on a go from stage 1.
+Status: DONE, analysed 2026-12-09: H1 refuted, H0 on the credit contrast (no credit effect on Geant2012; both credits learn). Stage 2 deployed 2026-12-01 23:35 UTC (@9c7e74d, tools/run_E040s2.sh, configs/v2_zoo_geant2012_10x_s{0,1,2}.json); hard stop 2026-12-15. Earlier: stage 1 DONE 2026-11-12 18:53 (@dd10c82), analysed 2026-11-15: no go at the gridded loads; stage 1b (finer loads) proposed, stage 2 not started. Avenue A043. Staged: stage 2 only on a go from stage 1.
 
 Hypothesis H1: per-decision flow credit beats step credit and ECMP wherever own-flow gain is aligned with system gain (as SP-86, K12, K18), so the SP-86 credit effect (K05) reappears on a public topology selected for alignment.
  H0: on an aligned topology with headroom flow credit still ~ step ~ ECMP -> C1's credit effect is an SP-86 fact; title and abstract scoped to it.
@@ -74,3 +74,19 @@ Deviation to note: whole-obs shuffle exists only in idqn_control, so it is run o
 Smoke (server container, 2 eps / 1 epoch): all four commands ran and wrote outputs; run_eval.sh not smoke-tested (unchanged E037 path, LOAD=10).
 ## Stage 2 fetched (2026-12-09)
 All 20 files (3x step train+eval n0/4/8, 6 flow, 2 screen) in host_data/results/E040s2*; metrics keyed s2/* in .mem/results/E040.json (rebuilt by hand; backup of pre-fetch record not kept in repo). Step eval: 'policy'/'random+flow' (=ECMP)/'greedy' per n; flow eval has learner pdr only (baselines from step eval, same config/load). Eval finished inside each step job (no separate eval lag). Not interpreted: research-think analyze E040.
+## Stage 2 results (Geant2012 10x, n=0 train, 3 seeds, 20 paired eval eps; .mem/results/E040.json s2/*)
+| n | step (spread) | flow (spread) | ECMP | greedy | flow-step (per seed) | flow-ECMP | step-ECMP |
+|---|---|---|---|---|---|---|---|
+| 0 | 87.98 (1.14) | 88.91 (0.33) | 84.53 | 87.67 | +0.94 (+0.69/+1.50/+0.62) | +4.38 | +3.45 |
+| 4 | 75.08 (1.83) | 75.13 (0.34) | 74.55 | 78.97 | +0.05 (+0.90/-1.27/+0.53) | +0.58 | +0.53 |
+| 8 | 67.65 (1.22) | 68.91 (0.52) | 66.92 | 70.73 | +1.26 (+1.57/+0.37/+1.85) | +1.99 | +0.73 |
+Flow whole-obs shuffle n=0: -0.29/-0.30/-0.40 (static table). Flow least-loaded 0.53-0.55 vs chance 0.44-0.45. Headroom screen seeds: 3.14 / 3.05 / 2.64 (mean 2.94, below the 3 pp bar on average).
+## Interpretation (stage 2, 2026-12-09)
+- Rule applicable: yes (GO graph and load, 3 seeds, n=0 training, n=0/4/8 eval, as pre-registered). Precondition shaky: headroom ~2.9 pp on 3 screen seeds; both learners beat rules-greedy anyway, so the headroom did not cap them.
+- Credit contrast: flow-step +0.94 < bar max(1.3, 2x1.14=2.28) and < REF seed noise 1.3; 1/3 seeds >1.3, only nominally. No credit effect. H1's 'step within ECMP +-1.5' fails: step learns too (+3.45, above greedy).
+- Learnability: both credits beat ECMP by far (+4.4 flow, +3.5 step), so this aligned graph is learnable regardless of credit; what is learned is static (shuffle -0.3).
+- Caveat (reviewer): flow PDR is from idqn_control's eval, step/ECMP/greedy from run_eval, not paired; a pipeline offset of ~0.5-1 pp could create or hide the flow-step gap. Missing cell: ECMP/greedy evaluated in idqn_control on the flow arm's episodes (eval-only, cheap). flow-ECMP and step-ECMP are far outside that.
+- Under failures (n=0 training) both near ECMP, far below greedy: expected.
+## Verdict (stage 2)
+H1 REFUTED; H0 on the credit contrast (H0's 'or' clause met: flow-step <= max(1.3, 2x spread)). The card's Reading would call it 'one of the two' (flow-ECMP clears, flow-step not) -> report as is; same consequence: C1 not widened, credit effect shown on SP-86 only. Alignment (K12/K26) did not predict a credit effect; it may predict learnability (post hoc, not a claim). Reviewer changed the label from MIXED to H0 (flow-ECMP is not a credit contrast).
+
