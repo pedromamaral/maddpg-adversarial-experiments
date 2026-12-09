@@ -27,6 +27,7 @@ Paper 1: T1-T3 done · T4 part 1 done (12-02), rest in paper.md 'To do' · E040 
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
+- Untrack .mem/results/E041.json (force-added by mistake in 5bc0e55; results/ is gitignored, file stays on disk): `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'` (hook blocks it as text).
 - none (12-09: P4 title confirmed, committed)
 - after D32re check: promote mirror files over originals in host_data/results/<run>/ or point paper1_tables.py at D32/?
 
