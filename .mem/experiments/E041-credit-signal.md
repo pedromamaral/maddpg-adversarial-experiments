@@ -25,4 +25,11 @@ contract:
 DEPLOYED 2026-12-09 23:09 UTC (@5fa5b11, tools/run_E041.sh). Smoke (SP-86 3x, 1 ep): live_share_k04 0.0295 vs K04 ~3% -> sanity guardrail PASS (first smoke used placement share 0.0031, a different quantity; K04 definition added before any full run). snr_step/snr_flow not looked at beyond the smoke.
 proposed 2026-12-09, after P4 (paper rescope) and P3 (D32 re-eval). Contract defaults confirmed by Pedro 2026-12-09.
 ## Results
+Fetched 2026-12-09 23:27 (.mem/results/E041.json). Not interpreted.
+| graph | A | live_k04 | contested | SNR_step | SNR_flow | flow/step |
+|---|---|---|---|---|---|---|
+| SP-86 3x | 14 | 0.0303 | 4632 | 0.2376 | 0.5140 | 2.16 |
+| Deltacom 8x | 14 | 0.0629 | 4655 | 0.1677 | 0.1430 | 0.85 |
+| Geant2012 10x | 14 | 0.0725 | 10992 | 0.1645 | 0.5993 | 3.64 |
+SNR_step(Geant)/SNR_step(SP-86) = 0.692, 95% [0.417, 1.037]; SNR_flow ratio 1.166 [1.035, 1.313].
 ## Verdict

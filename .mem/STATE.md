@@ -16,7 +16,6 @@ E036 (K25): searched tables below ECMP on shifts; headroom = training demand onl
 E034 (K21): failure reaction shared by DQN and MADDPG LC/CC rhf on SP-86, runs via path_util. D25: no GNN in Paper 1.
 
 ## Active runs
-E041 on server (12-09 23:09 UTC, @5fa5b11): 3 graphs x 20 eps rules-only, ~10-30 min; ~/idqn/run_E041.done. Smoke sanity PASS (live 2.95% vs K04 3%).
 D32re on server (12-09 22:35 UTC, @ac6eabb; 7/156 ok, 0 FAIL at 23:09): 156 eval-only re-runs into mirror host_data/results/D32/ + P3 rules on E040 flow arm. ~/idqn/run_D32.done; ETA unmeasured (6-12 h guess). Smoke OK (pdr_series + rules present).
 
 ## Open problem
@@ -33,7 +32,7 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## EXACT next step
 1. D32re running. When 'D32 all done': rsync host_data/results/D32 (infra.md, JSON only), python3 tools/d32_check.py (max|d| vs originals ~0, series present). P3 numbers -> research-think analyze (K27 caveat).
-2. E041 running: when 'E041 all done' -> rsync host_data/results/E041 (json+npz), python3 tools/e041_compare.py, then research-think analyze E041 against the card (ratio CI vs 1.25x / 2x).
+2. research-think analyze E041 (fetched 12-09 23:27; .mem/results/E041.json, card Results table). Fresh session.
 3. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
 
 ## Read next
