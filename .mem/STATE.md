@@ -1,7 +1,7 @@
 # STATE — 2026-12-09 (P4 done)
 
-branch main @ 545aaf5 (T4 part 1 pushed); P4 edits uncommitted (tex, paper1_tables.py, numbers.json, T11g table, .mem); LaTeX build files untracked.
-phase 12-09b: P4 done: C1 rescoped in paper1_v2 (title/abstract/intro contrib+positioning/sec:credit + tab:geant/discussion 2 clauses/conclusion+future work); tools/paper1_tables.py new T11g_geant2012 block (NUM geant2012_10x) from E040s2; uncommitted. Earlier 12-09: fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
+branch main @ 545aaf5 (T4 part 1 pushed); P4 committed+pushed; LaTeX build files untracked.
+phase 12-09b: P4 done: C1 rescoped in paper1_v2 (title/abstract/intro contrib+positioning/sec:credit + tab:geant/discussion 2 clauses/conclusion+future work); tools/paper1_tables.py new T11g_geant2012 block (NUM geant2012_10x) from E040s2; pushed. Earlier 12-09: fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
 
@@ -27,7 +27,7 @@ Paper 1: T1-T3 done · T4 part 1 done (12-02), rest in paper.md 'To do' · E040 
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
-- confirm new title (P4) and commit/push of P4 edits
+- none (12-09: P4 title confirmed, committed)
 - after D32re check: promote mirror files over originals in host_data/results/<run>/ or point paper1_tables.py at D32/?
 
 ## EXACT next step

@@ -351,6 +351,29 @@ write_table('TA_ci', ['Difference (PDR points)', r'$\Delta$', '95\\% interval', 
             note='dagger: interval includes 0. episode = paired-episode hierarchical bootstrap; '
                  'seed-range = min..max over seed differences (no per-episode data yet, D32)')
 
+# ── T11g: Geant2012 10x, step vs per-decision credit (E040 stage 2, K27, D34) ─────
+# Step arm: run_eval.sh ceilings (policy + ECMP + greedy, same episodes). Flow arm:
+# idqn_control eval (own pipeline; same-pipeline ECMP/greedy pending P3, D34).
+geant = {'step': {}, 'flow': {}, 'ecmp': {}, 'greedy': {}, 'flow_shuffled_all0': None}
+for n in (0, 4, 8):
+    cs = [ceiling(f'E040s2_step_s{s}', n, 'E040s2_eval') for s in range(3)]
+    cs = [c for c in cs if c]
+    geant['step'][n] = [c['policy'] for c in cs]
+    geant['ecmp'][n] = mean([c['random+flow'] for c in cs])
+    geant['greedy'][n] = mean([c['greedy'] for c in cs])
+    geant['flow'][n] = seeds('E040s2/flow', '', f'fail{n}')
+geant['flow_shuffled_all0'] = seeds('E040s2/flow', '_shuffled_all', 'fail0')
+geant['flow_ll0'] = mean(seeds('E040s2/flow', '', 'fail0', 'least_loaded'))
+geant['flow_chance0'] = mean(seeds('E040s2/flow', '', 'fail0', 'chance'))
+NUM['geant2012_10x'] = geant
+write_table('T11g_geant2012', ['Geant2012, $10\\times$', '$n=0$', '$n=4$', '$n=8$'], [
+    ['MADDPG-LC, step reward'] + [fmt(mean(geant['step'][n])) for n in (0, 4, 8)],
+    ['MADDPG-LC, per decision'] + [fmt(mean(geant['flow'][n])) for n in (0, 4, 8)],
+    'MID',
+    ['ECMP'] + [fmt(geant['ecmp'][n]) for n in (0, 4, 8)],
+    ['Greedy'] + [fmt(geant['greedy'][n]) for n in (0, 4, 8)],
+], note='E040 s2; 3 seeds each; flow arm evaluated in idqn_control (cross-pipeline, P3 pending)')
+
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'numbers.json'), 'w') as f:
     json.dump(NUM, f, indent=1, default=str)
