@@ -1,0 +1,26 @@
+# E041 — credit-signal (dilution) measurement across three graphs
+- Avenue A052 · claims C1 · D34 · follows K04, K05, K10, K27. Host: server (CPU only) or local.
+## Hypotheses (written 2026-12-09, before any code; confirmatory)
+- Setting: rules-only rollouts under ECMP, 20 eps, traffic seed 20240601; SP-86 3x (configs as K05/E012), Deltacom 8x (v2_deltacom), Geant2012 10x (v2_zoo_geant2012_10x_s0). No training.
+- Metrics per graph: A = PE agents; L = live share (agent-destination decisions per step that carry >=1 packet); SNR = mean |change in team step reward caused by flipping one live contested decision from its ECMP choice to least-loaded| / sd(team step reward), estimated by paired counterfactual re-runs of one step (K12-style paired method in own_flow_effect.py).
+- H1 (dilution explains K05 vs K27): SNR(Geant2012) >= 2 x SNR(SP-86). Deltacom is not predicted (both credits fail there for alignment, K23).
+- H0: SNR(Geant2012) <= 1.25 x SNR(SP-86) -> dilution does not explain it; C1 wording stays 'SP-86-specific'. Between 1.25x and 2x: report as is, no mechanism claim.
+- Noise: bootstrap over the 20 episodes; a ratio whose 95% interval spans the band is inconclusive.
+- Exact SNR definition may be fixed at implement BEFORE the first full run (smoke on 1 ep allowed); any change after seeing full numbers = pre-registration edit (ask).
+## Change / config
+- Extend tools/own_flow_effect.py behind a flag (--credit-signal) or new tools/credit_signal.py; existing outputs unchanged. Output host_data/results/E041/<graph>.json.
+## Contract (the agent may act alone only inside this block)
+```yaml
+contract:
+  budget: {gpu_h: 0, cpu_h: 12, code_days: 2, max_relaunches: 2, max_sessions: 3}
+  may_do_alone: [implement behind flag, smoke test, git push + git pull deploy on server, status, fetch, summarize, analyze against this card]
+  must_ask: [SNR/metric definition change after full numbers seen, baseline change, pre-registration edit, extra graphs or loads, any training run, docker rm/stop, any host other than server/local, paper/ edits]
+  stop_when: [verdict written, 2 code days spent without a smoke-tested tool (-> drop, C1 wording 'SP-86-specific'), 2 relaunches failed]
+  on_stop: write verdict + "Open for Pedro" in STATE.md; never start the next E### without a D#
+```
+## Success / guardrails
+- Sanity: live share at SP-86 3x reproduces K04 (~3% at k=4 3x) within a factor 1.5, else flag the tool.
+## Status
+proposed 2026-12-09, after P4 (paper rescope) and P3 (D32 re-eval). Contract defaults set by agent: Pedro to confirm.
+## Results
+## Verdict

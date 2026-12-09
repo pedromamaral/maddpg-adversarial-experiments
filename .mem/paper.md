@@ -52,9 +52,12 @@ F3 discussion: "adaptivity has a small and fragile value", "needs no telemetry a
 F4 "demand-robust" for the searched table: REFUTED by E036 (K25), say "on the training demand" in C4 text and F4_headroom caption. Keep the word for learned changing-hotspot tables only (K09), with the failure caveat (D20,D22).
 F5 any sentence that the learned policy "ignores" or "does not read" state: say it behaves as a static table on realised telemetry (shuffle, K08) but remains a function of path telemetry: adversarial values, each inside its normal range, still move it (E035, E038, K24, D30). Do not write 'only out-of-range' or 'in-distribution'. One sentence in discussion pointing to future attack work.
 
+- [D34, 2026-12-09] C1 everywhere (title, abstract, intro, sec credit, conclusion): 'credit decides whether MARL routing learns' -> scoped: necessary where team reward is sparse (SP-86), not sufficient (Deltacom), not needed on Geant2012 (K27). Add Geant2012 as third graph (step/flow/ECMP/greedy n=0/4/8 row) in scope paragraph; mechanism sentence from E041 if it supports, else 'SP-86-specific' wording.
+
 ## To do in tools/paper1_tables.py (T4)
 Left: D32 re-eval -> episode CIs; T9_static, T10_failure, T11_deltacom (+E040 row), T12_mechanism, T13_drlor, F4_headroom (ECMP/learner/table/greedy per topology, n=0/4/8), F5_warmstart (PDR + table_agree vs episode; E039 MADDPG row in T12/F5); extend T7 with E018. Merge candidates T2+T3, T1+T4; check TNSM page limit before T5.
 Done 12-02: GNN rows out of T6/T7 (+ Neigh. column, tex tabular fixed; T1 v1 GNN rows kept, D33: T5 adds one sentence in sec v1); E033 +1.00 is 3/3 seeds (+1.61/+0.64/+0.74), quotable; TA_ci.tex 52 headline deltas (seed-range stopgap, D32).
 
 ## Also pending
+- [D34] P3: E040 flow arm ECMP/greedy in idqn_control on the same episodes (ride on D32 re-eval); removes K27 cross-pipeline caveat.
 T6: Pedro rewrites in own voice; Routing.bib, author photos, acknowledgement placeholders. SP-86 release wording per strategy.md. Paper 2: gate A042 PASSED (D26), restart after Paper 1 submission (paper/PAPER2_ROADMAP.md).
