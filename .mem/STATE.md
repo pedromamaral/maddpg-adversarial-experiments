@@ -16,7 +16,7 @@ E036 (K25): searched tables below ECMP on shifts; headroom = training demand onl
 E034 (K21): failure reaction shared by DQN and MADDPG LC/CC rhf on SP-86, runs via path_util. D25: no GNN in Paper 1.
 
 ## Active runs
-none. E040s2 all done 12-03 02:04 UTC; fetched 12-09 (20 files, host_data/results/E040s2*; metrics s2/* in .mem/results/E040.json, rebuilt by hand). Containers already gone; nothing to rm.
+D32re on server (12-09 22:35 UTC, @ac6eabb): 156 eval-only re-runs into mirror host_data/results/D32/ + P3 rules on E040 flow arm. ~/idqn/run_D32.done; ETA unmeasured (6-12 h guess). Smoke OK (pdr_series + rules present).
 
 ## Open problem
 Deltacom missed headroom is credit, not search (K23); one-matrix TE (K25); demand-robust table not run (limitation).
@@ -28,9 +28,10 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
 - confirm new title (P4) and commit/push of P4 edits
+- after D32re check: promote mirror files over originals in host_data/results/<run>/ or point paper1_tables.py at D32/?
 
 ## EXACT next step
-1. research-do implement D32 re-eval: eval-only launcher over every learner cell the tables read (fail0-8, stale2, shiftA/B, _shuffled, _shuffled_all) + P3: ECMP/greedy in idqn_control on E040 flow arm; deploy via git pull (server free).
+1. D32re running. When 'D32 all done': rsync host_data/results/D32 (infra.md, JSON only), python3 tools/d32_check.py (max|d| vs originals ~0, series present). P3 numbers -> research-think analyze (K27 caveat).
 2. research-do implement E041 (card .mem/experiments/E041-credit-signal.md, A052), <=2 code days.
 3. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
 
