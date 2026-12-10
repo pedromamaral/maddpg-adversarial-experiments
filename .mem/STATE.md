@@ -29,13 +29,12 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
 - Untrack .mem/results/E041.json (force-added by mistake in 5bc0e55; results/ is gitignored, file stays on disk): `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'` (hook blocks it as text).
-- E041 verdict: accept (H1 refuted, H0 strictly inconclusive)? Then log eval case. Paper: drop the '% D34: mechanism sentence' comment at paper1_v2.tex:461 (no mechanism found).
+- Paper: OK to drop the '% D34: mechanism sentence' comment at paper1_v2.tex:461? (E041 found no mechanism; verdict accepted 12-10)
 - after D32re check: promote mirror files over originals in host_data/results/<run>/ or point paper1_tables.py at D32/?
 
 ## EXACT next step
 1. Fetch D32re: rsync host_data/results/D32 (infra.md, JSON only), python3 tools/d32_check.py (max|d| vs originals ~0, series present). P3 numbers -> research-think analyze (K27 caveat).
-2. After Pedro accepts the E041 verdict: append eval-cases.md line.
-3. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
+2. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
 
 ## Read next
 paper.md ('To do'), experiments/E040-credit-second-topology.md (Stage 2 prediction), decisions.md D31-D32.
