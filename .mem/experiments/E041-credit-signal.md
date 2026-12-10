@@ -25,7 +25,7 @@ contract:
 DEPLOYED 2026-12-09 23:09 UTC (@5fa5b11, tools/run_E041.sh). Smoke (SP-86 3x, 1 ep): live_share_k04 0.0295 vs K04 ~3% -> sanity guardrail PASS (first smoke used placement share 0.0031, a different quantity; K04 definition added before any full run). snr_step/snr_flow not looked at beyond the smoke.
 proposed 2026-12-09, after P4 (paper rescope) and P3 (D32 re-eval). Contract defaults confirmed by Pedro 2026-12-09.
 ## Results
-Fetched 2026-12-09 23:27 (.mem/results/E041.json). Not interpreted.
+Fetched 2026-12-09 23:27 (.mem/results/E041.json). SNR_step and flow/step columns INVALID, see Verdict.
 | graph | A | live_k04 | contested | SNR_step | SNR_flow | flow/step |
 |---|---|---|---|---|---|---|
 | SP-86 3x | 14 | 0.0303 | 4632 | 0.2376 | 0.5140 | 2.16 |
@@ -33,3 +33,9 @@ Fetched 2026-12-09 23:27 (.mem/results/E041.json). Not interpreted.
 | Geant2012 10x | 14 | 0.0725 | 10992 | 0.1645 | 0.5993 | 3.64 |
 SNR_step(Geant)/SNR_step(SP-86) = 0.692, 95% [0.417, 1.037]; SNR_flow ratio 1.166 [1.035, 1.313].
 ## Verdict
+2026-12-10: INCONCLUSIVE (FLAG, instrument error): no verdict on H1 or H0. SNR_step, its ratio and flow/step are INVALID (also in results/E041.json, not edited).
+- Cause: tools/credit_signal.py takes G from env.step's out[1], the engine's legacy reward (network_environment.py ~1080-1101: adjacent-bandwidth tiers +1..-5, own chosen-path bottleneck util, drops, variance; 0 if idle). No learner trains on it: step MADDPG and step DQN use _credited_rewards(info, ...) (standalone_experiment_runner.py:288-289, idqn_control.py:538-541). Bottleneck util also makes 'least-loaded' raise G mechanically. The nominal 0.692 [0.417, 1.037] (<= 1.25) would read as H0, but on the wrong variable.
+- Still valid (do not use out[1]): live share 3.0 / 6.3 / 7.3 % (SP-86 / Deltacom / Geant2012); SNR_flow 0.514 / 0.143 / 0.599, Geant/SP-86 1.17 [1.04, 1.31].
+- Fix proposed (needs Pedro: metric change after numbers seen): G from _credited_rewards(info, reward_cfg, agent_hosts, _shared_flow_reward(info, reward_cfg)); same H1/H0 thresholds; also save step t, host, n_paths (ties can confound 'least-loaded'). ~10 min CPU, 1st of 2 relaunches.
+- Scope even when fixed: SNR is per LIVE contested decision, so it does not test how often decisions are live; ECMP policy, one traffic seed.
+- Found by analysis-reviewer, verified in code.

@@ -1,8 +1,9 @@
 """E041 compare: SNR_step / SNR_flow per graph and the pre-registered ratio SNR_step(Geant2012)/SNR_step(SP-86)
-with a 95% episode-bootstrap interval (2000 draws, graphs resampled independently). Reads host_data/results/E041."""
-import json, os
+with a 95% episode-bootstrap interval (2000 draws, graphs resampled independently). Reads host_data/results/E041r1
+(training reward; host_data/results/E041 is the invalid first run) or the directory given as argument."""
+import json, os, sys
 import numpy as np
-D = 'host_data/results/E041'
+D = sys.argv[1] if len(sys.argv) > 1 else 'host_data/results/E041r1'
 G = ['sp86', 'deltacom', 'geant2012']
 
 
