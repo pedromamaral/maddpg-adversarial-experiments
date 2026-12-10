@@ -39,3 +39,14 @@ SNR_step(Geant)/SNR_step(SP-86) = 0.692, 95% [0.417, 1.037]; SNR_flow ratio 1.16
 - Fix proposed (needs Pedro: metric change after numbers seen): G from _credited_rewards(info, reward_cfg, agent_hosts, _shared_flow_reward(info, reward_cfg)); same H1/H0 thresholds; also save step t, host, n_paths (ties can confound 'least-loaded'). ~10 min CPU, 1st of 2 relaunches.
 - Scope even when fixed: SNR is per LIVE contested decision, so it does not test how often decisions are live; ECMP policy, one traffic seed.
 - Found by analysis-reviewer, verified in code.
+### Rerun E041r1 (2026-12-10, @7a1b954, training reward, approved by Pedro): FINAL verdict
+| graph | live_k04 | SNR_step [95%] | SNR_flow | flow/step | stratified SNR_step (post hoc) |
+|---|---|---|---|---|---|
+| SP-86 3x | 0.0303 | 0.233 [0.166, 0.289] | 0.514 | 2.21 | 0.210 |
+| Deltacom 8x | 0.0629 | 0.211 [0.159, 0.263] | 0.143 | 0.68 | 0.167 |
+| Geant2012 10x | 0.0725 | 0.205 [0.153, 0.254] | 0.599 | 2.93 | 0.149 |
+SNR_step Geant2012/SP-86 = 0.878 [0.609, 1.268]. Choices and delivery identical to run 1 (only the reward changed).
+- H1 (>= 2x): REFUTED (upper bound 1.27).
+- H0 (<= 1.25x): point estimate meets it, interval crosses the bound by 0.02 -> strictly INCONCLUSIVE, close to met. Post hoc, stratified by agent, distinct paths, tied least-utilised paths and episode quarter: 0.74 [0.53, 1.11].
+- Reading: per-live-decision step signal is not stronger on Geant2012, so it does not explain K05 vs K27. Not tested: how often decisions are live (3.0 vs 7.3 %). No mechanism sentence in the paper.
+- Instrument reviewed by analysis-reviewer on run 1; the rerun numbers were not sent to it again.
