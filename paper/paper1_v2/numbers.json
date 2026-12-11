@@ -998,10 +998,10 @@
  ],
  "ci": {
   "DQN, per decision $-$ step, $n=0$": {
-   "delta": 5.776565255731924,
-   "lo": 3.5317460317460387,
-   "hi": 9.135251322751316,
-   "method": "seed-range",
+   "delta": 5.77656525573191,
+   "lo": 3.738935736331583,
+   "hi": 8.780602402998284,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1010,9 +1010,9 @@
   },
   "MADDPG-LC, per decision $-$ step, $n=0$": {
    "delta": 4.616953262786609,
-   "lo": 4.499007936507937,
-   "hi": 4.69411375661376,
-   "method": "seed-range",
+   "lo": 4.0139991181658115,
+   "hi": 5.292135141093477,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1020,10 +1020,10 @@
    "includes_zero": false
   },
   "DQN, per decision $-$ step, $n=4$": {
-   "delta": 3.581349206349202,
-   "lo": 1.7526455026454926,
-   "hi": 5.767195767195773,
-   "method": "seed-range",
+   "delta": 3.5813492063492305,
+   "lo": 1.901344797178116,
+   "hi": 5.663166887125219,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1031,10 +1031,10 @@
    "includes_zero": false
   },
   "MADDPG-LC, per decision $-$ step, $n=4$": {
-   "delta": 2.2597001763668487,
-   "lo": 1.5525793650793815,
-   "hi": 3.1051587301587347,
-   "method": "seed-range",
+   "delta": 2.2597001763668345,
+   "lo": 0.9605379188712431,
+   "hi": 3.490410052910037,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1042,10 +1042,10 @@
    "includes_zero": false
   },
   "DQN, per decision $-$ step, $n=8$": {
-   "delta": 2.6118827160493936,
-   "lo": 0.532407407407419,
-   "hi": 4.494047619047649,
-   "method": "seed-range",
+   "delta": 2.6118827160493794,
+   "lo": 0.3921819885361533,
+   "hi": 4.633556547619018,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1054,9 +1054,9 @@
   },
   "MADDPG-LC, per decision $-$ step, $n=8$": {
    "delta": 0.19400352733686077,
-   "lo": -0.21825396825396126,
-   "hi": 0.9606481481481524,
-   "method": "seed-range",
+   "lo": -1.4451195987654355,
+   "hi": 1.7950975529100412,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1065,9 +1065,9 @@
   },
   "MADDPG-LC, fixed $-$ ECMP, $n=0$": {
    "delta": 5.898368606701965,
-   "lo": 5.7804232804232925,
-   "hi": 5.975529100529116,
-   "method": "seed-range",
+   "lo": 5.234733245149892,
+   "hi": 6.6045386904762,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1076,9 +1076,9 @@
   },
   "MADDPG-LC, fixed $-$ greedy, $n=0$": {
    "delta": 1.620921516754862,
-   "lo": 1.5029761904761898,
-   "hi": 1.698082010582013,
-   "method": "seed-range",
+   "lo": 1.26705798059965,
+   "hi": 1.9460978835978868,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1086,21 +1086,21 @@
    "includes_zero": false
   },
   "MADDPG-LC, fixed $-$ ECMP, $n=4$": {
-   "delta": 1.621472663139329,
-   "lo": 0.9143518518518619,
-   "hi": 2.466931216931215,
-   "method": "seed-range",
+   "delta": 1.6214726631393148,
+   "lo": -0.24747850529100396,
+   "hi": 3.3346285273368563,
+   "method": "episode",
    "seeds": [
     3,
     1
    ],
-   "includes_zero": false
+   "includes_zero": true
   },
   "MADDPG-LC, fixed $-$ greedy, $n=4$": {
-   "delta": -2.283950617283935,
-   "lo": -2.991071428571402,
-   "hi": -1.438492063492049,
-   "method": "seed-range",
+   "delta": -2.283950617283949,
+   "lo": -4.309041556437386,
+   "hi": -0.5191523368606895,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1109,9 +1109,9 @@
   },
   "MADDPG-LC, fixed $-$ ECMP, $n=8$": {
    "delta": 1.6076940035273282,
-   "lo": 1.1954365079365061,
-   "hi": 2.3743386243386198,
-   "method": "seed-range",
+   "lo": 0.047798170194015964,
+   "hi": 2.9783950617283925,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1120,9 +1120,9 @@
   },
   "MADDPG-LC, fixed $-$ greedy, $n=8$": {
    "delta": -5.758377425044088,
-   "lo": -6.17063492063491,
-   "hi": -4.991732804232797,
-   "method": "seed-range",
+   "lo": -7.743055555555544,
+   "hi": -3.8938354276896043,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1130,10 +1130,10 @@
    "includes_zero": false
   },
   "MADDPG-CC, fixed $-$ ECMP, $n=0$": {
-   "delta": 5.96891534391537,
-   "lo": 5.876322751322775,
-   "hi": 6.0482804232804455,
-   "method": "seed-range",
+   "delta": 5.9689153439153415,
+   "lo": 5.318466159612009,
+   "hi": 6.644634589947107,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1141,10 +1141,10 @@
    "includes_zero": false
   },
   "MADDPG-CC, fixed $-$ greedy, $n=0$": {
-   "delta": 1.6914682539682673,
-   "lo": 1.598875661375672,
-   "hi": 1.7708333333333428,
-   "method": "seed-range",
+   "delta": 1.6914682539682389,
+   "lo": 1.33318176807758,
+   "hi": 2.0420111331569797,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1152,10 +1152,10 @@
    "includes_zero": false
   },
   "MADDPG-CC, fixed $-$ ECMP, $n=4$": {
-   "delta": 1.9725529100529116,
-   "lo": 1.5740740740740762,
-   "hi": 2.4652777777778,
-   "method": "seed-range",
+   "delta": 1.9725529100528973,
+   "lo": 0.19214340828923723,
+   "hi": 3.5235201719576845,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1163,10 +1163,10 @@
    "includes_zero": false
   },
   "MADDPG-CC, fixed $-$ greedy, $n=4$": {
-   "delta": -1.9328703703703525,
-   "lo": -2.331349206349188,
-   "hi": -1.4401455026454641,
-   "method": "seed-range",
+   "delta": -1.9328703703703667,
+   "lo": -3.8376598324515157,
+   "hi": -0.4181134259259105,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1175,9 +1175,9 @@
   },
   "MADDPG-CC, fixed $-$ ECMP, $n=8$": {
    "delta": 1.7146164021163912,
-   "lo": 0.744047619047592,
-   "hi": 2.213955026455011,
-   "method": "seed-range",
+   "lo": 0.095871913580244,
+   "hi": 3.264467592592591,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1186,9 +1186,9 @@
   },
   "MADDPG-CC, fixed $-$ greedy, $n=8$": {
    "delta": -5.651455026455025,
-   "lo": -6.622023809523824,
-   "hi": -5.152116402116405,
-   "method": "seed-range",
+   "lo": -7.83961640211643,
+   "hi": -3.7063629850088455,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1197,9 +1197,9 @@
   },
   "DQN, fixed $-$ ECMP, $n=0$": {
    "delta": 5.483355379188723,
-   "lo": 5.196759259259281,
-   "hi": 5.75066137566138,
-   "method": "seed-range",
+   "lo": 4.781746031746039,
+   "hi": 6.231853505290999,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1208,9 +1208,9 @@
   },
   "DQN, fixed $-$ greedy, $n=0$": {
    "delta": 1.20590828924162,
-   "lo": 0.9193121693121782,
-   "hi": 1.4732142857142776,
-   "method": "seed-range",
+   "lo": 0.7423804012345794,
+   "hi": 1.631407076719601,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1218,10 +1218,10 @@
    "includes_zero": false
   },
   "DQN, fixed $-$ ECMP, $n=4$": {
-   "delta": 2.3655202821869494,
-   "lo": 2.0271164021164054,
-   "hi": 2.6256613756613802,
-   "method": "seed-range",
+   "delta": 2.365520282186935,
+   "lo": 1.0107611331569757,
+   "hi": 3.774333112874785,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1229,10 +1229,10 @@
    "includes_zero": false
   },
   "DQN, fixed $-$ greedy, $n=4$": {
-   "delta": -1.5399029982363146,
-   "lo": -1.8783068783068586,
-   "hi": -1.2797619047618838,
-   "method": "seed-range",
+   "delta": -1.5399029982363288,
+   "lo": -3.0061866181657697,
+   "hi": -0.3565365961199601,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1241,9 +1241,9 @@
   },
   "DQN, fixed $-$ ECMP, $n=8$": {
    "delta": 2.5870811287477835,
-   "lo": 1.2582671957671892,
-   "hi": 3.6557539682539755,
-   "method": "seed-range",
+   "lo": 0.7478091931217182,
+   "hi": 4.143559854497327,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1252,9 +1252,9 @@
   },
   "DQN, fixed $-$ greedy, $n=8$": {
    "delta": -4.778990299823633,
-   "lo": -6.107804232804227,
-   "hi": -3.710317460317441,
-   "method": "seed-range",
+   "lo": -6.898189484127016,
+   "hi": -2.970045194003532,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1262,10 +1262,10 @@
    "includes_zero": false
   },
   "MADDPG-LC, changing+fail $-$ ECMP, $n=0$": {
-   "delta": 4.78891093474428,
-   "lo": 4.6147486772486985,
-   "hi": 5.042989417989432,
-   "method": "seed-range",
+   "delta": 4.7889109347442655,
+   "lo": 4.042603615520274,
+   "hi": 5.597456459435638,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1273,10 +1273,10 @@
    "includes_zero": false
   },
   "MADDPG-LC, changing+fail $-$ greedy, $n=0$": {
-   "delta": 0.5114638447971771,
-   "lo": 0.3373015873015959,
-   "hi": 0.7655423280423292,
-   "method": "seed-range",
+   "delta": 0.5114638447971629,
+   "lo": 0.09033289241622244,
+   "hi": 0.9342895723103954,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1284,10 +1284,10 @@
    "includes_zero": false
   },
   "MADDPG-LC, changing+fail $-$ ECMP, $n=4$": {
-   "delta": 3.1740520282186964,
-   "lo": 2.5677910052909994,
-   "hi": 3.771494708994709,
-   "method": "seed-range",
+   "delta": 3.1740520282187106,
+   "lo": 1.7961722883597655,
+   "hi": 4.555900022045833,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1295,21 +1295,21 @@
    "includes_zero": false
   },
   "MADDPG-LC, changing+fail $-$ greedy, $n=4$": {
-   "delta": -0.7313712522045677,
-   "lo": -1.3376322751322647,
-   "hi": -0.1339285714285552,
-   "method": "seed-range",
+   "delta": -0.7313712522045535,
+   "lo": -2.1599840167548345,
+   "hi": 0.4119405864197416,
+   "method": "episode",
    "seeds": [
     3,
     1
    ],
-   "includes_zero": false
+   "includes_zero": true
   },
   "MADDPG-LC, changing+fail $-$ ECMP, $n=8$": {
    "delta": 4.969135802469111,
-   "lo": 4.588293650793631,
-   "hi": 5.271164021164012,
-   "method": "seed-range",
+   "lo": 3.4589671516755263,
+   "hi": 6.57694003527339,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1318,9 +1318,9 @@
   },
   "MADDPG-LC, changing+fail $-$ greedy, $n=8$": {
    "delta": -2.396935626102305,
-   "lo": -2.7777777777777857,
-   "hi": -2.0949074074074048,
-   "method": "seed-range",
+   "lo": -3.4486607142857,
+   "hi": -1.3728918650793764,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1329,9 +1329,9 @@
   },
   "MADDPG-CC, changing+fail $-$ ECMP, $n=0$": {
    "delta": 5.462962962962976,
-   "lo": 5.001653439153458,
-   "hi": 5.725859788359799,
-   "method": "seed-range",
+   "lo": 4.722649360670188,
+   "hi": 6.196097883597881,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1340,9 +1340,9 @@
   },
   "MADDPG-CC, changing+fail $-$ greedy, $n=0$": {
    "delta": 1.1855158730158735,
-   "lo": 0.7242063492063551,
-   "hi": 1.448412698412696,
-   "method": "seed-range",
+   "lo": 0.6348930776013816,
+   "hi": 1.6633873456790353,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1350,10 +1350,10 @@
    "includes_zero": false
   },
   "MADDPG-CC, changing+fail $-$ ECMP, $n=4$": {
-   "delta": 3.2434964726631392,
-   "lo": 3.0009920634920633,
-   "hi": 3.473875661375672,
-   "method": "seed-range",
+   "delta": 3.2434964726631534,
+   "lo": 2.0965057319224005,
+   "hi": 4.426270392416206,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1361,21 +1361,21 @@
    "includes_zero": false
   },
   "MADDPG-CC, changing+fail $-$ greedy, $n=4$": {
-   "delta": -0.6619268077601248,
-   "lo": -0.9044312169312008,
-   "hi": -0.431547619047592,
-   "method": "seed-range",
+   "delta": -0.6619268077601106,
+   "lo": -1.743868496472658,
+   "hi": 0.34284060846560355,
+   "method": "episode",
    "seeds": [
     3,
     1
    ],
-   "includes_zero": false
+   "includes_zero": true
   },
   "MADDPG-CC, changing+fail $-$ ECMP, $n=8$": {
-   "delta": 5.023148148148138,
-   "lo": 4.320436507936506,
-   "hi": 5.505952380952365,
-   "method": "seed-range",
+   "delta": 5.023148148148124,
+   "lo": 3.442997685185186,
+   "hi": 6.595058972663126,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1383,10 +1383,10 @@
    "includes_zero": false
   },
   "MADDPG-CC, changing+fail $-$ greedy, $n=8$": {
-   "delta": -2.3429232804232782,
-   "lo": -3.0456349206349103,
-   "hi": -1.860119047619051,
-   "method": "seed-range",
+   "delta": -2.3429232804232925,
+   "lo": -3.6593501984127,
+   "hi": -1.248815035273395,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1394,10 +1394,10 @@
    "includes_zero": false
   },
   "DQN, changing+fail $-$ ECMP, $n=0$": {
-   "delta": 4.443342151675495,
-   "lo": 3.764880952380963,
-   "hi": 4.83961640211642,
-   "method": "seed-range",
+   "delta": 4.443342151675509,
+   "lo": 3.537698412698394,
+   "hi": 5.330164241622592,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1405,10 +1405,10 @@
    "includes_zero": false
   },
   "DQN, changing+fail $-$ greedy, $n=0$": {
-   "delta": 0.16589506172839208,
-   "lo": -0.5125661375661394,
-   "hi": 0.562169312169317,
-   "method": "seed-range",
+   "delta": 0.1658950617284063,
+   "lo": -0.5952518738977275,
+   "hi": 0.8079943783068637,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1417,9 +1417,9 @@
   },
   "DQN, changing+fail $-$ ECMP, $n=4$": {
    "delta": 2.9574514991181644,
-   "lo": 2.5132275132275197,
-   "hi": 3.338293650793645,
-   "method": "seed-range",
+   "lo": 1.7982804232804062,
+   "hi": 4.209160052910041,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1428,9 +1428,9 @@
   },
   "DQN, changing+fail $-$ greedy, $n=4$": {
    "delta": -0.9479717813050996,
-   "lo": -1.3921957671957443,
-   "hi": -0.5671296296296191,
-   "method": "seed-range",
+   "lo": -2.000124007936482,
+   "hi": -0.08763227513229203,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1438,10 +1438,10 @@
    "includes_zero": false
   },
   "DQN, changing+fail $-$ ECMP, $n=8$": {
-   "delta": 4.881503527336847,
-   "lo": 3.79794973544972,
-   "hi": 5.603505291005277,
-   "method": "seed-range",
+   "delta": 4.881503527336832,
+   "lo": 3.473792989417958,
+   "hi": 6.344314925044098,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1449,10 +1449,10 @@
    "includes_zero": false
   },
   "DQN, changing+fail $-$ greedy, $n=8$": {
-   "delta": -2.48456790123457,
-   "lo": -3.5681216931216966,
-   "hi": -1.7625661375661394,
-   "method": "seed-range",
+   "delta": -2.484567901234584,
+   "lo": -3.7742779982363523,
+   "hi": -1.2896825396825302,
+   "method": "episode",
    "seeds": [
     3,
     1
@@ -1461,9 +1461,9 @@
   },
   "DQN, fixed: all$^{s}$ $-$ real, $n=0$": {
    "delta": -0.12125220458551667,
-   "lo": -0.2529761904761898,
-   "hi": 0.04298941798946032,
-   "method": "seed-range",
+   "lo": -0.5280395723104053,
+   "hi": 0.23874283509697636,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1472,9 +1472,9 @@
   },
   "DQN, fixed: all$^{s}$ $-$ real, $n=4$": {
    "delta": -0.21604938271603658,
-   "lo": -0.6481481481481381,
-   "hi": 0.12400793650793673,
-   "method": "seed-range",
+   "lo": -0.9596974206349212,
+   "hi": 0.5346808862433741,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1482,10 +1482,10 @@
    "includes_zero": true
   },
   "DQN, changing: all$^{s}$ $-$ real, $n=0$": {
-   "delta": -0.49217372134039294,
-   "lo": -0.7043650793650897,
-   "hi": -0.21990740740740478,
-   "method": "seed-range",
+   "delta": -0.49217372134037873,
+   "lo": -0.8989335317460441,
+   "hi": -0.05291005291005,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1493,10 +1493,10 @@
    "includes_zero": false
   },
   "DQN, changing: all$^{s}$ $-$ real, $n=4$": {
-   "delta": 0.06007495590830558,
-   "lo": -0.7159391534391375,
-   "hi": 0.625,
-   "method": "seed-range",
+   "delta": 0.06007495590827716,
+   "lo": -0.7953180114638666,
+   "hi": 0.8548280423280374,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1504,10 +1504,10 @@
    "includes_zero": true
   },
   "MADDPG-LC, changing+fail: all$^{s}$ $-$ real, $n=0$": {
-   "delta": -0.6018518518518619,
-   "lo": -0.6283068783068728,
-   "hi": -0.5654761904762182,
-   "method": "seed-range",
+   "delta": -0.601851851851805,
+   "lo": -1.0091903659612036,
+   "hi": -0.2248539462080819,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1515,10 +1515,10 @@
    "includes_zero": false
   },
   "MADDPG-LC, changing+fail: all$^{s}$ $-$ real, $n=4$": {
-   "delta": -0.7798721340387971,
-   "lo": -1.481481481481481,
-   "hi": 0.01984126984127954,
-   "method": "seed-range",
+   "delta": -0.7798721340388255,
+   "lo": -1.7328042328042557,
+   "hi": 0.35054287918872706,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1526,21 +1526,21 @@
    "includes_zero": true
   },
   "MADDPG-CC, changing+fail: all$^{s}$ $-$ real, $n=0$": {
-   "delta": -0.15928130511463223,
-   "lo": -0.1934523809523938,
-   "hi": -0.09259259259259522,
-   "method": "seed-range",
+   "delta": -0.15928130511461802,
+   "lo": -0.5748594576719807,
+   "hi": 0.24915950176369867,
+   "method": "episode",
    "seeds": [
     3,
     3
    ],
-   "includes_zero": false
+   "includes_zero": true
   },
   "MADDPG-CC, changing+fail: all$^{s}$ $-$ real, $n=4$": {
-   "delta": -0.6316137566137598,
-   "lo": -0.8564814814814952,
-   "hi": -0.4580026455026456,
-   "method": "seed-range",
+   "delta": -0.6316137566138025,
+   "lo": -1.2340305335096857,
+   "hi": -0.07769786155200739,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1548,10 +1548,10 @@
    "includes_zero": false
   },
   "MADDPG-CC duelling, changing+fail: all$^{s}$ $-$ real, $n=0$": {
-   "delta": -0.3946208112874672,
-   "lo": -0.4464285714285552,
-   "hi": -0.2992724867724803,
-   "method": "seed-range",
+   "delta": -0.39462081128745297,
+   "lo": -0.6878444664902815,
+   "hi": -0.05401234567901234,
+   "method": "episode",
    "seeds": [
     3,
     3
@@ -1560,9 +1560,9 @@
   },
   "MADDPG-CC duelling, changing+fail: all$^{s}$ $-$ real, $n=4$": {
    "delta": -0.17526455026454357,
-   "lo": -0.43981481481482376,
-   "hi": 0.0,
-   "method": "seed-range",
+   "lo": -0.8984788359788322,
+   "hi": 0.7540922619047595,
+   "method": "episode",
    "seeds": [
     3,
     3

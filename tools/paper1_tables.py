@@ -279,15 +279,21 @@ write_table('T8_generalisation', ['Learner and training demand', 'Orig., $0$', '
 # Learner cells use the per-episode PDRs when the eval saved them (pdr_series, D32):
 # hierarchical bootstrap, seeds resampled per learner (jointly when the two sides are
 # the same model, e.g. shuffled vs real), episodes resampled jointly on both sides
-# because every policy saw the same traffic per episode index. Without per-episode
-# data the interval is the seed range of the difference ('seed-range'), a stopgap.
+# because every policy saw the same traffic per episode index. Per-episode learner data
+# comes from host_data/results/D32ci (tools/d32_build.py). Without it the interval is
+# the seed range of the difference ('seed-range'), and a warning is printed.
 import numpy as np
 NB, CI_SEED = 5000, 20261202
 
 
 def cell(run, tag, key):
-    """Per-seed data of a learner cell: per-episode lists if saved, else seed means."""
-    return seeds(run, tag, key, 'pdr_series') or seeds(run, tag, key)
+    """Per-seed data of a learner cell: per-episode lists from the D32ci re-evaluation
+    (tools/d32_build.py: every mean equals the original's), else the original's own, else seed means."""
+    for r_ in (os.path.join('D32ci', run), run):
+        s = seeds(r_, tag, key, 'pdr_series')
+        if s and all(s):
+            return s
+    return seeds(run, tag, key)
 
 
 def rule_cell(n, k, sub='eval_3x', run='v2_p4_lc'):
@@ -349,7 +355,10 @@ for name, run in [('DQN, fixed', 'idqn_p4'), ('DQN, changing', 'idqn_p4_rh'),
              cell(run, '', f'fail{n}'), same_model=True)
 write_table('TA_ci', ['Difference (PDR points)', r'$\Delta$', '95\\% interval', 'Method'], rows,
             note='dagger: interval includes 0. episode = paired-episode hierarchical bootstrap; '
-                 'seed-range = min..max over seed differences (no per-episode data yet, D32)')
+                 'seed-range = min..max over seed differences (cells without per-episode data)')
+_sr = [k for k, v in NUM['ci'].items() if v['method'] != 'episode']
+if _sr:
+    print(f'WARNING: {len(_sr)} TA_ci intervals have no per-episode data (seed-range); run tools/d32_build.py:', _sr[:5])
 
 # ── T11g: Geant2012 10x, step vs per-decision credit (E040 stage 2, K27, D34) ─────
 # Step arm: run_eval.sh ceilings (policy + ECMP + greedy, same episodes). Flow arm:
