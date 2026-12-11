@@ -1,4 +1,4 @@
-# STATE — 2026-12-10 (D32proof: cause confirmed, 36/36 cells reproduced)
+# STATE — 2026-12-11 (K29check: K21/K22/K23 stand, no caveat; E033 fallback gain is +0.78, not +1.00)
 
 branch main @ 545aaf5 (T4 part 1 pushed); P4 committed+pushed; LaTeX build files untracked.
 phase 12-09b: P4 done: C1 rescoped in paper1_v2 (title/abstract/intro contrib+positioning/sec:credit + tab:geant/discussion 2 clauses/conclusion+future work); tools/paper1_tables.py new T11g_geant2012 block (NUM geant2012_10x) from E040s2; pushed. Earlier 12-09: fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
@@ -6,13 +6,13 @@ Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; 
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
 
 ## What changed (12-02)
-- paper1_tables.py: GNN rows out of T6/T7 (D25); new TA_ci.tex (52 deltas, 8 intervals include 0, NOT interpreted). idqn_control.py saves per-episode pdr_series (D32, not smoke-tested). E033 +1.00 is 3/3 seeds; K21 note corrected; A051 proposed (default: limitation)
+- paper1_tables.py: GNN rows out of T6/T7 (D25); new TA_ci.tex (52 deltas, 8 intervals include 0, NOT interpreted). idqn_control.py saves per-episode pdr_series (D32, not smoke-tested). E033 +1.00 (now +0.78, K29) is 3/3 seeds; K21 note corrected; A051 proposed (default: limitation)
 
 ## D32re check (12-10): complete, NOT promotable as is
 - 156/156 files, 591 cells, all with 20-episode series, 0 missing. 555 exact; 36 differ: ONLY base fail0/fail2 of the 6 failure-trained runs (idqn_p4_rhf, idqn_p4_fail, ac_{local,central}{,_duel}_rhf). |d| <= 0.32 except idqn_p4_rhf s2 fail0 96.26 -> 94.99 (-1.27).
 - Cause (CONFIRMED by D32proof 12-10: n=8 first -> all 36 fail0/fail2 cells equal the originals; D32 fail2 differs in episode 1 only, 18/18): restore_intact() (network_environment.py:374) re-adds links in another order, so get_neighbors() order, i.e. the adjacent-link obs slots (get_state :744), changes after the first failure, for all 14 SP-86 agents (k-paths unchanged). Deltacom: 10/14 agents, and 14 agent k-path sets too.
 - Originals' base eval ran after failure training (rebuilt order); fresh eval-only starts in the build order until the first restore. So: D32 base fail0 (and fail2 ep 1) use an order these nets rarely saw in training; the originals' --eval-only n=0 cells (shift*, shuffled*) already have the same issue, base does not.
-- Unquantified: nets trained WITHOUT failures meet the rebuilt order at n>=2 (may inflate their failure loss: touches K21/K22 contrasts); Deltacom tables/learners under failures.
+- Resolved -> K29 (K29check): K21/K22/K23 unchanged, reordering costs no-failure nets <= 0.14 pp (learner means); E033 +1.00 -> +0.78.
 - P3 (Geant2012 10x flow, same episodes, n=0/4/8): flow 88.91/75.13/68.91, ECMP 84.53/74.55/66.92, greedy 87.67/78.97/70.73. n=0 equals K27's numbers.
 
 ## Latest results (interpretation in K#/cards)
@@ -24,7 +24,7 @@ E036 (K25): searched tables below ECMP on shifts; headroom = training demand onl
 E034 (K21): failure reaction shared by DQN and MADDPG LC/CC rhf on SP-86, runs via path_util. D25: no GNN in Paper 1.
 
 ## Active runs
-none. D32proof done 12-10 17:32 UTC, fetched. Its fail8 cells differ from the originals (<= 0.30): DO NOT use them, n=8 ran first and starts in build order.
+none of ours. K29check done + fetched. D32proof: DO NOT use its fail8 cells (n=8 ran first, starts in build order).
 
 ## Open problem
 Deltacom missed headroom is credit, not search (K23); one-matrix TE (K25); demand-robust table not run (limitation).
@@ -39,10 +39,10 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 - Paper: OK to drop the '% D34: mechanism sentence' comment at paper1_v2.tex:461? (E041 found no mechanism; verdict accepted 12-10)
 - CI set built 12-10: host_data/results/D32ci/ (tools/d32_build.py; 156 files, 591 cells, 0 mismatches with originals, 20-ep series each; local only). OK to point paper1_tables.py's learner CIs (A050) at D32ci/? Caveat: matches the originals, link-order effect included.
 - Server disk 96% full (25 GB free; infra.md says 113).
-- Then: fix restore_intact to keep one order (changes eval of nets already trained) or state as a limitation? Needs research-think.
+- (K29 verdict accepted 12-10, logged in eval-cases.) restore_intact: recommend no change before submission (all n>=2 numbers would move).
 
 ## EXACT next step
-1. research-think analyze: neighbour-order effect on K21/K22 (nets trained without failures, n>=2; n=0 --eval-only cells of failure-trained nets) + Deltacom; P3 vs the K27 caveat. Then A050 CIs from D32ci/ once Pedro OKs.
+1. A050 CIs from D32ci/ in paper1_tables.py (once Pedro OKs, see Open); then P3 vs the K27 caveat (research-think analyze); T13 uses E033 +0.78.
 2. T4 part 2 (incl. T11_deltacom: then fill Deltacom numbers in sec:credit, '% T5' comment) (no runs): T9-T13, F4, F5 (E039 row in T12/F5), T7 + E018.
 
 ## Read next
