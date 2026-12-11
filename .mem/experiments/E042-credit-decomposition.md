@@ -19,7 +19,7 @@ Same recipe as the existing flow arms: configs/v2_pilot4_lc.json (3x), fixed hot
 - Code: one new --credit value (e.g. step-live), default behaviour unchanged. A, C: swap the flow sample's reward for _credited_rewards at d['step']. B: also needs next observation + target-net max at the same destination.
 - Flags must equal the original flow arms' (idqn_p4, ac_local_p4: check ~/idqn/run_ac.sh on the server before launching).
 - Keep decision filters identical (TAIL_STEPS, flow outcome > 0). Output host_data/results/E042/<arm>_s<s>/. Read n=0 only for the verdict.
-## Contract (DRAFT 2026-12-11, not yet confirmed by Pedro)
+## Contract (confirmed by Pedro 2026-12-11)
 ```yaml
 contract:
   budget: {gpu_h: 0, cpu_h: 150, code_days: 1, max_relaunches: 2, max_sessions: 4}
@@ -33,6 +33,8 @@ contract:
 - Samples per episode in A/B/C equal the flow arm's count within traffic noise; loss finite.
 - High stakes (title claim): analysis-reviewer before the verdict.
 ## Status
-proposed 2026-12-11; waits for Pedro's OK on the contract.
+DEPLOYED 2026-12-11 12:54 UTC (@1bf3d18, tools/run_E042.sh; --credit step-live). 9 runs in parallel, ~19 s/episode -> ~4-5 h, ~45 cpu-h.
+Smoke/guardrails PASS: flow path unchanged by the edit (DQN = pre-edit 4877368 exactly; MADDPG-LC = ac_local_p4 exactly, 8 eps). idqn_p4 itself was trained at a690385 (reproduced there); 9edf460 added one random.choice per episode, so later DQN runs use another RNG stream: not an effect, only no seed pairing. Samples/episode identical to the flow arm while eps = 1 (243/235/242), losses finite.
+Noted before any result: mean step-live reward is ~0.08 vs ~0.92 for flow credit, with a small spread. Arm C keeps the entropy bonus 0.01, so a C failure could come from reward scale vs entropy; weak evidence alone. DQN arms have no entropy term.
 ## Results
 ## Verdict

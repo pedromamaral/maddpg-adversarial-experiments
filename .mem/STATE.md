@@ -1,4 +1,4 @@
-# STATE — 2026-12-11 (D35: E042 credit decomposition before the rewrite; card drafted, contract to confirm)
+# STATE — 2026-12-11 (E042 credit decomposition running, 9 runs, ETA ~18:00 UTC)
 
 branch main @ 545aaf5 (T4 part 1 pushed); P4 committed+pushed; LaTeX build files untracked.
 phase 12-09b: P4 done: C1 rescoped in paper1_v2 (title/abstract/intro contrib+positioning/sec:credit + tab:geant/discussion 2 clauses/conclusion+future work); tools/paper1_tables.py new T11g_geant2012 block (NUM geant2012_10x) from E040s2; pushed. Earlier 12-09: fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
@@ -24,7 +24,7 @@ E036 (K25): searched tables below ECMP on shifts; headroom = training demand onl
 E034 (K21): failure reaction shared by DQN and MADDPG LC/CC rhf on SP-86, runs via path_util. D25: no GNN in Paper 1.
 
 ## Active runs
-none of ours. K29check done + fetched. D32proof: DO NOT use its fail8 cells (n=8 ran first, starts in build order).
+E042: 9 runs launched 12-11 12:54 UTC @1bf3d18 (runs.md), ETA ~17:00-18:00 UTC. D32proof: DO NOT use its fail8 cells.
 
 ## Open problem
 Deltacom missed headroom is credit, not search (K23); one-matrix TE (K25); demand-robust table not run (limitation).
@@ -35,7 +35,6 @@ Paper 1: T1-T3 done · T4 part 1 done, rest in paper.md (A050 done) · E042 verd
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
-- E042: confirm the contract in the card (9 CPU runs, budget 150 cpu-h, hard stop 12-18).
 - Untrack .mem/results/E041.json (force-added by mistake in 5bc0e55; results/ is gitignored, file stays on disk): `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'` (hook blocks it as text).
 - Paper: OK to drop the '% D34: mechanism sentence' comment at paper1_v2.tex:461? (E041 found no mechanism; verdict accepted 12-10)
 - A050 done 12-11: paper1_tables.py reads D32ci/ (52/52 intervals 'episode', deltas unchanged; median width 0.83 -> 2.21; 12 include 0, was 8). Newly include 0: MADDPG-LC fixed vs ECMP n=4 (+1.62 [-0.25,+3.33]), MADDPG-LC/CC chg+fail vs greedy n=4, CC chg+fail shuffle n=0. Check prose against these in T5. Caveat: the chg+fail shuffle n=0 rows compare different link orders (K29; like-for-like means differ <= 0.14).
@@ -43,7 +42,7 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 - (K29 verdict accepted 12-10, logged in eval-cases.) restore_intact: recommend no change before submission (all n>=2 numbers would move).
 
 ## EXACT next step
-1. Once Pedro confirms the E042 contract: research-do implement E042 (~80 lines, then smoke, deploy 9 runs).
+1. When E042 is done: research-do fetch E042, then research-think analyze E042 against the card (n=0 only; analysis-reviewer, title claim).
 2. Meanwhile, no runs: T4 part 2 = T9-T13, F4, F5 (E039 row), T7 + E018, T11_deltacom then Deltacom numbers in sec:credit; T13 uses E033 +0.78; K27 rules caveat: D32 P3 gives identical ECMP/greedy at n=0 in both pipelines. Hold T5 title/abstract until E042. Literature refresh: one separate session (research-think strategy).
 
 ## Read next
