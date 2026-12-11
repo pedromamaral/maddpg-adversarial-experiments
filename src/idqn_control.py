@@ -19,6 +19,11 @@ reward.credit / local_weight of the config), every destination's choice credited
 with the agent's step reward, a factored Q per destination with a soft-updated
 target network: the value-based twin of the factored LC critic.
 
+--credit step-live (E042) keeps --credit flow's samples (only the choices that placed
+a flow) but rewards each with the agent's step reward of its placement step; --gamma 0
+regresses on it (like flow), --gamma > 0 (dqn only) adds gamma * max_k Q_target of the
+agent's next observation at the same destination. Pass --gamma explicitly.
+
 --train-failures draws a random number of link failures per training episode.
 --train-random-hotspot draws a new hotspot per training episode (4 random sites'
 BS and MECS as hot sources, 2 random CS as hot destinations, the shape of the
@@ -384,8 +389,8 @@ def main():
     ap.add_argument('--export-tables', action='store_true',
                     help='--eval-only: per failure count, write the static table argmax_k mean_t Q (observation averaged '
                          'over held-out episodes, seed EVAL_SEED+1000) as table_<prefix>_<tag>_fail<n>.json for TABLE_FILE')
-    ap.add_argument('--credit', choices=['flow', 'step'], default='flow')
-    ap.add_argument('--gamma', type=float, default=0.95, help='--credit step only')
+    ap.add_argument('--credit', choices=['flow', 'step', 'step-live'], default='flow')
+    ap.add_argument('--gamma', type=float, default=0.95, help='--credit step and step-live only')
     ap.add_argument('--tau', type=float, default=0.005, help='--credit step: target update')
     ap.add_argument('--train-failures', default='0', help='e.g. 0,2,4,6,8: drawn per episode')
     ap.add_argument('--train-random-hotspot', action='store_true')
@@ -440,7 +445,8 @@ def main():
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     eye = torch.eye(A)
     if args.learner == 'ac':
-        assert args.credit == 'flow', "--learner ac implements per-decision (flow) credit"
+        assert args.credit == 'flow' or (args.credit == 'step-live' and args.gamma == 0), \
+            "--learner ac implements per-decision credit: flow, or step-live with --gamma 0"
         nets = next(v for v in cfg['variants'] if v['name'] == 'LC-Simple')   # pilots' learning rates
         gnn_adj, gnn_relay = None, 0
         if args.gnn:   # as StandaloneExperimentRunner._make_variant: full graph, switches relay
@@ -527,10 +533,12 @@ def main():
         eng.decision_log = []
         states = [eng.get_state(h) for h in hosts]
         seen = {}                                   # engine step -> agents' observations
+        step_out = {}                               # step-live: engine step -> (agents' step rewards, next observations)
         rewards = []
         for t in range(T):
             t_states = [states[i] for i in tr]
-            seen[eng.time_step + 1] = t_states
+            key_t = eng.time_step + 1
+            seen[key_t] = t_states
             if warm_obs is not None and ep < args.sp_pretrain:   # E039: observations of every agent, every step
                 for a_ in range(A):
                     warm_obs[a_].append(t_states[a_])
@@ -543,6 +551,10 @@ def main():
                     buf.append((t_states[a], a, np.argmax(acts[a].reshape(nd, K), 1), r_agents[a],
                                 states[tr[a]], float(t == T - 1)))
                 rewards.append(float(np.mean(r_agents)))
+            elif args.credit == 'step-live':
+                step_out[key_t] = (_credited_rewards(info, reward_cfg, agent_hosts,
+                                                     _shared_flow_reward(info, reward_cfg)),
+                                   [states[i] for i in tr])
         for d in eng.decision_log:
             if args.credit == 'step':
                 break
@@ -552,12 +564,13 @@ def main():
             if dl + dr == 0:
                 continue
             a = agent_of[d['host']]
-            r = dl / (dl + dr)
+            r = dl / (dl + dr) if args.credit == 'flow' else step_out[d['step']][0][a]
             if bufs is not None:
                 central = np.concatenate(seen[d['step']]).astype(np.float16) if ac.needs_all_obs else None
                 bufs[a].append((seen[d['step']][a], central, dst_idx[d['dst']], d['k'], r))
             else:
-                buf.append((seen[d['step']][a], a, dst_idx[d['dst']], d['k'], r))
+                buf.append((seen[d['step']][a], a, dst_idx[d['dst']], d['k'], r)
+                           + ((step_out[d['step']][1][a],) if args.credit == 'step-live' else ()))
             rewards.append(r)
         stats = score_decisions(eng.decision_log)
         eng.decision_log = None
@@ -584,10 +597,16 @@ def main():
                 x = torch.cat([s, eye[a]], 1)
                 r = torch.as_tensor([b[3 if args.credit == 'step' else 4] for b in batch],
                                     dtype=torch.float32)
-                if args.credit == 'flow':
+                if args.credit != 'step':
                     qa = q(x)
                     qd = qa[torch.arange(args.batch), [b[2] for b in batch], [b[3] for b in batch]]
-                    loss = ((qd - r) ** 2).mean()
+                    y = r
+                    if args.credit == 'step-live' and args.gamma > 0:
+                        s2 = torch.as_tensor(np.stack([b[5] for b in batch]), dtype=torch.float32)
+                        with torch.no_grad():
+                            nxt = q_target(torch.cat([s2, eye[a]], 1)).max(2).values       # [B, nd]
+                        y = r + args.gamma * nxt[torch.arange(args.batch), [b[2] for b in batch]]
+                    loss = ((qd - y) ** 2).mean()
                     if warm_t is not None and ep < args.sp_pretrain:
                         # other paths at least warm_margin below the table path (table term itself: a constant)
                         qt = qa.gather(2, warm_t[a].unsqueeze(2))
@@ -603,13 +622,14 @@ def main():
                     loss = ((qd - y) ** 2).mean()
                 opt.zero_grad(); loss.backward(); opt.step()
                 losses.append(loss.item())
-                if args.credit == 'step':
+                if args.credit == 'step' or (args.credit == 'step-live' and args.gamma > 0):
                     with torch.no_grad():
                         for pt, p in zip(q_target.parameters(), q.parameters()):
                             pt.mul_(1 - args.tau).add_(args.tau * p)
         history.append({'episode': ep, 'eps': pol.eps, 'pdr': pdr, 'train_failures': nf,
                         'flow_reward': float(np.mean(rewards)) if rewards else None,
-                        'loss': float(np.mean(losses)) if losses else None, **stats})
+                        'loss': float(np.mean(losses)) if losses else None,
+                        'n_rewards': len(rewards), **stats})
         if ep % 25 == 0 and bufs is not None and ac.gnn is not None:
             g = ac.gnn_health(np.stack(t_states))
             history[-1]['gnn_health'] = g
@@ -632,6 +652,7 @@ def main():
     eng._skew_hot_srcs, eng._skew_hot_dsts = list(eval_hot[0]), list(eval_hot[1])
     pol.eps, pol.sp_only = 0.0, False
     result = {'config': args.config, 'seed': args.seed, 'credit': args.credit,
+              'gamma': args.gamma if args.credit != 'flow' else 0.0,
               'learner': args.learner, 'critic': args.critic if args.learner == 'ac' else None,
               'train_random_hotspot': args.train_random_hotspot,
               'sp_pretrain': args.sp_pretrain, 'fallback_margin': args.fallback_margin,
