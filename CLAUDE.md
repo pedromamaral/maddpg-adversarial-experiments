@@ -28,7 +28,4 @@ Skills: research-memory (init/state/tidy), research-think (analyse/ideate/paper)
 - Paper numbers only from tools/paper1_tables.py (host_data/results).
 - No secrets in .mem/.
 
-## Harness (research-harness; hooks in .claude/settings.json, rules in .claude/harness.json)
-- SessionStart injects STATE.md; Stop blocks ending a session that changed files without updating STATE.md.
-- Destructive/shared-server commands and edits to append-only or generated files are denied: put them under 'Open for Pedro'.
-- Autonomy only within the card's `contract:` block (template: .mem/experiments/_TEMPLATE.md).
+## Harness: hooks guard destructive commands and protected files (rules in .claude/harness.json); blocked items go under "Open for Pedro"; act alone only within a card's `contract:`.

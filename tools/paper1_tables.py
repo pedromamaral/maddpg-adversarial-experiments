@@ -383,6 +383,16 @@ write_table('T11g_geant2012', ['Geant2012, $10\\times$', '$n=0$', '$n=4$', '$n=8
     ['Greedy'] + [fmt(geant['greedy'][n]) for n in (0, 4, 8)],
 ], note='E040 s2; 3 seeds each; flow arm evaluated in idqn_control (cross-pipeline, P3 pending)')
 
+# E042 (K30): step reward of the placement step on live decisions only, SP-86 3x, n=0.
+# A = DQN gamma 0, C = MADDPG-LC gamma 0. B (DQN gamma 0.95) diverged: not quoted.
+cd = {}
+for arm in ('A', 'C'):
+    v = [seeds(f'E042/{arm}_s{s}')[0] for s in (0, 1, 2) if seeds(f'E042/{arm}_s{s}')]
+    cd[arm] = dict(seeds=v, mean=mean(v),
+                   ll=mean([seeds(f'E042/{arm}_s{s}', field='least_loaded')[0] for s in (0, 1, 2)]),
+                   chance=mean([seeds(f'E042/{arm}_s{s}', field='chance')[0] for s in (0, 1, 2)]))
+NUM['credit_decomposition'] = cd
+
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'numbers.json'), 'w') as f:
     json.dump(NUM, f, indent=1, default=str)

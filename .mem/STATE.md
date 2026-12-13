@@ -1,6 +1,6 @@
-# STATE — 2026-12-11 (E042 credit decomposition running, 9 runs, ETA ~18:00 UTC)
+# STATE — 2026-12-13 (E042 MIXED accepted; sec:credit reworded)
 
-branch main @ 545aaf5 (T4 part 1 pushed); P4 committed+pushed; LaTeX build files untracked.
+branch main: E042 memory + sec:credit wording committed and pushed 12-13; LaTeX build files untracked.
 phase 12-09b: P4 done: C1 rescoped in paper1_v2 (title/abstract/intro contrib+positioning/sec:credit + tab:geant/discussion 2 clauses/conclusion+future work); tools/paper1_tables.py new T11g_geant2012 block (NUM geant2012_10x) from E040s2; pushed. Earlier 12-09: fetch + analyze E040 s2 + ideate -> D34 (P4 rescope C1, P3 in D32 re-eval, then P1 = E041). Previous: T4 part 1 (12-02). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
@@ -16,6 +16,7 @@ Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrit
 - P3 (Geant2012 10x flow, same episodes, n=0/4/8): flow 88.91/75.13/68.91, ECMP 84.53/74.55/66.92, greedy 87.67/78.97/70.73. n=0 equals K27's numbers.
 
 ## Latest results (interpretation in K#/cards)
+E042 (K30): MIXED, accepted 12-13; paper reworded (intro bullet, sec:credit heading + new paragraph, line 460), numbers from paper1_tables NUM credit_decomposition. Live-only step reward: A 93.20, C 92.56 vs flow 96.9/97.3; B diverged (FLAG); no seed >= 95. Placement-step reward excludes the outcome, so reward vs timing not separated.
 E041r1 (K28, 12-10): H1 REFUTED. SNR_step Geant/SP-86 0.88 [0.61, 1.27]: step-signal strength per live decision does not explain K05 vs K27. First run invalid (legacy reward). C1 wording unchanged, no mechanism sentence.
 E040 s2 (K27, 12-09): H1 REFUTED / H0 on credit. Geant2012 10x: step 87.98, flow 88.91, ECMP 84.53, greedy 87.67; flow-step +0.94 within noise; both credits learn; static (shuffle -0.3). C1 credit effect stays SP-86 only. K26: alignment not a credit-effect predictor.
 E039 (K23, high): MADDPG LC also undoes the Deltacom table (86.3 -> 80.35 = ECMP), SP-86 keeps 97.2.
@@ -24,14 +25,14 @@ E036 (K25): searched tables below ECMP on shifts; headroom = training demand onl
 E034 (K21): failure reaction shared by DQN and MADDPG LC/CC rhf on SP-86, runs via path_util. D25: no GNN in Paper 1.
 
 ## Active runs
-E042: 9 runs launched 12-11 12:54 UTC @1bf3d18 (runs.md), ETA ~17:00-18:00 UTC. D32proof: DO NOT use its fail8 cells.
+None. D32proof: DO NOT use its fail8 cells.
 
 ## Open problem
 Deltacom missed headroom is credit, not search (K23); one-matrix TE (K25); demand-robust table not run (limitation).
 K21: load vs path-set change inside path_util open (A051, default limitation).
 
 ## Task list to publish (D23)
-Paper 1: T1-T3 done · T4 part 1 done, rest in paper.md (A050 done) · E042 verdict by 12-18 (D35) · literature refresh (D35) · T5 draft results/discussion, fix F1-F5 · T6 voice, bib, submit ~2027-01-14.
+Paper 1: T1-T3 done · T4 part 1 done, rest in paper.md (A050 done) · E042 verdict written (MIXED) · literature refresh (D35) · T5 draft results/discussion, fix F1-F5 · T6 voice, bib, submit ~2027-01-14.
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
@@ -42,8 +43,8 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 - (K29 verdict accepted 12-10, logged in eval-cases.) restore_intact: recommend no change before submission (all n>=2 numbers would move).
 
 ## EXACT next step
-1. When E042 is done: research-do fetch E042, then research-think analyze E042 against the card (n=0 only; analysis-reviewer, title claim).
-2. Meanwhile, no runs: T4 part 2 = T9-T13, F4, F5 (E039 row), T7 + E018, T11_deltacom then Deltacom numbers in sec:credit; T13 uses E033 +0.78; K27 rules caveat: D32 P3 gives identical ECMP/greedy at n=0 in both pipelines. Hold T5 title/abstract until E042. Literature refresh: one separate session (research-think strategy).
+1. (Committed+pushed 12-13.) Next: T4 part 2 / T5 (title kept: no "decides").
+2. No runs: T4 part 2 = T9-T13, F4, F5 (E039 row), T7 + E018, T11_deltacom then Deltacom numbers in sec:credit; T13 uses E033 +0.78; K27 rules caveat: D32 P3 gives identical ECMP/greedy at n=0 in both pipelines. T5 title/abstract free to go (E042 accepted). Literature refresh: one separate session (research-think strategy).
 
 ## Read next
 experiments/E042-credit-decomposition.md; paper.md ('To do'); decisions.md D35.

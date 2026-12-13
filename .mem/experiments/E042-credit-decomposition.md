@@ -33,8 +33,24 @@ contract:
 - Samples per episode in A/B/C equal the flow arm's count within traffic noise; loss finite.
 - High stakes (title claim): analysis-reviewer before the verdict.
 ## Status
-DEPLOYED 2026-12-11 12:54 UTC (@1bf3d18, tools/run_E042.sh; --credit step-live). 9 runs in parallel, ~19 s/episode -> ~4-5 h, ~45 cpu-h.
+DONE 2026-12-11 18:14 UTC (9 ok, 0 FAIL). Deployed 12:54 UTC (@1bf3d18, tools/run_E042.sh; --credit step-live). 9 runs in parallel, ~19 s/episode -> ~4-5 h, ~45 cpu-h.
 Smoke/guardrails PASS: flow path unchanged by the edit (DQN = pre-edit 4877368 exactly; MADDPG-LC = ac_local_p4 exactly, 8 eps). idqn_p4 itself was trained at a690385 (reproduced there); 9edf460 added one random.choice per episode, so later DQN runs use another RNG stream: not an effect, only no seed pairing. Samples/episode identical to the flow arm while eps = 1 (243/235/242), losses finite.
 Noted before any result: mean step-live reward is ~0.08 vs ~0.92 for flow credit, with a small spread. Arm C keeps the entropy bonus 0.01, so a C failure could come from reward scale vs entropy; weak evidence alone. DQN arms have no entropy term.
 ## Results
+SP-86 3x, n=0 PDR per seed 0/1/2 (mean). ECMP 91.4, greedy 95.7.
+| arm | seeds | mean |
+|---|---|---|
+| A DQN g0 | 92.51 / 93.26 / 93.83 | 93.20 |
+| B DQN g.95 (FLAG: diverged) | 92.75 / 89.42 / 93.70 | 91.96 |
+| C MADDPG-LC g0 | 92.38 / 92.70 / 92.58 | 92.56 |
+| ref step DQN | 88.03 / 92.26 / 93.08 | 91.12 |
+| ref flow DQN | 96.61 / 97.17 / 96.92 | 96.90 |
+| ref flow LC | 97.39 / 97.36 / 97.20 | 97.32 |
+Paired 20-episode bootstrap, seed variance not included: flow DQN - A +3.70 [3.20,4.22]; flow LC - C +4.76 [4.36,5.15].
+- FLAG B: TD loss grows 0.006 (ep 50) -> 1.1-1.6 (ep 700), all seeds; step DQN stays ~0.01. Likely (inferred): the bootstrap max is read at (next obs, same dest) where that dest is usually not live, so never regressed. B is not "the fair arm"; no horizon reading.
+- FLAG reward (checked, network_environment.py:925-1050): packets move one hop per step, so the placement-step reward holds at most the flow's first-hop drop; delivery and later drops land in later steps. Live-only sampling discards those steps, so all three arms train almost without the flow's outcome. Reward definition and reward timing are not separated.
 ## Verdict
+MIXED by the pre-registered rule (2026-12-11, analysis-reviewer used; accepted by Pedro 2026-12-13). H1 missed nominally: A mean 93.20 > 92.9 by 0.30, inside seed spread 1.3. H0 not met: no seed reaches 95.
+Supported: training only on live choices is not enough; without the flow's outcome in the reward, A and C stay 3.7-4.8 pp below flow credit.
+Not supported: 'sample masking and horizon do not matter' (masking never tested with an outcome-bearing step reward; B diverged); any pp split of the step-flow gap.
+C1 per the card: the own-outcome reward contributes; no 'decides'.
