@@ -1568,6 +1568,435 @@
     3
    ],
    "includes_zero": true
+  },
+  "Geant2012: per decision $-$ step, $n=0$": {
+   "delta": 0.9361772486772395,
+   "lo": 0.3972304894179633,
+   "hi": 1.5449776785714007,
+   "method": "episode",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "Geant2012: per decision $-$ ECMP, $n=0$": {
+   "delta": 4.385912698412682,
+   "lo": 3.7768146494709187,
+   "hi": 4.98615658068782,
+   "method": "episode",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": false
+  },
+  "Geant2012: step $-$ ECMP, $n=0$": {
+   "delta": 3.449735449735442,
+   "lo": 2.651277281746033,
+   "hi": 4.200235615079379,
+   "method": "episode",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": false
+  },
+  "Geant2012: per decision $-$ step, $n=4$": {
+   "delta": 0.052579365079367335,
+   "lo": -1.3755001653439636,
+   "hi": 1.3950066137566073,
+   "method": "episode",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": true
+  },
+  "Geant2012: per decision $-$ ECMP, $n=4$": {
+   "delta": 0.5801917989417831,
+   "lo": -0.6946428571428533,
+   "hi": 1.7960317460317161,
+   "method": "episode",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": true
+  },
+  "Geant2012: step $-$ ECMP, $n=4$": {
+   "delta": 0.5276124338624157,
+   "lo": -0.7260747354497564,
+   "hi": 1.8194485780423537,
+   "method": "episode",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": true
+  },
+  "Geant2012: per decision $-$ step, $n=8$": {
+   "delta": 1.2627314814814667,
+   "lo": 0.072548776455049,
+   "hi": 2.4841972552910074,
+   "method": "episode",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "Geant2012: per decision $-$ ECMP, $n=8$": {
+   "delta": 1.98974867724867,
+   "lo": 0.8231770833333478,
+   "hi": 3.2036334325396885,
+   "method": "episode",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": false
+  },
+  "Geant2012: step $-$ ECMP, $n=8$": {
+   "delta": 0.7270171957672034,
+   "lo": -0.22868716931216718,
+   "hi": 1.6770998677248767,
+   "method": "episode",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": true
+  },
+  "Deltacom LC: per decision $-$ step, $n=0$": {
+   "delta": -0.3180803571428612,
+   "lo": -0.9195188492063551,
+   "hi": 0.20399305555554292,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": true
+  },
+  "Deltacom LC per decision $-$ ECMP, $n=0$": {
+   "delta": -0.21350033068785024,
+   "lo": -0.46812996031748355,
+   "hi": -0.07192460317462235,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": false
+  },
+  "Deltacom: table $-$ LC per decision, $n=0$": {
+   "delta": 7.16228505291005,
+   "lo": 7.0207093253968225,
+   "hi": 7.416914682539684,
+   "method": "seed-range",
+   "seeds": [
+    1,
+    3
+   ],
+   "includes_zero": false
+  },
+  "Deltacom LC: per decision $-$ step, $n=4$": {
+   "delta": -0.027281746031746934,
+   "lo": -0.5078125,
+   "hi": 0.375744047619051,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": true
+  },
+  "Deltacom LC per decision $-$ ECMP, $n=4$": {
+   "delta": 0.04608961640211362,
+   "lo": -0.01922123015873467,
+   "hi": 0.17609126984126533,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": true
+  },
+  "Deltacom: table $-$ LC per decision, $n=4$": {
+   "delta": 4.773478835978835,
+   "lo": 4.643477182539684,
+   "hi": 4.838789682539684,
+   "method": "seed-range",
+   "seeds": [
+    1,
+    3
+   ],
+   "includes_zero": false
+  },
+  "Deltacom LC: per decision $-$ step, $n=8$": {
+   "delta": -0.4580026455026456,
+   "lo": -0.6287202380952266,
+   "hi": -0.2418154761904816,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "Deltacom LC per decision $-$ ECMP, $n=8$": {
+   "delta": -1.2223048941798993,
+   "lo": -1.3027033730158735,
+   "hi": -1.099950396825406,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": false
+  },
+  "Deltacom: table $-$ LC per decision, $n=8$": {
+   "delta": 2.4778852513227605,
+   "lo": 2.3555307539682673,
+   "hi": 2.5582837301587347,
+   "method": "seed-range",
+   "seeds": [
+    1,
+    3
+   ],
+   "includes_zero": false
+  },
+  "Deltacom: DQN warm start $-$ ECMP, $n=0$": {
+   "delta": -0.10147982804235767,
+   "lo": -0.7527281746031917,
+   "hi": 0.5195932539682246,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": true
+  },
+  "Deltacom: LC warm start $-$ ECMP, $n=0$": {
+   "delta": -0.04877645502646999,
+   "lo": -0.7248263888889142,
+   "hi": 0.30071924603174693,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    1
+   ],
+   "includes_zero": true
+  },
+  "SP-86: table $-$ LC per decision, $n=0$": {
+   "delta": -0.3328924162257607,
+   "lo": -0.41005291005291156,
+   "hi": -0.21494708994708844,
+   "method": "seed-range",
+   "seeds": [
+    1,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, fixed hotspot, failures: all$^{s}$ $-$ real, $n=4$": {
+   "delta": -1.3795194003527484,
+   "lo": -1.7113095238095326,
+   "hi": -0.7903439153439109,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, fixed hotspot, failures: own table $-$ real, $n=4$": {
+   "delta": -4.738756613756621,
+   "lo": -4.940476190476204,
+   "hi": -4.624669312169331,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, fixed hotspot, failures: all$^{s}$ $-$ real, $n=8$": {
+   "delta": -2.690696649030002,
+   "lo": -3.0555555555555713,
+   "hi": -2.49338624338624,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, fixed hotspot, failures: own table $-$ real, $n=8$": {
+   "delta": -4.631283068783077,
+   "lo": -5.9871031746031775,
+   "hi": -3.3548280423280517,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, changing hotspot, failures: all$^{s}$ $-$ real, $n=4$": {
+   "delta": -0.7131834215167459,
+   "lo": -1.3376322751322505,
+   "hi": -0.11904761904763461,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, changing hotspot, failures: own table $-$ real, $n=4$": {
+   "delta": -3.741732804232811,
+   "lo": -5.327380952380949,
+   "hi": -1.5244708994709129,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, changing hotspot, failures: all$^{s}$ $-$ real, $n=8$": {
+   "delta": -1.0345017636684162,
+   "lo": -1.165674603174594,
+   "hi": -0.9077380952380736,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DQN, changing hotspot, failures: own table $-$ real, $n=8$": {
+   "delta": -4.557429453262785,
+   "lo": -7.404100529100518,
+   "hi": -1.9146825396825307,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-LC, changing hotspot, failures: all$^{s}$ $-$ real, $n=4$": {
+   "delta": -0.7798721340387971,
+   "lo": -1.481481481481481,
+   "hi": 0.01984126984127954,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": true
+  },
+  "MADDPG-LC, changing hotspot, failures: own table $-$ real, $n=4$": {
+   "delta": -5.702160493827165,
+   "lo": -7.915013227513228,
+   "hi": -4.0277777777777715,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-LC, changing hotspot, failures: all$^{s}$ $-$ real, $n=8$": {
+   "delta": -1.3409391534391517,
+   "lo": -2.207341269841251,
+   "hi": -0.6481481481481524,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-LC, changing hotspot, failures: own table $-$ real, $n=8$": {
+   "delta": -4.7635582010581885,
+   "lo": -4.976851851851848,
+   "hi": -4.580026455026442,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-CC, changing hotspot, failures: all$^{s}$ $-$ real, $n=4$": {
+   "delta": -0.6316137566137598,
+   "lo": -0.8564814814814952,
+   "hi": -0.4580026455026456,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-CC, changing hotspot, failures: own table $-$ real, $n=4$": {
+   "delta": -3.120590828924165,
+   "lo": -4.679232804232811,
+   "hi": -1.3012566137566068,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-CC, changing hotspot, failures: all$^{s}$ $-$ real, $n=8$": {
+   "delta": -0.7131834215167601,
+   "lo": -1.889880952380949,
+   "hi": -0.061177248677253715,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "MADDPG-CC, changing hotspot, failures: own table $-$ real, $n=8$": {
+   "delta": -4.400352733686063,
+   "lo": -6.934523809523796,
+   "hi": -2.7331349206349103,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DRL-OR-style, SP-86: no fallback $-$ fallback, $n=0$": {
+   "delta": 0.7848324514991134,
+   "lo": 0.3538359788359742,
+   "hi": 1.4054232804232782,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
+  },
+  "DRL-OR-style, Deltacom: no fallback $-$ fallback, $n=0$": {
+   "delta": 0.8205191798941769,
+   "lo": 0.6863839285714164,
+   "hi": 1.0100446428571388,
+   "method": "seed-range",
+   "seeds": [
+    3,
+    3
+   ],
+   "includes_zero": false
   }
  },
  "geant2012_10x": {

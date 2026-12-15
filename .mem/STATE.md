@@ -31,7 +31,7 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact
 - Server disk 28 GB free (96%); ours ~5 GB host_data + 36 GB image; only lever is the shared docker build cache (107 GB, 12 reclaimable): `docker builder prune` needs your OK.
 
 ## EXACT next step
-research-think paper / T5: write sec VI G-K from T9-T13, F4, F5 (\input the new tables; tex:468 Deltacom numbers now in T11_deltacom); fix F1-F5; rewrite Discussion + Conclusions; trim abstract (307 words); check TNSM page limit (14 pp now, before VI G-K). D32 re-eval + P3 were DONE 12-10 (TA_ci all episode bootstrap); open: CI rows for T9-T13 deltas (seed-range, no runs); K29 magnitude block for the tex:556 limitation sentence. paper.md is over its 60-line budget: condense when editing.
+research-think paper / T5: write sec VI G-K from T9-T13, F4, F5 (\input the new tables; tex:468 Deltacom numbers now in T11_deltacom); fix F1-F5; rewrite Discussion + Conclusions; trim abstract (307 words); check TNSM page limit (14 pp now, before VI G-K). D32 re-eval + P3 DONE 12-10; TA_ci part 2 + T11g on P3 DONE 12-15. FOR research-think before T5 text: Geant2012 n=0 per decision - step = +0.94 [+0.40,+1.54] (episode bootstrap) excludes 0 (K27 used a 2.28 bar); check the 'step learns as well' wording in abstract/conclusions (step - ECMP +3.45 [+2.65,+4.20]). Deltacom LC per decision - step n=8 -0.46 and - ECMP n=8 -1.22 (seed-range, both exclude 0). K29 magnitude block for the tex:556 limitation sentence. paper.md is over its 60-line budget: condense when editing.
 
 ## Read next
 paper.md ('To do', 'Also pending'); decisions.md D36; experiments/E042-credit-decomposition.md.

@@ -55,5 +55,48 @@ MADDPG-CC, changing+fail: all$^{s}$ $-$ real, $n=0$ $\dagger$ & -0.16 & [-0.57, 
 MADDPG-CC, changing+fail: all$^{s}$ $-$ real, $n=4$ & -0.63 & [-1.23, -0.08] & episode \\
 MADDPG-CC duelling, changing+fail: all$^{s}$ $-$ real, $n=0$ & -0.39 & [-0.69, -0.05] & episode \\
 MADDPG-CC duelling, changing+fail: all$^{s}$ $-$ real, $n=4$ $\dagger$ & -0.18 & [-0.90, +0.75] & episode \\
+\midrule
+Geant2012: per decision $-$ step, $n=0$ & +0.94 & [+0.40, +1.54] & episode \\
+Geant2012: per decision $-$ ECMP, $n=0$ & +4.39 & [+3.78, +4.99] & episode \\
+Geant2012: step $-$ ECMP, $n=0$ & +3.45 & [+2.65, +4.20] & episode \\
+Geant2012: per decision $-$ step, $n=4$ $\dagger$ & +0.05 & [-1.38, +1.40] & episode \\
+Geant2012: per decision $-$ ECMP, $n=4$ $\dagger$ & +0.58 & [-0.69, +1.80] & episode \\
+Geant2012: step $-$ ECMP, $n=4$ $\dagger$ & +0.53 & [-0.73, +1.82] & episode \\
+Geant2012: per decision $-$ step, $n=8$ & +1.26 & [+0.07, +2.48] & episode \\
+Geant2012: per decision $-$ ECMP, $n=8$ & +1.99 & [+0.82, +3.20] & episode \\
+Geant2012: step $-$ ECMP, $n=8$ $\dagger$ & +0.73 & [-0.23, +1.68] & episode \\
+\midrule
+Deltacom LC: per decision $-$ step, $n=0$ $\dagger$ & -0.32 & [-0.92, +0.20] & seed-range \\
+Deltacom LC per decision $-$ ECMP, $n=0$ & -0.21 & [-0.47, -0.07] & seed-range \\
+Deltacom: table $-$ LC per decision, $n=0$ & +7.16 & [+7.02, +7.42] & seed-range \\
+Deltacom LC: per decision $-$ step, $n=4$ $\dagger$ & -0.03 & [-0.51, +0.38] & seed-range \\
+Deltacom LC per decision $-$ ECMP, $n=4$ $\dagger$ & +0.05 & [-0.02, +0.18] & seed-range \\
+Deltacom: table $-$ LC per decision, $n=4$ & +4.77 & [+4.64, +4.84] & seed-range \\
+Deltacom LC: per decision $-$ step, $n=8$ & -0.46 & [-0.63, -0.24] & seed-range \\
+Deltacom LC per decision $-$ ECMP, $n=8$ & -1.22 & [-1.30, -1.10] & seed-range \\
+Deltacom: table $-$ LC per decision, $n=8$ & +2.48 & [+2.36, +2.56] & seed-range \\
+Deltacom: DQN warm start $-$ ECMP, $n=0$ $\dagger$ & -0.10 & [-0.75, +0.52] & seed-range \\
+Deltacom: LC warm start $-$ ECMP, $n=0$ $\dagger$ & -0.05 & [-0.72, +0.30] & seed-range \\
+SP-86: table $-$ LC per decision, $n=0$ & -0.33 & [-0.41, -0.21] & seed-range \\
+\midrule
+DQN, fixed hotspot, failures: all$^{s}$ $-$ real, $n=4$ & -1.38 & [-1.71, -0.79] & seed-range \\
+DQN, fixed hotspot, failures: own table $-$ real, $n=4$ & -4.74 & [-4.94, -4.62] & seed-range \\
+DQN, fixed hotspot, failures: all$^{s}$ $-$ real, $n=8$ & -2.69 & [-3.06, -2.49] & seed-range \\
+DQN, fixed hotspot, failures: own table $-$ real, $n=8$ & -4.63 & [-5.99, -3.35] & seed-range \\
+DQN, changing hotspot, failures: all$^{s}$ $-$ real, $n=4$ & -0.71 & [-1.34, -0.12] & seed-range \\
+DQN, changing hotspot, failures: own table $-$ real, $n=4$ & -3.74 & [-5.33, -1.52] & seed-range \\
+DQN, changing hotspot, failures: all$^{s}$ $-$ real, $n=8$ & -1.03 & [-1.17, -0.91] & seed-range \\
+DQN, changing hotspot, failures: own table $-$ real, $n=8$ & -4.56 & [-7.40, -1.91] & seed-range \\
+MADDPG-LC, changing hotspot, failures: all$^{s}$ $-$ real, $n=4$ $\dagger$ & -0.78 & [-1.48, +0.02] & seed-range \\
+MADDPG-LC, changing hotspot, failures: own table $-$ real, $n=4$ & -5.70 & [-7.92, -4.03] & seed-range \\
+MADDPG-LC, changing hotspot, failures: all$^{s}$ $-$ real, $n=8$ & -1.34 & [-2.21, -0.65] & seed-range \\
+MADDPG-LC, changing hotspot, failures: own table $-$ real, $n=8$ & -4.76 & [-4.98, -4.58] & seed-range \\
+MADDPG-CC, changing hotspot, failures: all$^{s}$ $-$ real, $n=4$ & -0.63 & [-0.86, -0.46] & seed-range \\
+MADDPG-CC, changing hotspot, failures: own table $-$ real, $n=4$ & -3.12 & [-4.68, -1.30] & seed-range \\
+MADDPG-CC, changing hotspot, failures: all$^{s}$ $-$ real, $n=8$ & -0.71 & [-1.89, -0.06] & seed-range \\
+MADDPG-CC, changing hotspot, failures: own table $-$ real, $n=8$ & -4.40 & [-6.93, -2.73] & seed-range \\
+\midrule
+DRL-OR-style, SP-86: no fallback $-$ fallback, $n=0$ & +0.78 & [+0.35, +1.41] & seed-range \\
+DRL-OR-style, Deltacom: no fallback $-$ fallback, $n=0$ & +0.82 & [+0.69, +1.01] & seed-range \\
 \bottomrule
 % dagger: interval includes 0. episode = paired-episode hierarchical bootstrap; seed-range = min..max over seed differences (cells without per-episode data)

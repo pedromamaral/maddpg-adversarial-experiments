@@ -325,52 +325,55 @@ def delta_ci(a, b, same_model=False):
 
 
 NUM['ci'] = {}
-rows = []
+TA_rows = []
 
 
 def head(name, a, b, same_model=False):
     r = delta_ci(a, b, same_model)
     if r:
         NUM['ci'][name] = r
-        rows.append([name + (r' $\dagger$' if r['includes_zero'] else ''), f"{r['delta']:+.2f}",
+        TA_rows.append([name + (r' $\dagger$' if r['includes_zero'] else ''), f"{r['delta']:+.2f}",
                      f"[{r['lo']:+.2f}, {r['hi']:+.2f}]", r['method']])
 
 
 for n in (0, 4, 8):
     head(f'DQN, per decision $-$ step, $n={n}$', cell('idqn_p4', '', f'fail{n}'), cell('idqn_p4_step', '', f'fail{n}'))
     head(f'MADDPG-LC, per decision $-$ step, $n={n}$', cell('ac_local_p4', '', f'fail{n}'), rule_cell(n, 'policy'))
-rows.append('MID')
+TA_rows.append('MID')
 for name, run in [('MADDPG-LC, fixed', 'ac_local_p4'), ('MADDPG-CC, fixed', 'ac_central_p4'),
                   ('DQN, fixed', 'idqn_p4'), ('MADDPG-LC, changing+fail', 'ac_local_rhf'),
                   ('MADDPG-CC, changing+fail', 'ac_central_rhf'), ('DQN, changing+fail', 'idqn_p4_rhf')]:
     for n in (0, 4, 8):
         head(f'{name} $-$ ECMP, $n={n}$', cell(run, '', f'fail{n}'), rule_cell(n, 'random'))
         head(f'{name} $-$ greedy, $n={n}$', cell(run, '', f'fail{n}'), rule_cell(n, 'greedy'))
-rows.append('MID')
+TA_rows.append('MID')
 for name, run in [('DQN, fixed', 'idqn_p4'), ('DQN, changing', 'idqn_p4_rh'),
                   ('MADDPG-LC, changing+fail', 'ac_local_rhf'), ('MADDPG-CC, changing+fail', 'ac_central_rhf'),
                   ('MADDPG-CC duelling, changing+fail', 'ac_central_duel_rhf')]:
     for n in (0, 4):
         head(f'{name}: all$^{{s}}$ $-$ real, $n={n}$', cell(run, '_shuffled_all', f'fail{n}'),
              cell(run, '', f'fail{n}'), same_model=True)
-write_table('TA_ci', ['Difference (PDR points)', r'$\Delta$', '95\\% interval', 'Method'], rows,
-            note='dagger: interval includes 0. episode = paired-episode hierarchical bootstrap; '
-                 'seed-range = min..max over seed differences (cells without per-episode data)')
-_sr = [k for k, v in NUM['ci'].items() if v['method'] != 'episode']
-if _sr:
-    print(f'WARNING: {len(_sr)} TA_ci intervals have no per-episode data (seed-range); run tools/d32_build.py:', _sr[:5])
-
 # ── T11g: Geant2012 10x, step vs per-decision credit (E040 stage 2, K27, D34) ─────
-# Step arm: run_eval.sh ceilings (policy + ECMP + greedy, same episodes). Flow arm:
-# idqn_control eval (own pipeline; same-pipeline ECMP/greedy pending P3, D34).
-geant = {'step': {}, 'flow': {}, 'ecmp': {}, 'greedy': {}, 'flow_shuffled_all0': None}
+# Step arm: run_eval.sh ceilings. Flow arm and its ECMP/greedy: P3 re-evaluation in
+# idqn_control (D32ci/E040s2/flow, eval/fail<n>/rules). Both pipelines replay the same
+# traffic: the ECMP and greedy per-episode series are identical in the two, so every row
+# is on the same 20 episodes.
+GF = 'D32ci/E040s2/flow/ac_local_seed{s}.json'
+
+
+def p3_rule(n, k):
+    return [json.load(open(os.path.join(R, GF.format(s=s))))['eval'][f'fail{n}']['rules'][k] for s in range(3)]
+
+
+geant = {'step': {}, 'flow': {}, 'ecmp': {}, 'greedy': {}}
 for n in (0, 4, 8):
     cs = [ceiling(f'E040s2_step_s{s}', n, 'E040s2_eval') for s in range(3)]
-    cs = [c for c in cs if c]
-    geant['step'][n] = [c['policy'] for c in cs]
-    geant['ecmp'][n] = mean([c['random+flow'] for c in cs])
-    geant['greedy'][n] = mean([c['greedy'] for c in cs])
+    geant['step'][n] = [c['policy'] for c in cs if c]
     geant['flow'][n] = seeds('E040s2/flow', '', f'fail{n}')
+    pe, pg = p3_rule(n, 'random+flow'), p3_rule(n, 'greedy')
+    assert max(x['pdr'] for x in pe) - min(x['pdr'] for x in pe) < 1e-9, 'P3 ECMP differs across seeds'
+    geant['ecmp'][n], geant['greedy'][n] = pe[0]['pdr'], pg[0]['pdr']
+    assert abs(geant['ecmp'][n] - mean([c['random+flow'] for c in cs])) < 1e-6, 'pipelines saw different traffic'
 geant['flow_shuffled_all0'] = seeds('E040s2/flow', '_shuffled_all', 'fail0')
 geant['flow_ll0'] = mean(seeds('E040s2/flow', '', 'fail0', 'least_loaded'))
 geant['flow_chance0'] = mean(seeds('E040s2/flow', '', 'fail0', 'chance'))
@@ -381,7 +384,7 @@ write_table('T11g_geant2012', ['Geant2012, $10\\times$', '$n=0$', '$n=4$', '$n=8
     'MID',
     ['ECMP'] + [fmt(geant['ecmp'][n]) for n in (0, 4, 8)],
     ['Greedy'] + [fmt(geant['greedy'][n]) for n in (0, 4, 8)],
-], note='E040 s2; 3 seeds each; flow arm evaluated in idqn_control (cross-pipeline, P3 pending)')
+], note='E040 s2; 3 seeds each; all rows on the same 20 eval episodes (P3, D34)')
 
 # E042 (K30): step reward of the placement step on live decisions only, SP-86 3x, n=0.
 # A = DQN gamma 0, C = MADDPG-LC gamma 0. B (DQN gamma 0.95) diverged: not quoted.
@@ -593,6 +596,62 @@ for t, title, cfg in [('sp', 'SP-86, $3\\times$', 'sp'), ('dc', 'Deltacom, $8\\t
 NUM['T13_drlor'] = T13
 write_table('T13_drlor', ['', '$n=0$', '$n=4$', '$n=8$', 'Fallback (\\%)', 'All$^{s}-$real'], rows,
             note='3 seeds x 20 eps; SP-86 n=0 fallback removal in native link order (K29), other removal cells build order (E033-E032)')
+
+
+# ── TA_ci, part 2: differences behind sections VI G-K (T9-T13, T11g) ─────────────
+# Geant2012 cells have per-episode data (episode bootstrap). The other learner files keep
+# means only: seed-range intervals (rule sides enter as their mean).
+def ser(run, sub, n, k):
+    c = os.path.join(R, run, sub, f'n_{n}', 'damage_ceiling.json')
+    d = load(os.path.relpath(c, R)) if os.path.exists(c) else {}
+    v = d.get(k, {})
+    return v.get('pdr_series') or ([v['mean_end_to_end_pdr']] if v else None)
+
+
+def step_ser(run, sub, n):
+    v = ser(run, sub, n, 'policy')
+    return v
+
+
+_NPART1 = len(NUM['ci'])   # part-1 rows should all have per-episode data (D32)
+TA_rows.append('MID')
+for n in (0, 4, 8):
+    st_ = [step_ser(f'E040s2_step_s{s}', 'E040s2_eval', n) for s in range(3)]
+    fl_ = cell('E040s2/flow', '', f'fail{n}')
+    head(f'Geant2012: per decision $-$ step, $n={n}$', fl_, st_)
+    head(f'Geant2012: per decision $-$ ECMP, $n={n}$', fl_, [p3_rule(n, 'random+flow')[0]['pdr_series']])
+    head(f'Geant2012: step $-$ ECMP, $n={n}$', st_, [p3_rule(n, 'random+flow')[0]['pdr_series']])
+TA_rows.append('MID')
+for n in (0, 4, 8):
+    dstep = [ser('v2_dc_lc', 'eval_8x', n, 'policy')] + [ser(f'v2_dc_lc_s{s}', 'E037_eval', n, 'policy') for s in (1, 2)]
+    head(f'Deltacom LC: per decision $-$ step, $n={n}$', seeds('dc_ac_local_fix', '', f'fail{n}'), dstep)
+    head(f'Deltacom LC per decision $-$ ECMP, $n={n}$', seeds('dc_ac_local_fix', '', f'fail{n}'),
+         [ser('v2_dc_lc', 'E026b_dc', n, 'random+flow')])
+    head(f'Deltacom: table $-$ LC per decision, $n={n}$', [ser('v2_dc_lc', 'E026b_dc', n, 'table')],
+         seeds('dc_ac_local_fix', '', f'fail{n}'))
+head('Deltacom: DQN warm start $-$ ECMP, $n=0$', evs('E030/dcW_s{s}/idqn_seed{s}.json'),
+     [ser('v2_dc_lc', 'E026b_dc', 0, 'random+flow')])
+head('Deltacom: LC warm start $-$ ECMP, $n=0$', evs('E039/dcW_lc_s{s}/ac_local_seed{s}.json'),
+     [ser('v2_dc_lc', 'E026b_dc', 0, 'random+flow')])
+head('SP-86: table $-$ LC per decision, $n=0$', [ser('v2_p4_lc', 'E026b_sp', 0, 'table')], seeds('ac_local_p4', '', 'fail0'))
+TA_rows.append('MID')
+for name, r in T10.items():
+    for n in (4, 8):
+        head(f'{name}, failures: all$^{{s}}$ $-$ real, $n={n}$', r[n]['all'], r[n]['real'], same_model=True)
+        head(f'{name}, failures: own table $-$ real, $n={n}$', r[n]['table'], r[n]['real'], same_model=True)
+TA_rows.append('MID')
+head('DRL-OR-style, SP-86: no fallback $-$ fallback, $n=0$', evs('K29check/E028_sp_nofb/idqn_seed{s}_k29.json'),
+     evs('E028/sp_s{s}/idqn_seed{s}.json'), same_model=True)
+head('DRL-OR-style, Deltacom: no fallback $-$ fallback, $n=0$', evs('E033/nofb_dc_s{s}/idqn_seed{s}_nofb.json'),
+     evs('E032/dc_s{s}/idqn_seed{s}_base.json'), same_model=True)
+
+write_table('TA_ci', ['Difference (PDR points)', r'$\Delta$', '95\\% interval', 'Method'], TA_rows,
+            note='dagger: interval includes 0. episode = paired-episode hierarchical bootstrap; '
+                 'seed-range = min..max over seed differences (cells without per-episode data)')
+_sr = [k for k, v in list(NUM['ci'].items())[:_NPART1] if v['method'] != 'episode']
+if _sr:
+    print(f'WARNING: {len(_sr)} TA_ci intervals have no per-episode data (seed-range); run tools/d32_build.py:', _sr[:5])
+
 
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'numbers.json'), 'w') as f:
