@@ -32,7 +32,7 @@ II State of the art: keep; *add G4 (static vs state headroom never separated) an
 III MMDP: keep; *state the own-flow vs system objective explicitly (needed for C4).
 IV Learning models: keep; *one paragraph on the DRL-OR-style learner ("style", not a port).
 V Environment and methodology: *Deltacom conversion, ttl 50, 8x (E019, D09); *static table search; *own-table extraction.
-VI Results
+VI Results [G-K drafted 12-15e: labels sec:static/failure/deltacom/mechanism/drlor, tab:static/failure/deltacom/mechanism/drlor, fig:headroom/warmstart; methods subsec:tables (searched/own-flow/own table); F renamed 'a static routing table'; tex:468 placeholder replaced]
  A step reward does not route -> T1 | B why: credit over sparse decisions | C realism -> T2,T3,F1 |D credit decides -> T4,T5,F2 | E architecture secondary -> T6
  F what is learned: a static table in normal operation -> T7,T8,F3 (fix F1)
  G* how good is that table: searched table vs learners, SP-86 -> T9 (K11; decays under failures, K20)

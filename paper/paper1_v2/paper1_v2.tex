@@ -375,6 +375,16 @@ Since every strategy selects among the same $K$ pre-computed paths, any fixed ru
   \item \textbf{Worst path}: the most congested path, the floor of the achievable range.
 \end{itemize}
 
+\subsection{Static Routing Tables}
+\label{subsec:tables}
+To separate what a learner gains from a good fixed assignment of paths from what it gains by reading its state, we compare it with static routing tables. A table fixes, for every agent and destination, the index of the path the agent uses; after link failures the $K$ paths are recomputed on the surviving graph, as for every other strategy, and an index beyond the live paths falls back to path $0$. We use three tables:
+\begin{itemize}
+  \item \textbf{Searched table}: the table that maximises the system PDR, found by first-improvement coordinate descent. Entries are visited in decreasing order of traffic, every alternative path is tried, and a change is kept if it raises the mean PDR over $16$ training episodes by more than $0.5$ points; the training episodes use the same traffic for every candidate (common random numbers) and are disjoint from the evaluation episodes. We search from four starts, including shortest path and random tables, until a full sweep accepts no change, and evaluate the best table on the held-out episodes. Unless stated otherwise the search is run without failures; a variant optimises the mean over $0$ and $4$ failed links.
+  \item \textbf{Own-flow table}: for each agent and destination, the path that maximises the delivery of the agent's own flows, estimated off-policy from logged episodes, deployed by all agents at once. It is the table that a learner crediting each decision with its own flow's outcome would converge to if the other agents' choices were fixed.
+  \item \textbf{Own table}: the static summary of a trained policy, its most preferred path for each agent and destination. Comparing a learner with its own table measures how much of its delivery depends on reading its state; the summary is lossy, and we report its cost without failures alongside.
+\end{itemize}
+The searched table is an upper reference for static routing on the training demand, not a deployable baseline: it is optimised for one demand matrix with knowledge of the simulator.
+
 \subsection{Metrics and Diagnostics}
 \label{subsec:metrics}
 The headline metric is the end-to-end packet-delivery ratio (PDR), delivered over injected packets, which counts packets still in flight at the end of an episode as undelivered. Every result is the mean of 20 paired evaluation episodes; learned results are the mean over three training seeds, and we report the per-seed range when it matters. To establish what a policy has learned we use four diagnostics:
@@ -464,7 +474,7 @@ The two schemes differ in more than the reward. Per-decision credit also trains 
 
 Under link failures, which none of these policies was trained on, all learned policies degrade faster than greedy: at eight failed links the per-decision learners deliver $83.3\%$ to $84.3\%$, against $89.1\%$ for greedy but still above ECMP ($81.7\%$). Training with random failures closes part of this gap (section~\ref{sec:architecture}).
 
-Whether credit makes this difference depends, however, on the network and its load, and we tested it on two public backbone topologies from the Internet Topology Zoo~\cite{knight2011internet}, Deltacom (113 nodes) and Geant2012 (40 nodes), with the same agents, configuration and fixed hotspot, at a load calibrated so that ECMP delivers between $80\%$ and $92\%$, as on our network ($8\times$ and $10\times$ respectively). On Deltacom, per-decision credit is not sufficient: with either credit scheme MADDPG-LC delivers the same as ECMP at every failure count, although a static routing table that delivers several points more exists. % T5: Deltacom numbers and \ref to sec I/J once T11_deltacom is in paper1_tables.py (E037/E021 server-only)
+Whether credit makes this difference depends, however, on the network and its load, and we tested it on two public backbone topologies from the Internet Topology Zoo~\cite{knight2011internet}, Deltacom (113 nodes) and Geant2012 (40 nodes), with the same agents, configuration and fixed hotspot, at a load calibrated so that ECMP delivers between $80\%$ and $92\%$, as on our network ($8\times$ and $10\times$ respectively). On Deltacom, per-decision credit is not sufficient: with either credit scheme MADDPG-LC delivers the same as ECMP at every failure count, although a static routing table that delivers $7$ points more exists (sections~\ref{sec:deltacom} and~\ref{sec:mechanism}).
 On Geant2012, per-decision credit is not needed (Table~\ref{tab:geant}): both credit schemes learn, with $88.0\%$ for the step reward and $88.9\%$ for per-decision credit, against $84.5\%$ for ECMP and $87.7\%$ for greedy, and the difference between the two is within the spread of the step-reward seeds ($1.1$ points). As on our network, the per-decision learner is a static table, since shuffling its whole observation costs $0.3$ points, and under failures, on which neither was trained, both stay at most two points above ECMP and below greedy. Per-decision credit is therefore necessary where the team reward is sparse, as on our network, but it is not sufficient where a flow's own delivery does not point at the system optimum, and the step reward may suffice elsewhere; which property of a topology and load decides the regime is still open.
 
 \begin{table}[!t]
@@ -511,7 +521,7 @@ Table~\ref{tab:architecture} reports the MADDPG variants trained with per-decisi
 
 The GNN-encoded actors behave the same way once the encoder is stabilised: $95.5\%$ with a local critic and $96.3\%$ with a centralised critic. In its original form, however, the encoder failed. The local-critic GNN variant delivered $90.9\%$, at the level of ECMP, and chose the least-loaded path only $27\%$ of the time, and the centralised-critic variant had a seed spread of $3$ points. Inspection of the trained encoders showed that their features had grown to seven to twenty-five times the spread of the raw observations, with $57\%$ to $75\%$ of them stuck at zero, and that in four of the six runs the actors' outputs did not change at all over time: the encoder had driven the actors into exactly the saturated, static behaviour diagnosed in section~\ref{sec:v1}. With layer normalisation, an averaged encoder step and a smaller learning rate, the encoder features keep a spread close to one throughout training and the actors do not saturate. This instability is a property of the encoder design used in the earlier version of this study and, we believe, partly explains its GNN results.
 
-\subsection{What is learned: a demand-robust routing table}
+\subsection{What is learned: a static routing table}
 \label{sec:what}
 The results above show that per-decision credit makes MADDPG learn good path choices, but not whether those choices depend on the current congestion. Table~\ref{tab:ablation} applies the observation shuffles of section~\ref{subsec:metrics}. For every learner, replacing the whole observation with one from a random earlier step costs less than one point of delivery, both without failures and at four failed links, and reading the neighbours' observations from a random earlier step costs the GNN variant nothing. The least-loaded share drops to within five points of chance under the shuffle ($42\%$--$46\%$, against $41\%$), which shows that the above-chance agreement with greedy came from the current state, but losing it barely affects delivery. The policies are therefore, to a large extent, fixed routing tables: each agent has learned which path to use for each destination, and that choice is good whatever the current load.
 
@@ -543,6 +553,106 @@ Whether such a table generalises depends on the demand it was trained on (Table~
   \caption{Delivery without failures on the training hotspot and on the unseen shifts A and B. A table learned on a fixed hotspot falls below ECMP on shift A; training on a changing hotspot generalises.}
   \label{fig:generalisation}
 \end{figure*}
+
+\subsection{How good is the learned table}
+\label{sec:static}
+If the learners converge to static tables, the relevant question is how good their tables are among all static tables. Table~\ref{tab:static} and Fig.~\ref{fig:headroom} compare them with the searched table of section~\ref{subsec:tables}. On our network, every start of the search converged to a table that delivers $97.0\%$ on the held-out episodes, and the per-decision learners deliver $96.9\%$ to $97.4\%$: the learners have found as good a static table as the search, $5.5$ to $6$ points above ECMP and above greedy with exact telemetry ($95.7\%$). Without failures there is therefore no static headroom left for a learner on this network.
+
+This table is good only in the conditions it was optimised for. Under failures it decays to $91.5\%$ and $83.8\%$ at four and eight failed links, close to the learners trained without failures and below greedy by $2.1$ and $5.3$ points, and a search that optimises the mean over $0$ and $4$ failed links does not find a more robust table ($91.9\%$ and $83.5\%$ held out). Neither does it transfer to other demand: on shifts A and B it delivers $83.2\%$ and $85.0\%$, $10.3$ and $7.8$ points below ECMP, and below the tables that the fixed-hotspot learners learned ($89.5\%$ to $94.9\%$). The searched table is traffic engineering for one known demand matrix, and the comparison with it measures whether a learner reaches the static optimum of its training conditions, not whether that optimum is useful elsewhere.
+
+\begin{table}[!t]
+  \centering
+  \caption{Learners against the searched static table, mean of three seeds for learners; PDR (\%) on the training hotspot at $n$ failed links and on shifts A and B without failures. Learners trained with per-decision credit on the fixed hotspot without failures; the searched tables are optimised without failures or over $n\in\{0,4\}$.}
+  \label{tab:static}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrr}
+        \tablebody{tables/T9_static.tex}
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{F4_headroom.pdf}
+  \caption{Static headroom on the two topologies: ECMP, MADDPG-LC with per-decision credit, the searched static table and greedy, at $n$ failed links. On our network the learner reaches the searched table; on Deltacom it stays at ECMP, $7$ points below the table, on the demand the table was searched on.}
+  \label{fig:headroom}
+\end{figure*}
+
+\subsection{Under failures: a learned reaction beyond static tables}
+\label{sec:failure}
+The learners of Table~\ref{tab:static} never saw a failure in training. Table~\ref{tab:failure} reports the learners trained with random link failures, on the fixed or the changing hotspot. Without failures they remain static tables (section~\ref{sec:what}), but under failures they deliver $92.7\%$ to $93.6\%$ at four failed links and $86.6\%$ to $87.8\%$ at eight, above the best searched table by $0.8$ to $1.7$ and $3.1$ to $4.3$ points, and within $2.5$ points of greedy at eight failed links. Two diagnostics show that this gain comes from reading the state. Shuffling the whole observation now costs $0.6$ to $1.4$ points at four failed links and $0.7$ to $2.7$ at eight, and freezing each learner into its own table costs $3.1$ to $5.7$ and $4.4$ to $4.8$ points. The own table loses part of this by construction, since the summary itself costs about one point without failures, % T5: n=0 own-table cost (0.6..1.6, E034/E032) not yet emitted by paper1_tables.py
+ but the remainder, two to four points, is a reaction to failures that no static table we found reproduces, and it appears for both MADDPG critics and for the value-based learner.
+
+The observation carries no failure indicator: a failed link disappears from the graph and is seen only through the paths recomputed around it and through their utilisation. Shuffling only the path telemetry costs as much as shuffling the whole observation, % T5: path-only shuffle at n=8 (E034) not in a table yet
+ so the reaction runs through the path utilisation rather than through the topology inputs. On Deltacom, as section~\ref{sec:deltacom} shows, the failure-trained learners show no such reaction.
+
+\begin{table}[!t]
+  \centering
+  \caption{Learners trained with random link failures (per-decision credit, SP-86 at $3\times$, mean of three seeds): PDR (\%) at $n$ failed links, and the change in PDR when the whole observation is shuffled (All$^{s}$) or the learner is replaced by its own table, at $4$ and $8$ failed links.}
+  \label{tab:failure}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrrrr}
+        \tablebody{tables/T10_failure.tex}
+  \end{tabular}}
+\end{table}
+
+\subsection{A second topology: static headroom that the learners miss}
+\label{sec:deltacom}
+On Deltacom (Table~\ref{tab:deltacom}) every learner we trained delivers what ECMP delivers. Without failures, MADDPG-LC delivers $80.5\%$ with the step reward and $80.2\%$ with per-decision credit, MADDPG-CC $79.8\%$ and the value-based learner $80.5\%$, against $80.4\%$ for ECMP; the difference between the two credit schemes is $-0.3$ points, with a per-seed range that includes zero, and the per-decision learner is $0.2$ points below ECMP. Training on a changing hotspot with failures changes none of this ($80.3\%$ and $79.8\%$), and on shifts A and B the fixed-hotspot learners fall below ECMP, as on our network.
+
+The searched table, however, delivers $87.4\%$ on the held-out episodes, $7$ points above ECMP and the learners, and $2.5$ points above greedy with exact telemetry; all four starts of the search reached $86.9\%$ to $87.4\%$ on the training episodes, % T5: search-start range from E026 search_log, not in paper1_tables.py
+ so this optimum is not hard to find for a search on the system PDR. Under failures it keeps $4.8$ and $1.3$ points over ECMP, at the level of greedy. As on our network, the table is specific to its demand: on shifts A and B it is $5.6$ and $7.6$ points below ECMP. On the training demand, however, there is static headroom on Deltacom that greedy does not reach either, and that none of the learners reaches, whichever credit scheme, critic or training regime they use. This is the case that section~\ref{sec:credit} described as per-decision credit not being sufficient, and we now ask why.
+
+\begin{table}[!t]
+  \centering
+  \caption{Deltacom at $8\times$ load, mean of three seeds for learners: PDR (\%) at $n$ failed links. Learners trained on the fixed hotspot without failures unless marked changing$+$fail.}
+  \label{tab:deltacom}
+  \footnotesize
+  \begin{tabular}{lrrr}
+        \tablebody{tables/T11_deltacom.tex}
+  \end{tabular}
+\end{table}
+
+\subsection{Why: own-flow credit points away from the system optimum}
+\label{sec:mechanism}
+Per-decision credit rewards each decision with the delivery of the flow it placed, which is the agent's own contribution to the system PDR only if its choice does not change what happens to the other agents' flows. Table~\ref{tab:mechanism} tests this in three ways. First, the own-flow table of section~\ref{subsec:tables}, the table to which own-flow credit would lead if each agent optimised its own flows, delivers $78.0\%$ on Deltacom when deployed by all agents, $2.4$ points below ECMP and below the learners, while on our network it delivers $95.3\%$, $3.9$ points above ECMP. On Deltacom the selfish optimum is worse for the system than random spreading, and the learners' ECMP-like spread is better than it.
+
+Second, we decomposed the searched table into its changes with respect to the start from which it was found and measured, for each change, the gain in system PDR and the gain on the flows of the agent that made it. On our network the seven changes add $20.1$ points of system PDR and none of them costs the agent that makes it on its own flows. On Deltacom the four changes add $9.4$ points to the system but $-1.1$ points in total to the agents that make them, and about half of the system gain comes from a pair of coordinated changes of one agent, the first of which costs that agent's own flows almost as much as the second recovers. An agent that ascends its own-flow delivery cannot take the first step. This evidence is qualitative, since it rests on four changes found in one order.
+
+Third, we started the per-decision learners exactly on the searched table and let them train with own-flow credit (Fig.~\ref{fig:warmstart}). On Deltacom both the value-based learner and MADDPG-LC leave the table within the first hundred episodes and end at $80.3\%$ and $80.4\%$, the delivery of a cold start and of ECMP, with only $47\%$ and $38\%$ of their decisions still agreeing with the table. On our network the same procedure keeps the table's delivery ($96.9\%$ and $97.2\%$) although agreement also falls, to $59\%$ and $42\%$: the learners rewrite the table into another one that is equally good for the system. The fixed point of the learner is therefore set by the credit, not by where the search starts. On Deltacom the static headroom is missed because own-flow credit points away from it, not because it is hard to reach.
+
+\begin{table}[!t]
+  \centering
+  \caption{Own-flow and system optima without failures. Own-flow table deployed by all agents, searched table and its changes (system gain and gain on the flows of the agent that changes), and learners trained with per-decision credit started on the searched table: final PDR (\%) and agreement with the table.}
+  \label{tab:mechanism}
+  \footnotesize
+  \begin{tabular}{lrr}
+        \tablebody{tables/T12_mechanism.tex}
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{F5_warmstart.pdf}
+  \caption{Per-decision learners started on the searched table (mean of three seeds): PDR and agreement with the table during training. On Deltacom both learners abandon the table and settle at the delivery of ECMP; on our network they rewrite it into an equally good table.}
+  \label{fig:warmstart}
+\end{figure*}
+
+\subsection{A published-method-shaped learner}
+\label{sec:drlor}
+Our learners might differ from those in the literature in ways that matter. To check this, we trained a learner shaped after DRL-OR~\cite{liu2023scalable}: a value-based agent with per-flow credit, pre-trained to imitate shortest-path routing, and with a safe fallback that replaces the learned choice by the shortest path when the learned values do not prefer another path by a margin of $0.05$. It uses our observations and environment, trained on a changing hotspot with failures, so it is a learner in the style of DRL-OR, not a port of it. Table~\ref{tab:drlor} shows that it behaves like our learners. On our network it delivers $94.5\%$, $3.1$ points above ECMP; its gap to our value-based learner trained in the same regime ($95.9\%$) is the fallback, which overrides $17\%$ of the decisions: removing it at evaluation adds $0.8$ points and retraining without it gives $96.0\%$. Under failures the fallback makes little difference. On Deltacom it delivers $79.5\%$, at the level of ECMP, and removing the fallback does not change this. On both topologies shuffling its whole observation without failures costs nothing ($-0.1$ and $+0.3$ points): it is a static table, and on Deltacom it misses the same static headroom.
+
+\begin{table}[!t]
+  \centering
+  \caption{DRL-OR-style learner (value-based, per-flow credit, shortest-path pre-training, safe fallback), trained on a changing hotspot with failures, mean of three seeds: PDR (\%) at $n$ failed links, share of decisions overridden by the fallback, and change in PDR when the whole observation is shuffled at $n=0$.}
+  \label{tab:drlor}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
+        \tablebody{tables/T13_drlor.tex}
+  \end{tabular}}
+\end{table}
 
 \section{Discussion}
 \label{sec:discussion}
