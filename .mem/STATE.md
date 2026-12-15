@@ -26,10 +26,9 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission.
 
 ## Open for Pedro
 - Untrack .mem/results/E041.json: `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'` (hook blocks it).
-- OK to drop '% D34: mechanism sentence' comment at paper1_v2.tex:461?
-- A050 CIs: 12 of 52 now include 0 (was 8), incl. MADDPG-LC fixed vs ECMP n=4 (+1.62 [-0.25,+3.33]); check prose in T5. chg+fail shuffle n=0 rows compare different link orders (K29).
-- Server disk 96% full (25 GB free). restore_intact: recommend no change before submission.
-- Lit refresh: OK to add LOGGIA/PackeRL/Filippini/COMST survey to tab:soa_overview (adds rows to a table you curate)?
+- Server disk 28 GB free (96%); ours ~5 GB host_data + 36 GB image; only lever is the shared docker build cache (107 GB, 12 reclaimable): `docker builder prune` needs your OK.
+- Done 12-15 (commits 570a223, d0a904f): D34 comment dropped; A050 prose check passed (no claim rests on a zero-crossing CI); D36 restore_intact unchanged for Paper 1, limitation sentence in Discussion, T5 adds its K29 number via paper1_tables.py.
+- Lit refresh (Pedro OK 12-15): LOGGIA + PackeRL rows and bib added to tab:soa_overview. Pending: Filippini CNSM26 row (agent/algorithm/critic need the IEEE PDF via VPN browser); Rios-Guiral COMST is a survey, no row: cite in related-work prose (T5). LOGGIA/PackeRL critic + output columns come from HTML summary: check against PDF in T6.
 
 ## EXACT next step
 research-do / paper (T4 part 2 then T5): T9-T13, F4, F5 (E039 row), T7 + E018, T11_deltacom then Deltacom numbers in sec:credit; T13 uses E033 +0.78. Then T5 text incl. related-work additions from strategy.md 12-14 block. paper.md is 64 lines (budget 60): condense when editing.

@@ -59,5 +59,6 @@ Left: D32 re-eval -> episode CIs; T9_static, T10_failure, T11_deltacom (+E040 ro
 Done 12-02: GNN rows out of T6/T7 (+ Neigh. column, tex tabular fixed; T1 v1 GNN rows kept, D33: T5 adds one sentence in sec v1); E033 +1.00 is 3/3 seeds (+1.61/+0.64/+0.74), quotable [SUPERSEDED: use +0.78 (+0.60/+0.35/+1.41), K29; nofb level 94.78/95.30/95.73]; TA_ci.tex 52 headline deltas (seed-range stopgap, D32).
 
 ## Also pending
+- Lit refresh 12-14 (strategy.md): add LOGGIA, PackeRL, Filippini CNSM26, Rios-Guiral COMST to tab:soa_overview + related work + bib (T5/T6); tex:145 "to our knowledge ... observations" still true (LOGGIA has no telemetry ablation), keep.
 - [D34] P3: E040 flow arm ECMP/greedy in idqn_control on the same episodes (ride on D32 re-eval); removes K27 cross-pipeline caveat.
 T6: Pedro rewrites in own voice; Routing.bib, author photos, acknowledgement placeholders. SP-86 release wording per strategy.md. Paper 2: gate A042 PASSED (D26), restart after Paper 1 submission (paper/PAPER2_ROADMAP.md).

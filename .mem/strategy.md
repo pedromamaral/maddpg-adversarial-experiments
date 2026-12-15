@@ -40,3 +40,13 @@ Literature numbers are MLU/fluid -> no direct head-to-head; A028 (in-simulator p
 ## Gate 2026-10-14 (after lit digest) -> ITERATE
 Missing for paper: A029/E025 (KILL-1, running) · A028 DRL-OR-style port (G1, reviewer question) ·
 A030 stochastic-optimal static table (C3 strength) · A025 only if KILL-1 passes (C5, optional for TNSM).
+
+## Lit refresh 2026-12-14 (D35; IEEE Xplore 2026 + arXiv/web, 5 queries; no ACM/Springer hit)
+Verdict: WRITE. No new work does controlled credit comparison or state-use ablation in per-flow MARL routing; G1/G3 stand.
+Add to tab:soa_overview + bib (bib has 12 entries, none of these):
+- LOGGIA, Boltres et al., arXiv 2604.02927, TMLR 9/2026: GNN link weights, ns-3 packet level, PPO + pretraining, global goodput (team) reward; beats shortest path on <=27-node topologies (GEANT2001, nx-S); neural baselines (MAGNNETO, M-Slim) fail under realistic delays; best fully local. NO telemetry ablation, no ECMP. Fits K27 (team reward learns on Geant-size) -> C1 scoped to SP-86 stays consistent; G1 still open.
+- PackeRL / M-Slim, Boltres et al., arXiv 2410.10377 (2024; missed in 10-14 review): fluid-trained policies worse than static shortest paths at packet level. Cite for "baselines matter" (tex:70) and packet-level future work (tex:555).
+- Filippini, Maggioni, Savi, CNSM 2026, 10.23919/CNSM71600.2026.11815086: decentralized LEO routing, shared policy; terminal reward sparse vs next-hop reward myopic -> shaped reward + curriculum. Reachability only (no congestion). Related-work support for C1 (reward granularity decides learning).
+- Rios-Guiral et al., IEEE COMST 2026, 10.1109/COMST.2025.3632870 (RL for TE survey): no mention of credit assignment, sparse reward or per-flow; lists "genuine optimization vs overfitting" and interpretability as open challenges -> cite for G1/C3 motivation.
+Optional (general MARL credit, not routing): arXiv 2601.21523 local rewards + dependence graphs.
+Reviewer risk: "LOGGIA learns with a team reward" -> answer with K27 (Geant both credits learn) and scale (86 nodes, 0.6% live decisions).
