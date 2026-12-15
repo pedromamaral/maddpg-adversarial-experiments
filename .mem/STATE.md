@@ -1,38 +1,37 @@
 # STATE — 2026-12-15 (strategy gate: WRITE; D37 lead with what is learned)
 
-branch main @ dd451be (+ this STATE commit). LaTeX build files untracked. Paper builds locally (Routing.bib added 63b3017): 14 pp, 0 undefined.
-phase 12-15c: research-think strategy -> WRITE, no new runs (gate table in strategy.md). D37: title+abstract lead with C3/C4 (what is learned); C1 scoped condition. T5 rewrites title, abstract, contributions in that order.
-phase 12-15b: T4 part 2 in tools/paper1_tables.py (T9-T13, F4, F5; all match LEDGER); E037/E021 were already local, own_flow/ fetched. 12-15a: cleared 'Open for Pedro'. Previous: lit refresh WRITE (12-14), E042 MIXED (K30, 12-13). History: STATE-archive.md.
+branch main @ a50f9fd (+ this STATE commit). LaTeX build files untracked. Paper builds locally: 14 pp, 0 undefined.
+phase 12-15c: research-think strategy -> WRITE, no new runs (gate table: strategy.md 'Gate 2026-12-15'). Pedro: title+abstract lead with the strongest result -> D37.
+Previous: 12-15b T4 part 2 (T9-T13, F4, F5 in paper1_tables.py); 12-14 lit refresh WRITE; 12-13 E042 MIXED (K30). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
 
-## What changed (12-14/15)
-- Paper: D34 comment dropped; A050 prose check passed (no claim rests on a zero-crossing CI); D36 link-order limitation sentence in Discussion (no number: T5 adds K29 magnitude via paper1_tables.py).
-- tab:soa_overview +3 rows (Boltres PackeRL 2024, LOGGIA 2026; Filippini CNSM26, from PDF). Rios-Guiral COMST 2026 cited 3x (tex:86, credit-assignment gap, baselines); claims checked vs HAL copy.
-- Routing.bib copied from DiogoRaimundo/paperfinal (only copy with all cited keys); check vs Overleaf copy if one is newer.
-- D36: restore_intact unchanged for Paper 1; fix before any Paper 2 training.
+## What changed (12-15c)
+- strategy.md: gate 2026-12-15 (novelty G1/G3 stand; SP-86 97.3 vs ECMP 91.4 / greedy 95.7; Deltacom 80.3 ~ ECMP << table 87.35; Geant 88.9 vs ECMP 84.5; no blocking ablation). Old 10-14 gate -> strategy-archive.md.
+- D37: lead with C3/C4 (static table + failure reaction; headroom only where own-flow credit points at it; K11,K17,K23), which hold on all 3 topologies. C1 = scoped condition (needed SP-86 K05, not sufficient Deltacom K10, not needed Geant2012 K27). Supersedes D24/D34 title.
+- paper.md framing: candidate title "What Multi-Agent RL Routing Agents Learn: Static Tables, Failure Reactions, and the Limits of Own-Flow Credit"; one-sentence framing reordered (credit clause must be re-added as scoped clause at T5).
 
 ## Latest results (interpretation in K#/cards)
-E042 (K30): MIXED; live-only step reward A 93.20, C 92.56 vs flow 96.9/97.3; B diverged (FLAG).
-E041r1 (K28): H1 REFUTED. E040 s2 (K27): both credits learn on Geant2012 10x; C1 credit effect SP-86 only.
-K29: link order; K21-K23 unchanged, E033 +0.78. E039 (K23), E038 (K24), E037 (K10), E036 (K25), E035 (D26 PASS), E034 (K21). D25: no GNN in Paper 1.
+E042 (K30): MIXED; live-only step reward A 93.20, C 92.56 vs flow 96.9/97.3. E041r1 (K28): SNR H1 REFUTED. E040 s2 (K27): both credits learn on Geant2012 10x.
+K29 link order; K21-K23 unchanged. D25: no GNN in Paper 1. D36: restore_intact unchanged for Paper 1.
 
 ## Active runs
 None. D32proof: DO NOT use its fail8 cells.
 
-## Open problem
-Deltacom missed headroom is credit, not search (K23); one-matrix TE (K25); demand-robust table not run (limitation). K21 load vs path-set change open (A051, default limitation).
+## Open problem (limitations in paper)
+Why step credit learns on Geant2012 unexplained (K28 refuted SNR; K30 only: outcome info needed). Deltacom missed headroom is credit, not search (K23). K21 load vs path-set (A051). Demand-robust searched table not run (K25).
 
 ## Task list to publish (D23)
-Paper 1: T1-T3 done · T4 part 1 done · E042 MIXED · lit refresh DONE (in paper 12-15) · T4 part 2 DONE 12-15 · T5 draft results/discussion, fix F1-F5 · T6 voice, bib, submit ~2027-01-14.
+Paper 1: T1-T4 done · E042 MIXED · lit refresh done · strategy gate WRITE (12-15) · T5 draft results/discussion + D37 reframe, fix F1-F5 · T6 voice, bib, submit ~2027-01-14 (~4 weeks).
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact, D36).
 
 ## Open for Pedro
 - Untrack .mem/results/E041.json (hook blocks Claude): `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'`
-- Server disk 28 GB free (96%); ours ~5 GB host_data + 36 GB image; only lever is the shared docker build cache (107 GB, 12 reclaimable): `docker builder prune` needs your OK.
+- Server disk 28 GB free (96%); `docker builder prune` on shared build cache needs your OK.
 
 ## EXACT next step
-research-think paper / T5: write sec VI G-K from T9-T13, F4, F5 (\input the new tables; tex:468 Deltacom numbers now in T11_deltacom); fix F1-F5; rewrite Discussion + Conclusions; trim abstract (307 words); check TNSM page limit (14 pp now, before VI G-K). D32 re-eval + P3 DONE 12-10; TA_ci part 2 + T11g on P3 DONE 12-15. FOR research-think before T5 text: Geant2012 n=0 per decision - step = +0.94 [+0.40,+1.54] (episode bootstrap) excludes 0 (K27 used a 2.28 bar); check the 'step learns as well' wording in abstract/conclusions (step - ECMP +3.45 [+2.65,+4.20]). Deltacom LC per decision - step n=8 -0.46 and - ECMP n=8 -1.22 (seed-range, both exclude 0). K29 magnitude block for the tex:556 limitation sentence. paper.md is over its 60-line budget: condense when editing.
+research-think paper (T5), in this order: (1) D37 reframe in tex: \title (tex:35, still C1-led), abstract (307 words -> trim), contributions, one-sentence framing with C1 as scoped clause; (2) sec VI G-K from T9-T13, F4, F5 (\input tables; tex:468 Deltacom numbers -> T11_deltacom); (3) fix F1-F5; (4) rewrite Discussion + Conclusions (add K29 magnitude block for tex:556 limitation); (5) check TNSM page limit (14 pp before VI G-K).
+Wording: Geant2012 flow - step = +0.94, 3/3 seeds >0, below pre-reg bar 2.28 -> "small, consistent, not decisive"; step - ECMP +3.45 [+2.65,+4.20] -> step learns there. Deltacom LC per decision - step n=8 -0.46, - ECMP -1.22 (seed range, both exclude 0). Condense paper.md (64 > 60) when editing.
 
 ## Read next
-paper.md ('To do', 'Also pending'); decisions.md D36; experiments/E042-credit-decomposition.md.
+paper.md (framing, 'Manuscript sentences now contradicted', 'To do'); decisions.md D37, D34, D36; strategy.md gate 2026-12-15.

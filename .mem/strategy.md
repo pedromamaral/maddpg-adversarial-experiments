@@ -37,10 +37,6 @@ constraints: Pedro + Claude only; 1 shared server (16 cores, 1x 2080 Ti); submit
 Reviewers read C3/C4 as a negative result; framing must be "what is learned + why".
 Literature numbers are MLU/fluid -> no direct head-to-head; A028 (in-simulator port) is the only fair comparison.
 
-## Gate 2026-10-14 (after lit digest) -> ITERATE
-Missing for paper: A029/E025 (KILL-1, running) · A028 DRL-OR-style port (G1, reviewer question) ·
-A030 stochastic-optimal static table (C3 strength) · A025 only if KILL-1 passes (C5, optional for TNSM).
-
 ## Lit refresh 2026-12-14 (D35; IEEE Xplore 2026 + arXiv/web, 5 queries; no ACM/Springer hit)
 Verdict: WRITE. No new work does controlled credit comparison or state-use ablation in per-flow MARL routing; G1/G3 stand.
 Add to tab:soa_overview + bib (bib has 12 entries, none of these):
