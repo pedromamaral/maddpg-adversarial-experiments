@@ -3,7 +3,7 @@
 Paper 1 v2: paper/paper1_v2/paper1_v2.tex (IEEEtran, TNSM, ~2027-01-14; bib Routing_v2.bib). Numbers only via tools/paper1_tables.py -> tables/ figures/ numbers.json; plan agreed (D24), text changes at T5.
 
 ## Framing (D24)
-Title (D37, 12-15): lead with what is learned, not credit. Candidate: "What Multi-Agent RL Routing Agents Learn: Static Tables, Failure Reactions, and the Limits of Own-Flow Credit". Old D24/D34 C1-led title superseded.
+Title (D37, 12-15; DONE in tex 12-15d: title, running head, abstract 256 w, 3 questions, contributions 5->4 bullets, C1 scoped in bullet 2): lead with what is learned, not credit. Candidate: "What Multi-Agent RL Routing Agents Learn: Static Tables, Failure Reactions, and the Limits of Own-Flow Credit". Old D24/D34 C1-led title superseded.
 One sentence (D37 order): what MARL routing agents learn is a static table plus, if trained on failures, a failure reaction; and they reach static headroom only where own-flow credit points at it.
 Consequence: per-decision credit is necessary, NOT sufficient. On Deltacom flow credit does not beat step credit or ECMP (K10).
 The tex says "per-decision credit makes both learners work" unqualified: that sentence must be scoped to SP-86. Risk (strategy.md): must read as "what is learned + why", not as a negative result.

@@ -1,6 +1,7 @@
-# STATE — 2026-12-15 (strategy gate: WRITE; D37 lead with what is learned)
+# STATE — 2026-12-15 (T5 step 1 done: D37 reframe in tex)
 
 branch main @ a50f9fd (+ this STATE commit). LaTeX build files untracked. Paper builds locally: 14 pp, 0 undefined.
+phase 12-15d: research-think paper, T5 step (1) DONE: title, \markboth, abstract (285->256 w), keywords, intro questions, contributions (old bullets 1+2 merged into what-is-learned + credit-scoped; old 'demand-robust' bullet folded in, F4). Pre-edit copy only in scratchpad. Build 14 pp, 0 undefined.
 phase 12-15c: research-think strategy -> WRITE, no new runs (gate table: strategy.md 'Gate 2026-12-15'). Pedro: title+abstract lead with the strongest result -> D37.
 Previous: 12-15b T4 part 2 (T9-T13, F4, F5 in paper1_tables.py); 12-14 lit refresh WRITE; 12-13 E042 MIXED (K30). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
@@ -30,7 +31,7 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact
 - Server disk 28 GB free (96%); `docker builder prune` on shared build cache needs your OK.
 
 ## EXACT next step
-research-think paper (T5), in this order: (1) D37 reframe in tex: \title (tex:35, still C1-led), abstract (307 words -> trim), contributions, one-sentence framing with C1 as scoped clause; (2) sec VI G-K from T9-T13, F4, F5 (\input tables; tex:468 Deltacom numbers -> T11_deltacom); (3) fix F1-F5; (4) rewrite Discussion + Conclusions (add K29 magnitude block for tex:556 limitation); (5) check TNSM page limit (14 pp before VI G-K).
+research-think paper (T5) continues at step (2) [step 1 done 12-15d; Pedro to check abstract wording. Gap: Deltacom learners' static-ness never shuffle-tested; abstract claims static only via SP-86/Geant evidence, keep it that way]: (2) sec VI G-K from T9-T13, F4, F5 (\input tables; tex:468 Deltacom numbers -> T11_deltacom); (3) fix F1-F5; (4) rewrite Discussion + Conclusions (add K29 magnitude block for tex:556 limitation); (5) check TNSM page limit (14 pp before VI G-K).
 Wording: Geant2012 flow - step = +0.94, 3/3 seeds >0, below pre-reg bar 2.28 -> "small, consistent, not decisive"; step - ECMP +3.45 [+2.65,+4.20] -> step learns there. Deltacom LC per decision - step n=8 -0.46, - ECMP -1.22 (seed range, both exclude 0). Condense paper.md (64 > 60) when editing.
 
 ## Read next
