@@ -1,7 +1,7 @@
-# STATE — 2026-12-15 (open items cleared; lit refresh in the paper)
+# STATE — 2026-12-15 (T4 part 2 done: T9-T13, F4, F5)
 
 branch main @ dd451be (+ this STATE commit). LaTeX build files untracked. Paper builds locally (Routing.bib added 63b3017): 14 pp, 0 undefined.
-phase 12-15: cleared 'Open for Pedro'. Previous: lit refresh WRITE (12-14), E042 MIXED (K30, 12-13). History: STATE-archive.md.
+phase 12-15b: T4 part 2 in tools/paper1_tables.py (T9-T13, F4, F5; all match LEDGER); E037/E021 were already local, own_flow/ fetched. 12-15a: cleared 'Open for Pedro'. Previous: lit refresh WRITE (12-14), E042 MIXED (K30, 12-13). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
 
@@ -23,7 +23,7 @@ None. D32proof: DO NOT use its fail8 cells.
 Deltacom missed headroom is credit, not search (K23); one-matrix TE (K25); demand-robust table not run (limitation). K21 load vs path-set change open (A051, default limitation).
 
 ## Task list to publish (D23)
-Paper 1: T1-T3 done · T4 part 1 done · E042 MIXED · lit refresh DONE (in paper 12-15) · T5 draft results/discussion, fix F1-F5 · T6 voice, bib, submit ~2027-01-14.
+Paper 1: T1-T3 done · T4 part 1 done · E042 MIXED · lit refresh DONE (in paper 12-15) · T4 part 2 DONE 12-15 · T5 draft results/discussion, fix F1-F5 · T6 voice, bib, submit ~2027-01-14.
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact, D36).
 
 ## Open for Pedro
@@ -31,7 +31,7 @@ Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact
 - Server disk 28 GB free (96%); ours ~5 GB host_data + 36 GB image; only lever is the shared docker build cache (107 GB, 12 reclaimable): `docker builder prune` needs your OK.
 
 ## EXACT next step
-research-do / paper (T4 part 2 then T5): T9-T13, F4, F5 (E039 row), T7 + E018, T11_deltacom then Deltacom numbers in sec:credit; T13 uses E033 +0.78; K29 magnitude block for the D36 limitation sentence. Then T5 text. paper.md is 64 lines (budget 60): condense when editing.
+research-think paper / T5: write sec VI G-K from T9-T13, F4, F5 (\input the new tables; tex:468 Deltacom numbers now in T11_deltacom); fix F1-F5; rewrite Discussion + Conclusions; trim abstract (307 words); check TNSM page limit (14 pp now, before VI G-K). Open: D32 re-eval for episode CIs (+P3); K29 magnitude block for the tex:556 limitation sentence. paper.md is over its 60-line budget: condense when editing.
 
 ## Read next
 paper.md ('To do', 'Also pending'); decisions.md D36; experiments/E042-credit-decomposition.md.

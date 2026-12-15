@@ -42,7 +42,7 @@ VI Results
  K* a published-method-shaped learner -> T13 (K19)
 VII Discussion: *rewrite (F3): credit necessary not sufficient; reporting checklist stays; limits below.
 VIII Conclusions: *rewrite; future work = difference reward (A025), third topology (A043), feature-wise reaction (A040).
-K12 (E023) left out: own_flow/ is server-only, so it breaks the numbers rule; K17+K18 carry the argument. K16: one sentence at most.
+K12 (E023) left out (own_flow/ JSONs now local, 12-15, but not in paper1_tables.py); K17+K18 carry the argument. K16: one sentence at most.
 
 ## Manuscript sentences now contradicted (fix at T5)
 F1 sec:what line ~496: "for every learner ... less than one point ... at four failed links". T7 omits E018, which pays 1.38 (K21).
@@ -55,7 +55,7 @@ F5 any sentence that the learned policy "ignores" or "does not read" state: say 
 - [D34, 2026-12-09, DONE 12-09 except: Deltacom numbers + sec I/J refs (T5, need T11_deltacom from E037/E021, server-only), E041 mechanism sentence (2 '% D34'/'% T5' comments in tex); abstract now 307 words, trim at T5/T6; title 'Credit Assignment, not Architecture: When and What ... Learn in Provider Networks' (confirmed 12-09)] C1 everywhere (title, abstract, intro, sec credit, conclusion): 'credit decides whether MARL routing learns' -> scoped: necessary where team reward is sparse (SP-86), not sufficient (Deltacom), not needed on Geant2012 (K27). Add Geant2012 as third graph (step/flow/ECMP/greedy n=0/4/8 row) in scope paragraph; mechanism sentence from E041 if it supports, else 'SP-86-specific' wording.
 
 ## To do in tools/paper1_tables.py (T4)
-Left: D32 re-eval -> episode CIs; T9_static, T10_failure, T11_deltacom (+E040 row), T12_mechanism, T13_drlor, F4_headroom (ECMP/learner/table/greedy per topology, n=0/4/8), F5_warmstart (PDR + table_agree vs episode; E039 MADDPG row in T12/F5); extend T7 with E018. Merge candidates T2+T3, T1+T4; check TNSM page limit before T5.
+Done 12-15 (T4 part 2): T9_static, T10_failure (covers E018; T7 unchanged), T11_deltacom (E020+E037 step, E021, E022, E030 dcC, E028), T12_mechanism (E025/E027, E026b credit, E030/E039 warm), T13_drlor (E033 n=0 SP native +0.78, K29), F4_headroom, F5_warmstart; all match LEDGER. Left: D32 re-eval -> episode CIs (+P3); merge candidates T2+T3, T1+T4; check TNSM page limit before T5.
 Done 12-02: GNN rows out of T6/T7 (+ Neigh. column, tex tabular fixed; T1 v1 GNN rows kept, D33: T5 adds one sentence in sec v1); E033 +1.00 is 3/3 seeds (+1.61/+0.64/+0.74), quotable [SUPERSEDED: use +0.78 (+0.60/+0.35/+1.41), K29; nofb level 94.78/95.30/95.73]; TA_ci.tex 52 headline deltas (seed-range stopgap, D32).
 
 ## Also pending

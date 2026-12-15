@@ -393,6 +393,207 @@ for arm in ('A', 'C'):
                    chance=mean([seeds(f'E042/{arm}_s{s}', field='chance')[0] for s in (0, 1, 2)]))
 NUM['credit_decomposition'] = cd
 
+
+# ── T4 part 2: static table, failures, Deltacom, mechanism, DRL-OR-style ─────────
+N3 = (0, 4, 8)
+
+
+def ev(path, key='fail0', field='pdr'):
+    """One value of an idqn_control result file (path relative to R), None if absent."""
+    p = os.path.join(R, path)
+    if not os.path.exists(p):
+        return None
+    return json.load(open(p))['eval'].get(key, {}).get(field)
+
+
+def evs(pattern, key='fail0', field='pdr'):
+    """Per-seed values over s = 0, 1, 2; pattern contains {s}."""
+    return [x for x in (ev(pattern.format(s=s), key, field) for s in range(3)) if x is not None]
+
+
+def rules_at(run, sub, ks=('random+flow', 'greedy', 'greedy_stale2', 'table')):
+    return {k: [ceiling(run, n, sub).get(k) for n in N3] for k in ks}
+
+
+RS, RD = rules_at('v2_p4_lc', 'E026b_sp'), rules_at('v2_dc_lc', 'E026b_dc')
+NUM['rules_sp_3x'], NUM['rules_dc_8x'] = RS, RD
+# Deltacom step MADDPG-LC: E020 (seed 42, eval_8x) + E037 (seeds 1, 2); same eval episodes as the rules.
+dc_step = {n: [ceiling('v2_dc_lc', n, 'eval_8x').get('policy')] +
+           [ceiling(f'v2_dc_lc_s{s}', n, 'E037_eval').get('policy') for s in (1, 2)] for n in N3}
+NUM['dc_step_lc'] = dc_step
+
+
+def lv(run):
+    """Learner means at n = 0/4/8: idqn_control dir name, or a per-seed file pattern with {s}."""
+    if '{s}' in run:
+        return [mean(evs(run, f'fail{n}')) for n in N3]
+    return [mean(seeds(run, '', f'fail{n}')) for n in N3]
+
+
+# ── T9_static: searched static table vs learners, training demand and shifts (K11, K20, K25) ──
+T9, rows = {}, []
+TOP = {'sp': ('SP-86, $3\\times$', 'v2_p4_lc', RS,
+              [('MADDPG-LC, per decision', 'ac_local_p4'), ('MADDPG-CC, per decision', 'ac_central_p4'),
+               ('DQN, per decision', 'idqn_p4')]),
+       'dc': ('Deltacom, $8\\times$', 'v2_dc_lc', RD,
+              [('MADDPG-LC, per decision', 'dc_ac_local_fix'), ('MADDPG-CC, per decision', 'dc_ac_central_fix'),
+               ('DQN, per decision', 'E030/dcC_s{s}/idqn_seed{s}.json')])}
+for t, (title, run, RR, lrn) in TOP.items():
+    if rows:
+        rows.append('MID')
+    rows.append([f'\\emph{{{title}}}'] + [''] * 5)
+    sh = lambda k, x: ceiling(run, 0, f'E036_{t}_shift{x}').get(k)
+    for name, r in lrn:
+        v = lv(r) + ([None, None] if '{s}' in r else [mean(seeds(r, f'_shift{x}', 'fail0')) for x in 'AB'])
+        T9[f'{t}/{name}'] = v
+        rows.append([name] + [fmt(x) for x in v])
+    for name, k, extra in [('Searched table', 'table', True), ('Greedy', 'greedy', True),
+                           ('ECMP', 'random+flow', True)]:
+        v = RR[k] + [sh(k, 'A'), sh(k, 'B')]
+        T9[f'{t}/{name}'] = v
+        rows.append([name] + [fmt(x) for x in v])
+        if k == 'table':
+            v = [ceiling(run, n, f'E031_{t}').get('table') for n in N3] + [None, None]
+            T9[f'{t}/table_failure_aware'] = v
+            rows.append(['Searched table, $n\\in\\{0,4\\}$'] + [fmt(x) for x in v])
+NUM['T9_static'] = T9
+write_table('T9_static', ['', '$n=0$', '$n=4$', '$n=8$', 'A, $0$', 'B, $0$'], rows,
+            note='tables searched on the training demand at n=0 (E026) or n in {0,4} (E031, Deltacom: 0 changes); '
+                 'table/rule rows 20 paired eps (E026b, E031, E036); learners 3 seeds')
+
+# ── T10_failure: failure-trained learners, SP-86 3x (E032 p4f = E018 nets; E034) (K14, K21) ──
+# Real and shuffled: the same re-evaluation (base/all files, same episodes). Own table: the
+# learner's table extracted at that n, evaluated as a rule on the same episodes.
+T10, rows = {}, []
+for name, d, pre, tab in [('DQN, fixed hotspot', 'E032/p4f_s{s}', 'idqn_seed{s}', 'E032_tab_p4f'),
+                          ('DQN, changing hotspot', 'E034/dqn_s{s}', 'idqn_seed{s}', 'E034_tab_dqn'),
+                          ('MADDPG-LC, changing hotspot', 'E034/lc_s{s}', 'ac_local_seed{s}', 'E034_tab_lc'),
+                          ('MADDPG-CC, changing hotspot', 'E034/cc_s{s}', 'ac_central_seed{s}', 'E034_tab_cc')]:
+    r = {}
+    for n in N3:
+        real = evs(f'{d}/{pre}_base.json', f'fail{n}')
+        alls = evs(f'{d}/{pre}_all.json', f'fail{n}')
+        tabs = [ceiling('v2_p4_lc', n, f'{tab}_s{s}_n{n}').get('table') for s in range(3)]
+        r[n] = dict(real=real, all=alls, table=tabs,
+                    d_all=[a - b for a, b in zip(alls, real)],
+                    d_table=[a - b for a, b in zip(tabs, real) if a is not None])
+    T10[name] = r
+    rows.append([name] + [fmt(mean(r[n]['real'])) for n in N3] +
+                [f"{mean(r[n]['d_all']):+.1f}" for n in (4, 8)] +
+                [f"{mean(r[n]['d_table']):+.1f}" for n in (4, 8)])
+rows.append('MID')
+for name, v in [('Greedy', RS['greedy']), ('ECMP', RS['random+flow']),
+                ('Searched table, $n\\in\\{0,4\\}$', [ceiling('v2_p4_lc', n, 'E031_sp').get('table') for n in N3])]:
+    rows.append([name] + [fmt(x) for x in v] + ['--'] * 4)
+NUM['T10_failure'] = T10
+write_table('T10_failure', [r' & \multicolumn{3}{c}{PDR} & \multicolumn{2}{c}{All$^{s}-$real} & '
+                            r'\multicolumn{2}{c}{Own table$-$real} \\ Learner (trained with failures)',
+                            '$n=0$', '$n=4$', '$n=8$', '$n=4$', '$n=8$', '$n=4$', '$n=8$'], rows,
+            note='3 seeds x 20 paired eps; real/shuffle from E032 (p4f) and E034 re-evaluations')
+
+# ── T11_deltacom: Deltacom 8x, every learner vs rules (K10, K11, E037) ───────────
+T11, rows = {}, []
+for item in [('MADDPG-LC, step reward', [mean(dc_step[n]) for n in N3]),
+                ('MADDPG-LC, per decision', lv('dc_ac_local_fix')),
+                ('MADDPG-CC, per decision', lv('dc_ac_central_fix')),
+                ('DQN, per decision', lv('E030/dcC_s{s}/idqn_seed{s}.json')),
+                ('MADDPG-LC, per decision, changing+fail', lv('dc_ac_local_rhf')),
+                ('MADDPG-CC, per decision, changing+fail', lv('dc_ac_central_rhf')),
+                ('DQN, DRL-OR-style', lv('E028/dc_s{s}/idqn_seed{s}.json')),
+                'MID',
+                ('Searched table', RD['table']), ('Greedy', RD['greedy']),
+                ('Greedy, 2 steps old', RD['greedy_stale2']), ('ECMP', RD['random+flow'])]:
+    if item == 'MID':
+        rows.append('MID')
+        continue
+    T11[item[0]] = item[1]
+    rows.append([item[0]] + [fmt(x) for x in item[1]])
+NUM['T11_deltacom'] = T11
+write_table('T11_deltacom', ['Deltacom, $8\\times$', '$n=0$', '$n=4$', '$n=8$'], rows,
+            note='learners 3 seeds (step: E020 seed 42 + E037 seeds 1,2); rules and table 20 paired eps (E026b)')
+
+# ── T12_mechanism: own-flow optimum vs system optimum, and warm starts (K17, K18, K23) ──
+# E025/E027: the table each agent's own-flow outcome prefers, applied by all agents.
+# E026b credit: replaying the search's changes (own-flow table -> system table), each change's
+# system gain and the gain on the changing agent's own flows (CRN, 20 eps).
+# E030 (DQN) / E039 (MADDPG-LC): flow credit, warm-started on the searched table, end of training.
+def track_end(pattern, f='pdr'):
+    return mean([json.load(open(os.path.join(R, pattern.format(s=s))))['track'][-1][f] for s in range(3)])
+
+
+T12 = {}
+e027 = [ceiling('v2_dc_lc', 0, d).get('table') - ceiling('v2_dc_lc', 0, d).get('random+flow')
+        for d in ('E025_v2_deltacom', 'E027_A_s602', 'E027_B_s601', 'E027_B_s602')]
+own_tab = {'dc': ceiling('v2_dc_lc', 0, 'E025_v2_deltacom').get('table'),
+           'sp': ceiling('v2_p3_lc_w05', 0, 'E025_v2_pilot4_lc').get('table')}
+cr = {t: load(f'E026b/credit_{t}.json')['changes'] for t in ('dc', 'sp')}
+T12['own_table_pdr'] = own_tab
+T12['own_table_minus_ecmp_dc_4cells'] = e027
+for t in ('dc', 'sp'):
+    c = cr[t]
+    T12[f'credit_{t}'] = dict(n=len(c), system=sum(x['system_gain_pp'] for x in c),
+                              own=sum(x['own_gain_pp'] for x in c),
+                              own_negative=sum(x['own_gain_pp'] < 0 for x in c))
+warm = {'dqn_dc': (track_end('E030/dcW_s{s}/idqn_seed{s}.json'), track_end('E030/dcW_s{s}/idqn_seed{s}.json', 'table_agree'),
+                   mean(evs('E030/dcW_s{s}/idqn_seed{s}.json'))),
+        'dqn_sp': (track_end('E030/spW_s{s}/idqn_seed{s}.json'), track_end('E030/spW_s{s}/idqn_seed{s}.json', 'table_agree'),
+                   mean(evs('E030/spW_s{s}/idqn_seed{s}.json'))),
+        'lc_dc': (track_end('E039/dcW_lc_s{s}/ac_local_seed{s}.json'),
+                  track_end('E039/dcW_lc_s{s}/ac_local_seed{s}.json', 'table_agree'),
+                  mean(evs('E039/dcW_lc_s{s}/ac_local_seed{s}.json'))),
+        'lc_sp': (track_end('E039/spW_lc_s{s}/ac_local_seed{s}.json'),
+                  track_end('E039/spW_lc_s{s}/ac_local_seed{s}.json', 'table_agree'),
+                  mean(evs('E039/spW_lc_s{s}/ac_local_seed{s}.json')))}
+T12['warm'] = warm
+NUM['T12_mechanism'] = T12
+cnt = lambda t: f"{T12[f'credit_{t}']['n']}"
+write_table('T12_mechanism', ['$n=0$', 'Deltacom, $8\\times$', 'SP-86, $3\\times$'], [
+    ['ECMP', fmt(RD['random+flow'][0]), fmt(RS['random+flow'][0])],
+    ["Own-flow table, all agents", fmt(own_tab['dc']), fmt(own_tab['sp'])],
+    ['Searched (system) table', fmt(RD['table'][0]), fmt(RS['table'][0])],
+    'MID',
+    ['Search changes', cnt('dc'), cnt('sp')],
+    ['\\quad system gain (pp)', f"{T12['credit_dc']['system']:+.1f}", f"{T12['credit_sp']['system']:+.1f}"],
+    ["\\quad gain on the agent's own flows (pp)", f"{T12['credit_dc']['own']:+.1f}", f"{T12['credit_sp']['own']:+.1f}"],
+    'MID',
+    ['Warm start on table, DQN: PDR', fmt(warm['dqn_dc'][2]), fmt(warm['dqn_sp'][2])],
+    ['\\quad agreement with table, end', fmt(warm['dqn_dc'][1], 2), fmt(warm['dqn_sp'][1], 2)],
+    ['Warm start on table, MADDPG-LC: PDR', fmt(warm['lc_dc'][2]), fmt(warm['lc_sp'][2])],
+    ['\\quad agreement with table, end', fmt(warm['lc_dc'][1], 2), fmt(warm['lc_sp'][1], 2)],
+], note='own-flow table: E025 (Deltacom table-ECMP over 4 export x eval-seed cells in numbers.json, E027); '
+        'changes: E026b credit replay, 20 eps CRN; warm start: E030/E039, 3 seeds, final eval and last track point')
+
+# ── T13_drlor: DRL-OR-style DQN (flow credit + SP pretraining + SP fallback) (K19, K29) ──
+# Levels: E028 in-script eval (trained link order). Fallback removed at evaluation:
+# n=0 SP-86 in native order (K29check, K29: +0.78); other cells E033 nofb - E032 base
+# (both build order, same episodes). Fallback share and whole-obs shuffle: E032.
+T13, rows = {}, []
+for t, title, cfg in [('sp', 'SP-86, $3\\times$', 'sp'), ('dc', 'Deltacom, $8\\times$', 'dc')]:
+    lev = lv(f'E028/{t}_s{{s}}/idqn_seed{{s}}.json')
+    base = {n: evs(f'E032/{t}_s{{s}}/idqn_seed{{s}}_base.json', f'fail{n}') for n in N3}
+    nofb = {n: evs(f'E033/nofb_{t}_s{{s}}/idqn_seed{{s}}_nofb.json', f'fail{n}') for n in N3}
+    dfb = {n: [a - b for a, b in zip(nofb[n], base[n])] for n in N3}
+    if t == 'sp':
+        k29 = evs('K29check/E028_sp_nofb/idqn_seed{s}_k29.json')
+        dfb[0] = [a - b for a, b in zip(k29, evs('E028/sp_s{s}/idqn_seed{s}.json'))]
+    fbs = mean(evs(f'E032/{t}_s{{s}}/idqn_seed{{s}}_base.json', 'fail0', 'fallback_override'))
+    sh = mean([a - b for a, b in zip(evs(f'E032/{t}_s{{s}}/idqn_seed{{s}}_all.json'), base[0])])
+    T13[t] = dict(level=lev, d_nofb=dfb, fallback_share=fbs, d_shuffle_all0=sh)
+    if rows:
+        rows.append('MID')
+    rows.append([f'\\emph{{{title}}}'] + [''] * 5)
+    rows.append(['DRL-OR-style DQN'] + [fmt(x) for x in lev] + [fmt(fbs, 0, True), f'{sh:+.1f}'])
+    rows.append(['\\quad fallback removed at evaluation'] + [f'{mean(dfb[n]):+.1f}' for n in N3] + ['--', '--'])
+    if t == 'sp':
+        rows.append(['\\quad retrained without fallback'] + [fmt(x) for x in lv('E033/train_sp_s{s}/idqn_seed{s}.json')] + ['--', '--'])
+        rows.append(['DQN, per decision, changing+fail'] + [fmt(x) for x in lv('idqn_p4_rhf')] + ['--', '--'])
+    R_ = RS if t == 'sp' else RD
+    rows.append(['ECMP'] + [fmt(x) for x in R_['random+flow']] + ['--', '--'])
+    rows.append(['Greedy'] + [fmt(x) for x in R_['greedy']] + ['--', '--'])
+NUM['T13_drlor'] = T13
+write_table('T13_drlor', ['', '$n=0$', '$n=4$', '$n=8$', 'Fallback (\\%)', 'All$^{s}-$real'], rows,
+            note='3 seeds x 20 eps; SP-86 n=0 fallback removal in native link order (K29), other removal cells build order (E033-E032)')
+
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'numbers.json'), 'w') as f:
     json.dump(NUM, f, indent=1, default=str)
@@ -454,4 +655,34 @@ for i, (cond, col) in enumerate([('trained pattern', 'C0'), ('shift A', 'C1'), (
 ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=7); ax.set_ylim(85, 98)
 ax.set_ylabel('PDR (%)'); ax.legend(fontsize=7, ncol=3, loc='upper right')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'figures', 'F3_generalisation.pdf')); plt.close(fig)
+# F4: headroom per topology (ECMP, best per-decision learner, searched table, greedy; n = 0/4/8)
+fig, axs = plt.subplots(1, 2, figsize=(7, 2.6))
+for ax, (title, RR, lrn, ylo) in zip(axs, [('SP-86, $3\\times$', RS, T9['sp/MADDPG-LC, per decision'], 78),
+                                           ('Deltacom, $8\\times$', RD, T9['dc/MADDPG-LC, per decision'], 60)]):
+    ser = [('ECMP', RR['random+flow'], 'C1'), ('MADDPG-LC, per decision', lrn[:3], 'C2'),
+           ('Searched table', RR['table'], 'C7'), ('Greedy', RR['greedy'], 'C0')]
+    x = np.arange(3)
+    for i, (lab, ys, col) in enumerate(ser):
+        ax.bar(x + (i - 1.5) * 0.2, ys, 0.2, label=lab, color=col)
+    ax.set_xticks(x); ax.set_xticklabels([f'$n={n}$' for n in N3]); ax.set_ylim(ylo, 99 if ylo > 70 else 90)
+    ax.set_title(title)
+axs[0].set_ylabel('PDR (%)'); axs[1].legend(fontsize=6.5, loc='upper right')
+fig.tight_layout(); fig.savefig(os.path.join(OUT, 'figures', 'F4_headroom.pdf')); plt.close(fig)
+
+# F5: warm start on the searched table under flow credit: PDR and agreement with the table
+fig, axs = plt.subplots(1, 2, figsize=(7, 2.6), sharex=True)
+for lab, pat, sty in [('Deltacom, DQN', 'E030/dcW_s{s}/idqn_seed{s}.json', 'C3-o'),
+                      ('Deltacom, DQN, $\\epsilon$ reset', 'E030/dcD_s{s}/idqn_seed{s}.json', 'C3:^'),
+                      ('Deltacom, MADDPG-LC', 'E039/dcW_lc_s{s}/ac_local_seed{s}.json', 'C1--s'),
+                      ('SP-86, DQN', 'E030/spW_s{s}/idqn_seed{s}.json', 'C0-o'),
+                      ('SP-86, MADDPG-LC', 'E039/spW_lc_s{s}/ac_local_seed{s}.json', 'C0--s')]:
+    tr = [json.load(open(os.path.join(R, pat.format(s=s))))['track'] for s in range(3)]
+    ep = [p['episode'] + 1 for p in tr[0]]
+    for ax, f in zip(axs, ('pdr', 'table_agree')):
+        ax.plot(ep, [mean([t[i][f] for t in tr]) for i in range(len(ep))], sty, label=lab, ms=3)
+axs[0].set_ylabel('PDR (%)'); axs[1].set_ylabel('agreement with table')
+for ax in axs:
+    ax.set_xlabel('training episode')
+axs[1].legend(fontsize=6.5)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, 'figures', 'F5_warmstart.pdf')); plt.close(fig)
 print('tables, figures and numbers written to', os.path.relpath(OUT))

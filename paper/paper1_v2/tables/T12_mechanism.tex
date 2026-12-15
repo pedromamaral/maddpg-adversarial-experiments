@@ -1,0 +1,17 @@
+\toprule
+$n=0$ & Deltacom, $8\times$ & SP-86, $3\times$ \\
+\midrule
+ECMP & 80.4 & 91.4 \\
+Own-flow table, all agents & 78.0 & 95.3 \\
+Searched (system) table & 87.4 & 97.0 \\
+\midrule
+Search changes & 4 & 7 \\
+\quad system gain (pp) & +9.4 & +20.1 \\
+\quad gain on the agent's own flows (pp) & -1.1 & +48.9 \\
+\midrule
+Warm start on table, DQN: PDR & 80.3 & 96.9 \\
+\quad agreement with table, end & 0.47 & 0.59 \\
+Warm start on table, MADDPG-LC: PDR & 80.4 & 97.2 \\
+\quad agreement with table, end & 0.38 & 0.42 \\
+\bottomrule
+% own-flow table: E025 (Deltacom table-ECMP over 4 export x eval-seed cells in numbers.json, E027); changes: E026b credit replay, 20 eps CRN; warm start: E030/E039, 3 seeds, final eval and last track point

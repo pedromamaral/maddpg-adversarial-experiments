@@ -1,0 +1,17 @@
+\toprule
+Deltacom, $8\times$ & $n=0$ & $n=4$ & $n=8$ \\
+\midrule
+MADDPG-LC, step reward & 80.5 & 72.9 & 66.0 \\
+MADDPG-LC, per decision & 80.2 & 72.8 & 65.5 \\
+MADDPG-CC, per decision & 79.8 & 72.3 & 65.2 \\
+DQN, per decision & 80.5 & 73.0 & 65.6 \\
+MADDPG-LC, per decision, changing+fail & 80.3 & 73.3 & 66.8 \\
+MADDPG-CC, per decision, changing+fail & 79.8 & 73.0 & 66.3 \\
+DQN, DRL-OR-style & 79.5 & 72.5 & 66.0 \\
+\midrule
+Searched table & 87.4 & 77.6 & 68.0 \\
+Greedy & 84.9 & 76.5 & 68.9 \\
+Greedy, 2 steps old & 84.1 & 75.8 & 68.5 \\
+ECMP & 80.4 & 72.8 & 66.7 \\
+\bottomrule
+% learners 3 seeds (step: E020 seed 42 + E037 seeds 1,2); rules and table 20 paired eps (E026b)

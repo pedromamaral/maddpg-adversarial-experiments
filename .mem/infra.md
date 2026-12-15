@@ -36,5 +36,5 @@ Campaign scripts: ~/idqn/run_*.sh (subshells + `&` + wait); completion markers ~
 - run_eval.sh defaults to 2x load — set LOAD=3 (SP-86) / LOAD=8 (Deltacom).
 - All evals paired: traffic seed 20240601 in StandaloneExperimentRunner._attack_episodes.
 - Results: host_data/results (active), host_data/archive_v1 (v1 attacks, theses; never read by default).
-- own_flow/ results exist only on the server (not yet rsynced).
+- own_flow/ JSONs rsynced 12-15; all server results JSON now local (E031/ on server is empty of JSON).
 - Literature: publisher sites through Claude in Chrome (VPN); terminal is bot-blocked.
