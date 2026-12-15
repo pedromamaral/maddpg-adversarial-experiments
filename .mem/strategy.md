@@ -50,3 +50,14 @@ Add to tab:soa_overview + bib (bib has 12 entries, none of these):
 - Rios-Guiral et al., IEEE COMST 2026, 10.1109/COMST.2025.3632870 (RL for TE survey): no mention of credit assignment, sparse reward or per-flow; lists "genuine optimization vs overfitting" and interpretability as open challenges -> cite for G1/C3 motivation.
 Optional (general MARL credit, not routing): arXiv 2601.21523 local rewards + dependence graphs.
 Reviewer risk: "LOGGIA learns with a team reward" -> answer with K27 (Geant both credits learn) and scale (86 nodes, 0.6% live decisions).
+
+## Gate 2026-12-15 (research-think strategy) -> WRITE, no new runs; framing question open for Pedro
+| axis | status |
+|---|---|
+| novelty | G1/G3 stand after 12-14 refresh (LOGGIA, PackeRL, Filippini, COMST survey: none do credit comparison or state-use ablation in per-flow MARL routing) |
+| best vs strongest baseline | SP-86 3x n=0: flow MADDPG 97.3 vs ECMP 91.4, greedy 95.7, best static 97.0 (K05,K11). Deltacom 8x: 80.3 ~ ECMP 80.4 << static 87.35 (K10,K11). Geant2012 10x: flow 88.91, step 87.98 vs ECMP 84.53, greedy 87.67 (K27) |
+| effect vs noise | SP-86 credit effect large (step 92.7 vs flow 97.3, seeds within 0.2). Deltacom none (abs d <= 0.45). Geant flow-step +0.94, 3/3 seeds >0, below pre-reg bar 2.28 -> 'small, consistent, not decisive' |
+| missing ablations | none blocking. Limitations: why step works on Geant unexplained (K28 SNR refuted, E042 only shows outcome info needed, K30); K21 load vs path-set (A051); demand-robust searched table; C5 diff reward = future work |
+| reproducibility | 3 seeds/arm on headline cells; numbers via paper1_tables.py; link-order artefact disclosed (K29, mean -0.09); SP-86 anonymised release |
+| venue fit | TNSM ok (measurement + methodology). Main risk: title leads with C1, which holds on 1 of 3 topologies; C3/C4 (static table, own-flow credit undoes system optimum, K17/K23) is the result that holds on all |
+Risk to settle before T5 text: headline emphasis (C1-led title vs 'what is learned'-led title). Deadline ~2027-01-14 leaves ~4 weeks for T5+T6.
