@@ -1,6 +1,7 @@
-# STATE — 2026-12-15 (T4 part 2 done: T9-T13, F4, F5)
+# STATE — 2026-12-15 (strategy gate: WRITE; framing question open)
 
 branch main @ dd451be (+ this STATE commit). LaTeX build files untracked. Paper builds locally (Routing.bib added 63b3017): 14 pp, 0 undefined.
+phase 12-15c: research-think strategy -> WRITE, no new runs (gate table in strategy.md). Open: Pedro to choose title/headline emphasis (C1-led vs what-is-learned-led) before T5.
 phase 12-15b: T4 part 2 in tools/paper1_tables.py (T9-T13, F4, F5; all match LEDGER); E037/E021 were already local, own_flow/ fetched. 12-15a: cleared 'Open for Pedro'. Previous: lit refresh WRITE (12-14), E042 MIXED (K30, 12-13). History: STATE-archive.md.
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
@@ -27,6 +28,7 @@ Paper 1: T1-T3 done · T4 part 1 done · E042 MIXED · lit refresh DONE (in pape
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact, D36).
 
 ## Open for Pedro
+- Framing before T5: keep C1-led title or lead with C3/C4 ('what is learned'); see strategy.md gate 2026-12-15.
 - Untrack .mem/results/E041.json (hook blocks Claude): `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'`
 - Server disk 28 GB free (96%); ours ~5 GB host_data + 36 GB image; only lever is the shared docker build cache (107 GB, 12 reclaimable): `docker builder prune` needs your OK.
 
