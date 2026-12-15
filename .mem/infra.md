@@ -2,7 +2,7 @@
 
 ## Hosts
 - server: ssh pedroamaral@10.26.110.14 — NOVA VPN required. Shared (another user; netslice-drl
-  project + images: DO NOT TOUCH). 16 cores, 1x RTX 2080 Ti, ~113 GB free. Auth: ssh key (BatchMode ok).
+  project + images: DO NOT TOUCH). 16 cores, 1x RTX 2080 Ti, 28 GB free on 2026-12-14 (96%); our share ~5 GB host_data + 36 GB maddpg-exp image; docker build cache 107 GB (12 GB reclaimable), shared. Auth: ssh key (BatchMode ok).
 - local Mac: analysis, figures (.venv-plots/bin/python), paper. host_data/ is gitignored.
 
 ## Code deploy
