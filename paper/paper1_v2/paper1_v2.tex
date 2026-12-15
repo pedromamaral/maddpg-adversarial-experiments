@@ -142,6 +142,8 @@ The choice between centralised and local critics is a fundamental trade-off in M
     \hline
     Boltres et al.~\cite{boltres2026loggia} & Intra-domain routing, packet level (ns-3), delayed telemetry & Single / Multi & PPO (multi-agent, shared parameters) + imitation pretraining & Centralised value & MPN & Link weights, inferred locally per router \\
     \hline
+    Filippini et al.~\cite{filippini2026reachability} & Decentralised LEO satellite routing & Single policy, run on each satellite & DQN (n-step) + reward shaping, curriculum, imitation & Local value (shared) & No & Next hop \\
+    \hline
   \end{tabular}
 \end{table*}
 
