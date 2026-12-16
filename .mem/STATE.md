@@ -5,6 +5,7 @@ phase 12-15e: T5 step (2) DONE: sec V 'Static Routing Tables' + VI G-K (T9-T13, 
 phase 12-15d: research-think paper, T5 step (1) DONE: title, \markboth, abstract (285->256 w), keywords, intro questions, contributions (old bullets 1+2 merged into what-is-learned + credit-scoped; old 'demand-robust' bullet folded in, F4). Pre-edit copy only in scratchpad. Build 14 pp, 0 undefined.
 phase 12-15c: research-think strategy -> WRITE, no new runs (gate table: strategy.md 'Gate 2026-12-15'). Pedro: title+abstract lead with the strongest result -> D37.
 Previous: 12-15b T4 part 2 (T9-T13, F4, F5 in paper1_tables.py); 12-14 lit refresh WRITE; 12-13 E042 MIXED (K30). History: STATE-archive.md.
+Server disk 2026-12-16: 39 GB free (94%) after Pedro's builder prune; build cache 95 GB, 0 reclaimable (no further lever without -a).
 Note: ssh alias "server" unresolved locally; use pedroamaral@10.26.110.14 (VPN; add `< /dev/null`; no rg on server). macOS has no `timeout`.
 Caution: tools/summarize_run.py does NOT read own_flow JSONs (E040) and overwrites .mem/results/<id>.json with an empty record; rebuild E040.json by hand.
 
@@ -28,7 +29,6 @@ Paper 1: T1-T4 done · E042 MIXED · lit refresh done · strategy gate WRITE (12
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact, D36).
 
 ## Open for Pedro
-- Server disk 28 GB free (96%); `docker builder prune` on shared build cache needs your OK.
 
 ## EXACT next step
 research-think paper (T5) continues at step (3) fix F1-F5 [then (4) Discussion+Conclusions, (5) page limit: now 17 pp -> condense (merge T2+T3, T1+T4, TA_ci to appendix). Open from step 2: three '% T5' numbers not yet emitted by paper1_tables.py (n=0 own-table cost, path-only shuffle n=8 E034, E026 search-start range); DRL-OR original INFOCOM'21 not in bib (cited liu2023scalable TPDS) -> T6. Step 1 done 12-15d; Pedro to check abstract wording. Gap: Deltacom learners' static-ness never shuffle-tested; abstract claims static only via SP-86/Geant evidence, keep it that way]: (2) sec VI G-K from T9-T13, F4, F5 (\input tables; tex:468 Deltacom numbers -> T11_deltacom); (3) fix F1-F5; (4) rewrite Discussion + Conclusions (add K29 magnitude block for tex:556 limitation); (5) check TNSM page limit (14 pp before VI G-K).
