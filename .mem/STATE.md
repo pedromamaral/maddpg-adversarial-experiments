@@ -28,7 +28,6 @@ Paper 1: T1-T4 done · E042 MIXED · lit refresh done · strategy gate WRITE (12
 Paper 2: T7 PASS (D26) · T8 after Paper 1 submission (first: fix restore_intact, D36).
 
 ## Open for Pedro
-- Untrack .mem/results/E041.json (hook blocks Claude): `git rm --cached .mem/results/E041.json && git commit -m 'untrack E041 record'`
 - Server disk 28 GB free (96%); `docker builder prune` on shared build cache needs your OK.
 
 ## EXACT next step
