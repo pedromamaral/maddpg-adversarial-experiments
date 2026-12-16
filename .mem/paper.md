@@ -44,15 +44,8 @@ VII Discussion: *rewrite (F3): credit necessary not sufficient; reporting checkl
 VIII Conclusions: *rewrite; future work = difference reward (A025), third topology (A043), feature-wise reaction (A040).
 K12 (E023) left out (own_flow/ JSONs now local, 12-15, but not in paper1_tables.py); K17+K18 carry the argument. K16: one sentence at most.
 
-## Manuscript sentences now contradicted (fix at T5)
-F1 sec:what line ~496: "for every learner ... less than one point ... at four failed links". T7 omits E018, which pays 1.38 (K21).
-F2 abstract, contributions, conclusions: "beat ECMP by 1.5 to 5 points" is SP-86-specific (K10).
-F3 discussion: "adaptivity has a small and fragile value", "needs no telemetry at decision time", "did not find a regime in which
-   a learner adapts", "one topology" and second-topology future work: all stale against K11,K19,K20,K21.
-F4 "demand-robust" for the searched table: REFUTED by E036 (K25), say "on the training demand" in C4 text and F4_headroom caption. Keep the word for learned changing-hotspot tables only (K09), with the failure caveat (D20,D22).
-F5 any sentence that the learned policy "ignores" or "does not read" state: say it behaves as a static table on realised telemetry (shuffle, K08) but remains a function of path telemetry: adversarial values, each inside its normal range, still move it (E035, E038, K24, D30). Do not write 'only out-of-range' or 'in-distribution'. One sentence in discussion pointing to future attack work.
-
-- [D34, 2026-12-09, DONE 12-09 except: Deltacom numbers + sec I/J refs (T5, need T11_deltacom from E037/E021, server-only), E041 mechanism sentence (2 '% D34'/'% T5' comments in tex); abstract now 307 words, trim at T5/T6; title 'Credit Assignment, not Architecture: When and What ... Learn in Provider Networks' (confirmed 12-09)] C1 everywhere (title, abstract, intro, sec credit, conclusion): 'credit decides whether MARL routing learns' -> scoped: necessary where team reward is sparse (SP-86), not sufficient (Deltacom), not needed on Geant2012 (K27). Add Geant2012 as third graph (step/flow/ECMP/greedy n=0/4/8 row) in scope paragraph; mechanism sentence from E041 if it supports, else 'SP-86-specific' wording.
+## Manuscript sentences now contradicted: F1-F5 FIXED 12-16 (1b147ba)
+F1 sec:what scoped to T7 + E018 1.4 / n=8 2.7 (T10). F2 contribution 3 + conclusions: 4.5-5.5 train, 1.4-3.6 shifts (T6). F3/F4 Discussion 'Third' + limitations rewritten. F5 one sentence in sec:what + Discussion; conclusions companion-study sentence. Also removed v2 GNN text (D25): stable-variant method, neighbour shuffle, T6/T7 captions, GNN paragraph, contribution, hyperparam row; GNN subsection now = v1 encoder + why not used + future work.
 
 ## To do in tools/paper1_tables.py (T4)
 Done 12-15 (T4 part 2): T9_static, T10_failure (covers E018; T7 unchanged), T11_deltacom (E020+E037 step, E021, E022, E030 dcC, E028), T12_mechanism (E025/E027, E026b credit, E030/E039 warm), T13_drlor (E033 n=0 SP native +0.78, K29), F4_headroom, F5_warmstart; all match LEDGER. D32 re-eval + P3 DONE 12-10 (156 jobs; TA_ci 52/52 episode bootstrap). TA_ci part 2 DONE 12-15 (39 rows: Geant2012 episode bootstrap; T9-T13 seed-range); T11g on P3 (all rows same 20 eps, K27 caveat gone). TA_ci is 91 rows: trim for the appendix at T5. Merge candidates T2+T3, T1+T4; check TNSM page limit before T5.
