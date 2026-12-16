@@ -4,9 +4,9 @@
 Reads only result files under host_data/results (copied from the server with
 rsync, JSON only) and writes:
 
-  paper/paper1_v2/tables/T*.tex   LaTeX table bodies, \\input by paper1_v2.tex
-  paper/paper1_v2/figures/F*.pdf  figures (needs matplotlib; skipped without it)
-  paper/paper1_v2/numbers.json    every number quoted in the text, for checking
+  paper/tables/T*.tex   LaTeX table bodies, \\input by paper1_v2.tex
+  paper/figures/F*.pdf  figures (needs matplotlib; skipped without it)
+  paper/numbers.json    every number quoted in the text, for checking
 
 All policies and rules at a given load and failure count were evaluated on the
 same traffic (StandaloneExperimentRunner._attack_episodes reseeds the traffic
@@ -22,7 +22,7 @@ import statistics as st
 import sys
 
 R = os.path.join(os.path.dirname(__file__), '..', 'host_data', 'results')
-OUT = os.path.join(os.path.dirname(__file__), '..', 'paper', 'paper1_v2')
+OUT = os.path.join(os.path.dirname(__file__), '..', 'paper')
 NUM = {}
 
 

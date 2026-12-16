@@ -48,4 +48,4 @@ docker run -d --gpus all --name "$CONTAINER_NAME" \
   "$IMAGE_NAME" "${CMD[@]}"
 
 echo "Started container: $CONTAINER_NAME"
-echo "Use: ./check_progress.sh $CONTAINER_NAME"
+echo "Use: scripts/check_progress.sh $CONTAINER_NAME"

@@ -31,5 +31,5 @@ rsync -av \
 
 echo ""
 echo "Done. You can now run:"
-echo "  ./run_phase.sh paper1     # Phase 2 — clean evaluation"
-echo "  ./run_phase.sh paper2     # Phase 3 — FGSM adversarial evaluation"
+echo "  scripts/run_phase.sh paper1     # Phase 2 — clean evaluation"
+echo "  scripts/run_phase.sh paper2     # Phase 3 — FGSM adversarial evaluation"

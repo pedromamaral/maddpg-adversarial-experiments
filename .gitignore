@@ -77,10 +77,19 @@ Thumbs.db
 # Test model artefacts
 test_models/
 
-# Exception: commit the finished FGSM-thesis figures as a student-1 handoff deliverable
-!students/goncalo-martins-fgsm-thesis/figures/
-!students/goncalo-martins-fgsm-thesis/figures/*.png
-!students/goncalo-martins-fgsm-thesis/figures/*.pdf
+# Exception: the paper's figures are committed with the paper (paper/ = Paper 1 final version)
+!paper/figures/
+!paper/figures/*.pdf
+
+# LaTeX build files (paper/)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
 .venv-*/
 
 # research-harness session markers

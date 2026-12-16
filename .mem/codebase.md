@@ -21,18 +21,19 @@
 ## Configs (configs/*.json)
 - v2_pilot4_lc.json = SP-86 realistic regime (pinned, k=4, 3x); _shiftA/_shiftB variants.
 - v2_deltacom.json (+_shiftA/_shiftB), topology configs/topologies/deltacom_sp.txt, traffic.ttl 50, 8x.
-- v2_pilot_*, v2_pilot2_*, v2_pilot3_* = historical pilots. probe_* / *_attack_* = v1/P2.
+- v2_pilot_*, v2_pilot2_*, v2_pilot3_* = historical pilots (T4). probe_telemetry_reliance.json = v1 T1 probe. Attack configs moved to paper2/configs/ (2026-12-16).
 
 ## Tools (tools/)
-- paper1_tables.py — regenerates paper/paper1_v2/{tables/T*.tex, figures/F*.pdf, numbers.json} from host_data/results.
-- run_eval.sh, compare_eval.py, flow_choice_check.py, policy_attribution.py — evaluation/diagnostics.
-- learnability_probe.py, reward_alignment.py, credit_check.py, traffic_granularity.py, own_flow_effect.py,
+Layout since 2026-12-16 (repo cleanup): paper/ = Paper 1 final (tex, bib, tables/, figures/ tracked); scripts/runs/run_E0xx.sh = launchers (ledger/cards before 12-16 say tools/run_*.sh); scripts/ = v1 run_phase, weights sync, smoke; paper2/{ROADMAP.md,tools,configs} = attack paper; host_data/archive_v2/ = superseded runs (D32proof, E039 run1, v2 GNN, failsev, p1_ceiling_1x).
+- paper1_tables.py — regenerates paper/{tables/T*.tex, figures/F*.pdf, numbers.json} from host_data/results (run with .venv-plots/bin/python).
+- run_eval.sh, flow_choice_check.py, policy_attribution.py — evaluation/diagnostics. run_probe_grid.sh + analyze_telemetry_reliance.py = v1 T1 probe.
+- learnability_probe.py, reward_alignment.py, traffic_granularity.py, own_flow_effect.py,
   supervised_signal.py (uncommitted) — diagnostics behind K02-K13.
-- zoo_to_sp.py (Topology Zoo -> provider-edge model), topo_invariants.py, plot_*.py.
+- zoo_to_sp.py (Topology Zoo -> provider-edge model), topo_invariants.py (sec V topology properties).
 - static_table_search.py — E026: coordinate-descent search for the best static table by system PDR (CRN, fork pool).
 - summarize_run.py -> .mem/results/E###.json; runs_status.sh (memory tooling).
 
 ## Add an experiment
 1. config in configs/ (or flags on idqn_control.py); 2. commit+push+pull on server; 3. campaign script
-in ~/idqn/run_<name>.sh using the docker pattern in infra.md; 4. row in .mem/runs.md + LEDGER line;
+in scripts/runs/run_<E id>.sh (server copy under ~/idqn/) using the docker pattern in infra.md; 4. row in .mem/runs.md + LEDGER line;
 5. rsync JSON back; tools/summarize_run.py <dir> --id E###.

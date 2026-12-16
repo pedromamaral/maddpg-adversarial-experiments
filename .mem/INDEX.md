@@ -10,6 +10,6 @@
 | deploy / monitor / fetch | infra.md, runs.md; tools/runs_status.sh | streaming logs |
 | summarise a finished run | tools/summarize_run.py host_data/results/<dir> --id E### | cat of JSON/logs |
 | decisions / why | decisions.md | — |
-| v1 / Paper 2 / theses history | host_data/archive_v1, paper/PAPER2_ROADMAP.md (only if asked) | — |
+| v1 / Paper 2 / theses history | host_data/archive_v1, paper2/ROADMAP.md (only if asked) | — |
 
 Note: results/E###.json "sha" = repo HEAD at summary time, not the training commit (see LEDGER).

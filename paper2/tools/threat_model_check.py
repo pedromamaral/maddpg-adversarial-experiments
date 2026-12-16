@@ -7,7 +7,7 @@ slots outside engine.path_util_slots are unchanged, the perturbed slots stay in
 adversarial states per attack, so a refactor of the attack path can be checked
 for bit-identical output by running this before and after it (--src).
 
-    python tools/threat_model_check.py [--src SRC_DIR] [--variant CC-Simple]
+    python paper2/tools/threat_model_check.py [--src SRC_DIR] [--variant CC-Simple]
 """
 import argparse
 import hashlib

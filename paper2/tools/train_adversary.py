@@ -8,7 +8,7 @@ evaluates the trained adversary through the SAME attack loop used for FGSM, so t
 numbers are directly comparable to the FGSM/PGD results in the paper.
 
 Usage (inside the maddpg-exp docker image, GPU optional):
-    python tools/train_adversary.py \
+    python paper2/tools/train_adversary.py \
         --config reward_fix_full_config.json \
         --variant CC-Simple \
         --episodes 300 --load 2.0 --failures 0 \
@@ -16,7 +16,7 @@ Usage (inside the maddpg-exp docker image, GPU optional):
         --out host_data/results/learned_adv/CC-Simple
 
 Then evaluate the trained adversary against the damage ceiling / random control:
-    python tools/train_adversary.py ... --eval-only --adv-ckpt <path>/adversary.pt
+    python paper2/tools/train_adversary.py ... --eval-only --adv-ckpt <path>/adversary.pt
 
 This is a SCAFFOLD. The two research extensions (coordinated, timed) are flagged
 with TODO(student) in src/attack_framework/learned_adversary.py; enabling them is

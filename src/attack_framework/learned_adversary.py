@@ -28,7 +28,7 @@ the SAME signature as FGSMAttackFramework, so a trained adversary drops straight
 into `standalone_experiment_runner._attack_episodes` via attack_type='learned'
 and is scored by the existing damage-ceiling / random-control / action-flip metrics.
 
-Run the trainer with  tools/train_adversary.py  (wires up env + frozen victim).
+Run the trainer with  paper2/tools/train_adversary.py  (wires up env + frozen victim).
 """
 from __future__ import annotations
 
@@ -177,7 +177,7 @@ class AdversaryTrainer:
     is the victim's per-step packet loss (so maximising return = minimising the
     victim's delivery). Victim weights are never updated.
 
-    Required collaborators (wire them in tools/train_adversary.py):
+    Required collaborators (wire them in paper2/tools/train_adversary.py):
       victim:            object with .choose_action(list_of_states) and .agents
       env:               NetworkEnv (with .engine.get_state / .step / reset)
       trainable_indices: topology indices that carry a learning actor

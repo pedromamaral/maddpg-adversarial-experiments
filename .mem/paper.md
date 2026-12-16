@@ -1,6 +1,6 @@
 # Paper plan (research-think paper-plan 2026-11-05; T3 of D23)
 
-Paper 1 v2: paper/paper1_v2/paper1_v2.tex (IEEEtran, TNSM, ~2027-01-14; bib Routing_v2.bib). Numbers only via tools/paper1_tables.py -> tables/ figures/ numbers.json; plan agreed (D24), text changes at T5.
+Paper 1 v2: paper/paper1_v2.tex (folder flattened 12-16) (IEEEtran, TNSM, ~2027-01-14; bib Routing_v2.bib). Numbers only via tools/paper1_tables.py -> tables/ figures/ numbers.json; plan agreed (D24), text changes at T5.
 
 ## Framing (D24)
 Title (D37, 12-15; DONE in tex 12-15d: title, running head, abstract 256 w, 3 questions, contributions 5->4 bullets, C1 scoped in bullet 2): lead with what is learned, not credit. Candidate: "What Multi-Agent RL Routing Agents Learn: Static Tables, Failure Reactions, and the Limits of Own-Flow Credit". Old D24/D34 C1-led title superseded.

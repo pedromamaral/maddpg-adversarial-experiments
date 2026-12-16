@@ -10,7 +10,7 @@ Goal: publish. Paper 1 first; everything else is judged by whether a Paper 1 cla
 v1 victims never used their observations (K01). Flow-credit learners do learn, use realised state only
 under failures (K08, K21), yet out-of-range path telemetry steers them at any n (K24). Gate A042 PASSED (D26); Paper 2 waits for Paper 1 submission.)
 
-## Target claims (Paper 1 v2, paper/paper1_v2/paper1_v2.tex)
+## Target claims (Paper 1 v2, paper/paper1_v2.tex)
 - C1 Credit assignment, not algorithm/architecture, decides whether MARL routing learns
   (step reward: no learning; per-decision flow credit: learns with DQN and MADDPG on SP-86). [supported K05]
   Necessary, not sufficient: on Deltacom flow credit does not beat step or ECMP (K10; 3 seeds each, E037: |step - flow| <= 0.45 pp). D24.
@@ -43,6 +43,6 @@ under failures (K08, K21), yet out-of-range path telemetry steers them at any n 
 
 ## Outputs
 - Paper 1 v2 -> IEEE TNSM (markboth in tex), target ~2027-01-14.
-- Paper 2 (attacks, paper/paper2_robustness.tex) on hold. The v1 manuscript cannot be salvaged (K15).
+- Paper 2 (attacks, paper2/ROADMAP.md) on hold. The v1 manuscript (paper2_robustness.tex, removed from the tree 12-16, in git history) cannot be salvaged (K15).
   Gate A042 PASSED 2026-11-09 (K24, D26). Restart after Paper 1 is submitted: T8 lit check first, then scope.
-- Two MSc theses (students/) — handed off, built on v1 results (see archive).
+- Two MSc theses — handed off, built on v1 results; students/ removed from the tree 12-16 (git history).
