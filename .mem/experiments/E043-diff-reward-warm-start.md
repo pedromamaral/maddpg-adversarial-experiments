@@ -1,6 +1,6 @@
 # E043 — Difference reward (blame-share) holds the system table? KILL-2'
 - Avenue A025 (strategy-plan rev 1 AVENUE #3) · claims D1-D3 (next paper, not Paper 1) · D38 · follows K17, K18, K23 (E030/E039). Host: server (infra.md).
-Status: DESIGNED 2026-12-20, not implemented. Pedro chose the blame-share proxy and the 3-arm DQN design (D38).
+Status: RUNNING since 2026-12-20 ~21:30 UTC, code @bb023f2 (scripts/runs/run_E043.sh). Pedro chose blame-share + 3-arm DQN (D38).
 
 ## Reward (definition fixed by Pedro, D38; changing it = must_ask)
 For a live decision placing flow f (agent a, dest d, path k), with dl, dr = f's delivered/dropped packets after ingress:
@@ -36,5 +36,6 @@ contract:
 ## Success / guardrails
 - Flag-off identity + conservation tests pass; server disk >= 20 GB before deploy; never touch paper/ or Paper 1 tables.
 ## Status
+- 12-20 tests (server docker): tools/test_E043_blame.py PASS on Deltacom + SP-86 (conservation; drops = cong+ovf, no overflow/no-flow_id drops in flow mode; blame on/off identical). Old (927a18b) vs new flow smoke: history+eval identical. Diff smoke 6 eps: same time as flow (182 s); r_diff ~0.76-0.84 vs flow ~0.87; blamed ~91% of drops.
 ## Results
 ## Verdict
