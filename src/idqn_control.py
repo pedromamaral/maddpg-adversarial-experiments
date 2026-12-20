@@ -389,7 +389,7 @@ def main():
     ap.add_argument('--export-tables', action='store_true',
                     help='--eval-only: per failure count, write the static table argmax_k mean_t Q (observation averaged '
                          'over held-out episodes, seed EVAL_SEED+1000) as table_<prefix>_<tag>_fail<n>.json for TABLE_FILE')
-    ap.add_argument('--credit', choices=['flow', 'step', 'step-live'], default='flow')
+    ap.add_argument('--credit', choices=['flow', 'step', 'step-live', 'diff'], default='flow')
     ap.add_argument('--gamma', type=float, default=0.95, help='--credit step and step-live only')
     ap.add_argument('--tau', type=float, default=0.005, help='--credit step: target update')
     ap.add_argument('--train-failures', default='0', help='e.g. 0,2,4,6,8: drawn per episode')
@@ -480,7 +480,7 @@ def main():
     train_failures = [int(x) for x in args.train_failures.split(',')]
     warm_t = None
     if args.warm_table:
-        assert args.credit == 'flow' and args.sp_pretrain > 0, "--warm-table needs flow credit and --sp-pretrain N"
+        assert args.credit in ('flow', 'diff') and args.sp_pretrain > 0, "--warm-table needs flow/diff credit and --sp-pretrain N"
         wt = json.load(open(args.warm_table))
         pol.pretrain_table = np.array([[int(wt[str(a)][str(d)]) for d in range(nd)] for a in range(A)])
         warm_t = torch.as_tensor(pol.pretrain_table)
@@ -531,6 +531,8 @@ def main():
             runner._inject_failures(eng, nf)
             eng.topology.refresh_path_cache()
         eng.decision_log = []
+        if args.credit == 'diff':
+            eng._reset_blame()
         states = [eng.get_state(h) for h in hosts]
         seen = {}                                   # engine step -> agents' observations
         step_out = {}                               # step-live: engine step -> (agents' step rewards, next observations)
@@ -564,7 +566,12 @@ def main():
             if dl + dr == 0:
                 continue
             a = agent_of[d['host']]
-            r = dl / (dl + dr) if args.credit == 'flow' else step_out[d['step']][0][a]
+            if args.credit == 'flow':
+                r = dl / (dl + dr)
+            elif args.credit == 'diff':     # E043: own delivered share minus blamed drops of others
+                r = (dl - eng.blame_log.get(d['flow_id'], 0.0)) / (dl + dr)
+            else:
+                r = step_out[d['step']][0][a]
             if bufs is not None:
                 central = np.concatenate(seen[d['step']]).astype(np.float16) if ac.needs_all_obs else None
                 bufs[a].append((seen[d['step']][a], central, dst_idx[d['dst']], d['k'], r))
@@ -574,6 +581,10 @@ def main():
             rewards.append(r)
         stats = score_decisions(eng.decision_log)
         eng.decision_log = None
+        blame = None
+        if args.credit == 'diff':
+            blame = dict(eng.blame_totals)
+            eng.blame_log = None
         pdr = float(env.get_stats().get('end_to_end_pdr', 0.0))
 
         losses = []
@@ -629,7 +640,8 @@ def main():
         history.append({'episode': ep, 'eps': pol.eps, 'pdr': pdr, 'train_failures': nf,
                         'flow_reward': float(np.mean(rewards)) if rewards else None,
                         'loss': float(np.mean(losses)) if losses else None,
-                        'n_rewards': len(rewards), **stats})
+                        'n_rewards': len(rewards), **stats,
+                        **({'blame': blame} if blame is not None else {})})
         if ep % 25 == 0 and bufs is not None and ac.gnn is not None:
             g = ac.gnn_health(np.stack(t_states))
             history[-1]['gnn_health'] = g
@@ -652,7 +664,7 @@ def main():
     eng._skew_hot_srcs, eng._skew_hot_dsts = list(eval_hot[0]), list(eval_hot[1])
     pol.eps, pol.sp_only = 0.0, False
     result = {'config': args.config, 'seed': args.seed, 'credit': args.credit,
-              'gamma': args.gamma if args.credit != 'flow' else 0.0,
+              'gamma': args.gamma if args.credit not in ('flow', 'diff') else 0.0,
               'learner': args.learner, 'critic': args.critic if args.learner == 'ac' else None,
               'train_random_hotspot': args.train_random_hotspot,
               'sp_pretrain': args.sp_pretrain, 'fallback_margin': args.fallback_margin,

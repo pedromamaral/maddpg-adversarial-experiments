@@ -8,7 +8,7 @@ baseline evaluator; it plays no role during RL training.
 
 import numpy as np
 import networkx as nx
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from typing import Dict, List, Tuple, Optional
 import random
 import itertools
@@ -544,6 +544,11 @@ class NetworkEngine:
         self._step_util_snapshot: Dict = {}
         # with the log on: flow_id -> [delivered, dropped] packets after ingress
         self.flow_outcomes: Dict[int, List[int]] = defaultdict(lambda: [0, 0])
+        # Opt-in (E043, --credit diff): flow_id -> drops of OTHER packets this flow is blamed for.
+        # At node v in step t a flow with c of the len(q) packets there takes c/len(q) of the
+        # congestion/overflow drops of other packets at v in t (TTL drops excluded). None = off.
+        self.blame_log: Optional[Dict[int, float]] = None
+        self.blame_totals: Dict[str, float] = {}
         if self.traffic_mode == 'flow':
             self.topology.configure_flow_reservations(self.flow_hold_steps)
         # Skewed traffic matrix: concentrate a fraction of flows on hot src→dst pairs
@@ -680,6 +685,8 @@ class NetworkEngine:
         self._flow_seq = 0
         self._flow_paths = {}
         self.flow_outcomes = defaultdict(lambda: [0, 0])
+        if self.blame_log is not None:
+            self._reset_blame()
         if self.traffic_mode == 'flow':
             self._build_flow_schedule()
         else:
@@ -930,6 +937,7 @@ class NetworkEngine:
             delivered = dropped = 0
             pkt_delivered_count = 0   # packets delivered by this agent this step
             pkt_drop_count = 0        # packets dropped by this agent this step
+            _cong_drops = [] if self.blame_log is not None else None   # flow_ids of congestion/overflow drops
             for pkt in q:
                 pkt_hops = int(pkt.get('hops', 0))
                 pkt_created = int(pkt.get('created_at', 0))
@@ -986,6 +994,8 @@ class NetworkEngine:
                         if dec is not None:
                             decider_stats[dec][2] += 1
                             self._flow_outcome(pkt, 1)
+                        if _cong_drops is not None:
+                            _cong_drops.append(pkt.get('flow_id'))
                         self._episode_stats['drop_link_congestion'] += 1
                         self._episode_stats['dropped_delay_samples'].append(
                             max(0, self.time_step - pkt_created)
@@ -1008,6 +1018,8 @@ class NetworkEngine:
                             if dec is not None:
                                 decider_stats[dec][2] += 1
                                 self._flow_outcome(pkt, 1)
+                            if _cong_drops is not None:
+                                _cong_drops.append(pkt.get('flow_id'))
                             self._episode_stats['drop_overflow'] += 1
                             self._episode_stats['dropped_delay_samples'].append(
                                 max(0, self.time_step - pkt_created)
@@ -1054,6 +1066,9 @@ class NetworkEngine:
                         max(0, self.time_step - pkt_created)
                     )
                     self._episode_stats['dropped_hop_samples'].append(pkt_hops + 1)
+
+            if _cong_drops:
+                self._assign_blame(q, _cong_drops)
 
             # collect per-agent stats for deferred global reward computation
             _agent_drop_stats.append((pkt_drop_count, len(q)))
@@ -1257,6 +1272,29 @@ class NetworkEngine:
         self.decision_log.append({'host': host, 'dst': dst, 'k': path_k, 'flow_id': flow_id,
                                   'step': self.time_step, 'utils': utils,
                                   'n_distinct': len(seen)})
+
+    def _reset_blame(self):
+        self.blame_log = defaultdict(float)
+        self.blame_totals = {'drops': 0.0, 'blamed': 0.0, 'self': 0.0, 'unflowed': 0.0}
+
+    def _assign_blame(self, q: List[Dict], drops: List[Optional[int]]):
+        """E043 blame-share: each flow with c of the len(q) packets at this node takes
+        c/len(q) of the other packets' congestion/overflow drops here this step.
+        blame_totals checks conservation: blamed + self + unflowed == drops."""
+        n, d_tot = len(q), len(drops)
+        occ = Counter(pkt.get('flow_id') for pkt in q)
+        own = Counter(drops)
+        bt = self.blame_totals
+        bt['drops'] += d_tot
+        for fid, c in occ.items():
+            share = c / n
+            if fid is None:
+                bt['unflowed'] += share * d_tot
+                continue
+            b = share * (d_tot - own.get(fid, 0))
+            self.blame_log[fid] += b
+            bt['blamed'] += b
+            bt['self'] += share * own.get(fid, 0)
 
     def _flow_outcome(self, pkt: Dict, i: int):
         if self.decision_log is not None and pkt.get('flow_id') is not None:
