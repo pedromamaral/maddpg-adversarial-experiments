@@ -1,6 +1,6 @@
 # STATE — 2026-12-20b (E043 KILL-2' designed; Paper 1 T5 continues)
 
-branch main @ fc78e71 (+ uncommitted .mem edits from 12-20). LaTeX build files untracked. Paper builds: 17 pp, 0 undefined.
+branch main @ 74f92a3 (+ card condense). LaTeX build files untracked. Paper builds: 17 pp, 0 undefined.
 phase 12-20b: research-think design E043 (D38, Pedro: run KILL-2' now): blame-share diff reward, DQN, dcW/spW/dcC x 3 seeds, card has contract. Committed 3e25b4c (rev 1 memory).
 phase 12-20: research-strategist revision 1 (lit-graph drl-routing-adversarial/strategy-plan.md; digest in strategy.md). After Paper 1: #5 Paper 2 telemetry attacks (GREEN, ranked first; KILL-5 = restore_intact fix + E038 re-run, KILL-6 = detector), then #3 diff reward behind KILL-2' (warm start on E026 table, E030/E039 protocol), #2 audit = moonshot. New T6 cites: Mao et al. arXiv 2003.03433 (selfish/lazy agents ~ K17), MATE arXiv 2611.01831; ReGuard 2605.04373 for Paper 2 defence. lab-profile: disk ~39 GB.
 phase 12-16b: repo cleanup moves done (paper/ = Paper 1, scripts/runs/, paper2/, 12 result dirs -> host_data/archive_v2/results/); tables byte-identical; README rewritten. Deletions pending (Open for Pedro).
