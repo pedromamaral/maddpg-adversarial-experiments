@@ -53,5 +53,6 @@ Done 12-02: GNN rows out of T6/T7 (+ Neigh. column, tex tabular fixed; T1 v1 GNN
 
 ## Also pending
 - Lit refresh DONE 12-15: LOGGIA, PackeRL, Filippini rows in tab:soa_overview; Rios-Guiral COMST cited tex:86, end of credit-assignment subsec, baselines subsec ('mostly compares against shortest path'; claims checked vs HAL hal-05398965). T6: check LOGGIA/PackeRL critic+output cells vs PDF.
+- T6 (strategy rev 1, 12-20): cite Mao, Gong, Xiao arXiv 2003.03433 (global reward -> lazy, local -> selfish agents; venue unknown, check) next to K17; MATE arXiv 2611.01831 (counterfactual difference rewards, MARL SRv6 TE) in C5/future work.
 - [D34] P3: E040 flow arm ECMP/greedy in idqn_control on the same episodes (ride on D32 re-eval); removes K27 cross-pipeline caveat.
-T6: Pedro rewrites in own voice; Routing.bib, author photos, acknowledgement placeholders. SP-86 release wording per strategy.md. Paper 2: gate A042 PASSED (D26), restart after Paper 1 submission (paper/PAPER2_ROADMAP.md).
+T6: Pedro rewrites in own voice; Routing.bib, author photos, acknowledgement placeholders. SP-86 release wording per strategy.md. Paper 2: gate A042 PASSED (D26), restart after Paper 1 submission (paper2/ROADMAP.md; plan: strategy.md rev 1, KILL-5 first).

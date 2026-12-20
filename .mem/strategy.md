@@ -1,37 +1,26 @@
-# Strategy (2026-10-14, from strategy-plan rev 0)
+# Strategy (2026-12-20, from strategy-plan rev 1)
 lit-graph: /Users/pedroamaral/Library/CloudStorage/OneDrive-FCTNOVA/Docencia/Research/lit-graph/drl-routing-adversarial
+Digest verbatim below (rev 0 digest + 11-05 corrections -> strategy-archive.md). Full plan: matrix, unlocks, ranking, plans.
 
-Source: OneDrive-FCTNOVA/Docencia/Research/lit-graph/drl-routing-adversarial/strategy-plan.md (2026-10-14 22:57).
-Digest copied verbatim below; full plan has feasibility matrix, open-source unlocks, ranking, avoid-list.
-
-date 2026-10-14 · topic drl-routing-adversarial · status: new (revision 0) · chosen: AVENUE #1 (+#6 folded in) now; AVENUE #3 as gated C5; AVENUE #2 next paper
-RQ: in online per-flow MARL routing, does reward granularity decide whether agents learn, what do they learn, and can counterfactual credit make them use current state?
-C1 step/team reward -> no learning; per-decision flow credit -> learning, for DQN and MADDPG (K05) [have]
-C2 once credit is fixed, architecture is secondary (K06,K07) [have]
-C3 learned policy = demand-robust static table (shuffle <1 pp, K08); NEW: compare with a stochastic-optimal static table (AVENUE #6)
-C4 learners capture static headroom only (SP-86 yes, Deltacom no) (K10-K12,K16) [have, E025/A029 pending]
-C5 (gated) per-flow difference reward recovers part of greedy's state-dependent gain on Deltacom AND makes telemetry shuffle cost > noise (A025)
-gaps: GAP#1 no state-use tests in DRL routing (0/15 papers) · GAP#2 no ECMP+adaptive+stale baselines together (0/15) · GAP#3 credit schemes not compared in online per-flow routing (partially filled by CMRL/Teal) · GAP#4 static vs state headroom never separated
-novelty (narrowed): first controlled comparison of credit schemes for the same online per-flow routing task, with observation ablations showing what is learned and a two-topology static-vs-state decomposition
-venues: IEEE TNSM (primary, no mandatory APC); IEEE/ACM ToN if C5 passes
-topologies: SP-86 = primary (C1-C3; static-headroom case of C4; 3x) · Deltacom = contrast (C4 no static headroom; C5 target; 8x) · every new run (A028, #6, C5) reports both
-SP-86 release: operator anonymised ("a real 86-node service-provider topology (operator anonymised) with synthetic link capacities"); released with code
-baselines (ours, PDR %): ECMP 91.4 / greedy 95.7 / greedy_stale2 93.7 SP-86 3x n=0; ECMP 80.4 / greedy 84.9 Deltacom 8x
-literature (not comparable: MLU, fluid): MAGNNETO within 2% of SRLS, 10.1109/tccn.2023.3235719 · CMRL diff-reward MARL TE, 10.1109/tnsm.2024.3454282 · DRL-OR per-flow MAPPO, 10.1109/infocom42981.2021.9488736 · Dealing With Changes MA-DQN vs ECMP (dest-only obs), 10.1109/tnsm.2023.3287936
-A028 target: DRL-OR, https://github.com/netlab-lcy/DRL-OR (MIT) -> port reward+observation+pretraining into our simulator; NOT its Mininet testbed on the shared server
-other code: MAGNNETO-TE (MIT) · Teal (MIT) · Repetita (no licence) · Topology Zoo (cite)
-KILL-1 (A029/E025, wk 1-2): Deltacom system PDR of table-for-all >= greedy - 1 SE -> externality story wrong: drop A025, rethink C4/C5
-KILL-2 (A025, end wk 5; reference revised D19: also report share of the ECMP -> E026 system-table gap closed): diff-reward Deltacom 8x, 3 seeds. PASS = PDR > 80.4 by >= 1.5 pp (>2 SE) AND telemetry shuffle > 1 pp. FAIL -> C5 as open problem, submit at month 3
-KILL-3 (A028, wk 4): DRL-OR port not end-to-end -> report "DRL-OR-style" learner (its reward+obs in our learner)
-KILL-4 (A030): stochastic-optimal static table beats learners by > 1 pp -> C3 becomes "learners approximate the robust table imperfectly"
-do-not-pursue: imported into avenues.md as dropped (A001-A009, A019, A003/A026, Teal/MAGNNETO training now)
-constraints: Pedro + Claude only; 1 shared server (16 cores, 1x 2080 Ti); submit Paper 1 ~2027-01-14 (3 mo), slip to 4-5 mo only if KILL-2 passes
-
-## Corrections since the digest (2026-11-05; digest above kept verbatim, these override it)
-- C4 / topologies line: Deltacom is NOT 'no static headroom'. Held-out static table 87.35 vs ECMP 80.4 (K11); learners miss it. Current wording in project.md.
-- C3: static in normal operation only; failure-trained DQN uses state under failures (K21).
-- A028 done (K19); A030 done, KILL-4 not triggered on SP-86 (K11); KILL-1 passed (K17). Open: KILL-2.
-- Paper 2 RED condition ('until a state-using learner exists') is now partly met (K21) -> gate A042, no attack work before it.
+date 2026-12-20 · topic drl-routing-adversarial · status: revision 1 · chosen: AVENUE #1 finish + submit (no new runs); next = AVENUE #5 (Paper 2, unblocked); then AVENUE #3 (diff reward) behind its kill experiment; #2 moonshot
+#1 Paper 1 (TNSM, submit ~2027-01-14): claims as in repo .mem/project.md and D37 (lead C3/C4; C1 scoped). Only adds from this revision: related work (below). No runs.
+#5 RQ: flow-credit routers behave like static tables on realised telemetry (shuffle <1 pp, K08), so is their attack surface also small? K24 says no: lies about path telemetry steer them, even when each value is inside its normal range (D30)
+#5 claims: P1 in-range path_util lies cost 5-8 pp at n=0 beyond in-range random, on DQN and MADDPG LC/CC (K24, have) · P2 damage measured against each victim's ceiling and with a budget-matched random control (methodology reused from paper2/ROADMAP.md) · P3 shuffle-insensitivity is not robustness: insensitivity to realistic noise does not imply robustness to worst-case values (core message) · P4 (to build) a cheap defence: plausibility/consistency check or runtime rule guard (ReGuard-style), costed in clean PDR
+#3 RQ: does a per-flow difference reward keep the system-optimal static table that own-flow credit undoes (K17, K18, K23), and does it learn that table from a cold start?
+#3 claims: D1 warm start on the E026 table on Deltacom 8x holds >=86 under diff reward (own-flow: falls to ~80, K23) · D2 cold start closes a share of the ECMP 80.4 -> 87.35 gap (D19) · D3 SP-86 unchanged (~97, credit already aligned, K18)
+gaps: GAP#5 (adversarial wired DRL routing) -> #5 · GAP#3+#4 (credit in online per-flow routing; static vs state headroom) -> #3 · GAP#1 (state use) -> #2 and the message of #5
+novelty #5: first worst-case telemetry attack on MARL routing victims that pass a state-use (shuffle) test; quick search 2026-12-20 found no wired DRL routing telemetry attack. Closest work is ReGuard (NSDI'27; congestion control/ABR worst-case conditions, not routing)
+novelty #3 (narrowed by MATE, arXiv 2611.01831, Nov 2026, which uses counterfactual difference rewards in MARL SRv6 TE per interval with MLU): ours is online per-flow, packet PDR, sparse decisions, and it tests whether the credit can HOLD a known system optimum (warm-start protocol of K23)
+venues: #1 IEEE TNSM · #5 IEEE TNSM or Computer Networks (no APC) · #3 IEEE/ACM ToN if D1+D2 pass, else TNSM
+baselines #5 (ours, SP-86 3x, PDR pp lost): out-of-range lure DQN E018 -7.4/-9.5/-11.0, MADDPG LC rhf -6.5/-6.9/-7.4, CC rhf -9.8/-9.7/-10.5 at n=0/4/8 (K24) · in-range lure -5..-8 at n=0, -3.6..-10.3 beyond in-range random (K24/E038) · ReGuard: 43-64% loss for CC/ABR controllers, arXiv 2605.04373, not comparable
+baselines #3 (ours, Deltacom 8x n=0): ECMP 80.4 · own-flow learners 80.3 · warm own-flow ends 80.30 (K23) · E026 system table 87.35 held-out · greedy 84.9
+must cite in Paper 1 (T6): Mao, Gong, Xiao, "Reward Design in Cooperative MARL for Packet Routing", arXiv 2003.03433 (global reward -> lazy agents, local -> selfish; mixed rewards; venue not stated) -> supports K17 · MATE arXiv 2611.01831 (counterfactual difference rewards, MARL TE) -> C5/future work
+code/data: own simulator + checkpoints E018/E034 (SP-86) · DRL-OR https://github.com/netlab-lcy/DRL-OR (MIT; for #2) · MAGNNETO-TE https://github.com/BNN-UPC/MAGNNETO-TE (MIT) · Teal https://github.com/harvard-cns/teal (MIT) · Topology Zoo http://www.topology-zoo.org/ (cite)
+KILL-5 (#5, week 1-2 after submission): fix restore_intact (D36), re-run the E038 in-range lure on E018 + one E034 MADDPG net. PIVOT if damage beyond in-range random < 3 pp at every n (the attack story would rest on the bug)
+KILL-6 (#5, week 3): simplest detector (cross-agent consistency or per-slot range/rate-of-change check). If it removes >80% of the damage at <0.5 pp clean cost, the paper becomes attack + defence (still publishable); if no detector works, P4 becomes the open problem
+KILL-2' (#3, replaces KILL-2): warm-start diff-reward learner on the E026 table, Deltacom 8x, n=0, 3 seeds, SP-86 control (same protocol as E030/E039). >=86 holds -> GO cold start · <=82 drifts -> DROP #3 (diff-reward proxy insufficient) · 82-86 inconclusive -> one design iteration, then stop
+do-not-pursue: v1 victims and all pre-29-Sep attack numbers (A003, K15) · blanket attack re-run (A026) · more architecture work (A015-A019, K06) · A005-A009 learnability tweaks · Teal/MAGNNETO training before Paper 1 is out (A031) · DRL-OR Mininet on the shared server · new Paper 1 runs (gate 2026-12-15: WRITE) · A054/A055 (revision-only, D35) · why step credit learns on Geant2012 (K28 refuted, K30 MIXED): open problem, no more runs
+constraints: Pedro + Claude; 1 shared server (16 cores, 1x RTX 2080 Ti, ~39 GB disk free 2026-12-16); no funding; limited Claude credits -> few, eval-only runs first; one phase per session
 
 ## Risk
 Reviewers read C3/C4 as a negative result; framing must be "what is learned + why".
