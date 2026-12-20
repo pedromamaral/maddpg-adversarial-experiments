@@ -56,3 +56,4 @@ A053 | tried | credit decomposition on SP-86: per-agent step reward on live deci
 A054 | parked | 5 seeds for the headline SP-86 arms (2 more each) | C1 | - | D35: revision only, n=0 intervals already exclude 0 (TA_ci); A045 did this for Deltacom | 2026-12-11
 A055 | parked | static table searched over changing demand vs changing-hotspot learners, SP-86 | C3 | - | D35: stated as a limitation (K25); A030/E026 searched one demand; ~4 days CPU | 2026-12-11
 || strategy rev 1 2026-12-20: A025 = AVENUE #3, after Paper 1; KILL-2 replaced by KILL-2' (warm start on E026 table, E030/E039 protocol; >=86 GO, <=82 DROP); novelty narrowed by MATE arXiv 2611.01831 | A032 = AVENUE #2 moonshot, protocol now shuffle + in-range lie | Paper 2 = AVENUE #5 GREEN, next after submission; KILL-5 (restore_intact fix + E038 re-run) then KILL-6 (detector)
+|| 2026-12-20 D38: A025 active -> E043 (blame-share diff reward, KILL-2'), designed, implementation next (research-do)
