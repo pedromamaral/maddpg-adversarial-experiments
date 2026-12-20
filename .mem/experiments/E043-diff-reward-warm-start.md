@@ -33,8 +33,7 @@ contract:
   stop_when: [H1 decided, validity gate failed, 2 relaunches failed, budget spent, NaN/OOM twice, smoke run > 3x E030 per-episode time]
   on_stop: write verdict + "Open for Pedro" in STATE.md; never start the next E### without a D#
 ```
-## Success / guardrails
-- Flag-off identity + conservation tests pass; server disk >= 20 GB before deploy; never touch paper/ or Paper 1 tables.
+## Success / guardrails: Flag-off identity + conservation tests pass; server disk >= 20 GB before deploy; never touch paper/ or Paper 1 tables.
 ## Status
 - 12-20 tests (server docker): tools/test_E043_blame.py PASS on Deltacom + SP-86 (conservation; drops = cong+ovf, no overflow/no-flow_id drops in flow mode; blame on/off identical). Old (927a18b) vs new flow smoke: history+eval identical. Diff smoke 6 eps: same time as flow (182 s); r_diff ~0.76-0.84 vs flow ~0.87; blamed ~91% of drops.
 ## Results
